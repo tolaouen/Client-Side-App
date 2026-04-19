@@ -2,58 +2,54 @@
 import {
 	Sidebar,
 	SidebarContent,
-	SidebarHeader,
 	SidebarMenu,
 	SidebarMenuItem,
+	SidebarMenuButton,
+	SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Home } from "lucide-react";
-import Link from "next/link";
-import {
-	Collapsible,
-	CollapsibleContent,
-	CollapsibleTrigger,
-} from "@/components/ui/collapsible";
+import { LayoutDashboard, Settings, User } from "lucide-react";
+// import ProfileShare from "@/components/shared/profileShare";
 
-export default function SideBarShare() {
-	const contents = [
+export default function AppSidebar() {
+	const items = [
+		{ id: "1", title: "Profile", href: "#", icon: <User /> },
 		{
-      id: 1,
-			title: "Your Account",
-			href: "/account",
-			icon: <Home size={18} />,
+			id: "2",
+			title: "Dashboard",
+			href: "#",
+			icon: <LayoutDashboard />,
 		},
 		{
-      id:2,
-			title: "Your Account",
-			href: "/account",
-			icon: <Home size={18} />,
+			id: "3",
+			title: "User",
+			href: "/user",
+			icon: <User />,
 		},
-		
+		{
+			id: "4",
+			title: "Settings",
+			href: "/settings",
+			icon: <Settings />,
+		},
 	];
 	return (
-		<main>
-			<section>
-				<Sidebar>
-					<SidebarHeader>
-						<SidebarContent>Your Name</SidebarContent>
-					</SidebarHeader>
-					<SidebarContent>
-						<SidebarMenu>
-							{contents.map((content) => (
-								<SidebarMenuItem key={content.id}>
-									<Link
-										href={content.href}
-										title={content.title}
-										className="flex items-center gap-2">
-										<span>{content.icon}</span>
-										<span>{content.title}</span>
-									</Link>
-								</SidebarMenuItem>
-							))}
-						</SidebarMenu>
-					</SidebarContent>
-				</Sidebar>
-			</section>
-		</main>
+		<Sidebar collapsible="icon">
+			<SidebarTrigger className="flex sm:hidden" />
+			<SidebarContent className="my-30 ">
+				<SidebarMenu>
+					{items.map((item) => (
+						<SidebarMenuItem key={item.id}>
+							{/* tooltip shows the label when sidebar is icon-only */}
+							<SidebarMenuButton asChild tooltip={item.title} className="my-1">
+								<a href={item.href}>
+									<span className="mr-3">{item.icon}</span>
+									<span className="text-md font-semibold">{item.title}</span>
+								</a>
+							</SidebarMenuButton>
+						</SidebarMenuItem>
+					))}
+				</SidebarMenu>
+			</SidebarContent>
+		</Sidebar>
 	);
 }

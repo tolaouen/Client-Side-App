@@ -1,16 +1,16 @@
-import { verify } from "crypto";
+
 import z from "zod";
 
 export const signupSchema = z.object({
-
-    first_name: z.string().min(1, "First name is required"),
-    last_name: z.string().min(1, "Last name is required"),
+    username: z.string().min(1, "Username is required"),
+    full_name: z.string().min(1, "Full name is required"),
     email: z.string().email("Please enter a valid email address"),
+    phone: z.string().min(1, "Phone number is required"),
     password: z.string().min(8, "Password must be at least 8 characters long"),
     verify_password  : z.string().min(8, "Password confirmation must be at least 8 characters long"),
 
 }).refine((data) => {
-    if (data.password && data.verify_password) {
+    if (data.password) {
       const hasUpperCase = /[A-Z]/.test(data.password);
       const lowerCase = /[a-z]/.test(data.password);
       const hasNumber = /[0-9]/.test(data.password);
@@ -31,9 +31,10 @@ export const signupSchema = z.object({
 export type signUpType = z.infer<typeof signupSchema>;
 
 export const signupDefault: signUpType = ({
-    first_name: "",
-    last_name: "",
+    username: "",
+    full_name: "",
     email: "",
+    phone: "",
     password: "",
     verify_password: "",
 })

@@ -4,7 +4,6 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { useForm } from "react-hook-form";
 import {
 	FormField,
@@ -21,10 +20,10 @@ import {
 	loginType,
 } from "@/lib/validate/auth/login_schema";
 import { useRouter } from "next/navigation";
+import { tokenStore } from "@/stores/token";
 
 export default function LoginPage() {
 	const [mounted, setMounted] = React.useState(false);
-	const [submit, setSubmit] = React.useState(false);
 	const [error, setError] = React.useState("");
 	const router = useRouter();
 
@@ -34,29 +33,41 @@ export default function LoginPage() {
 	});
 
 	const onSubmit = async (data: loginType) => {
-		setSubmit(true);
 		setError("");
 
 		try {
-			const response = await fetch("/api/login", {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
+			const body = new URLSearchParams();
+			body.append("username", data.email);
+			body.append("password", data.password);
+
+			const response = await fetch(
+				`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}/api/v1/auth/login`,
+				{
+					method: "POST",
+					headers: {
+						"Content-Type": "application/x-www-form-urlencoded",
+					},
+					body,
 				},
-				body: JSON.stringify(data),
-			});
+			);
 
 			const result = await response.json();
-
-			if (result.success) {
-				router.push("/dashboard");
+			if (response.ok && (result.access_token || result.token)) {
+				const token = result.access_token || result.token;
+				tokenStore.setAccessToken(token);
+				console.log("[Login] Token stored successfully");
+				router.push("/user");
 			} else {
-				setError(result.message);
+				const errorMsg =
+					result.message || "Login failed. Please check your credentials.";
+				setError(errorMsg);
 			}
 		} catch (err) {
-			setError("An error occurred. Please try again.");
-		} finally {
-			setSubmit(false);
+			const errorMsg =
+				err instanceof Error
+					? err.message
+					: "An error occurred. Please try again.";
+			setError(errorMsg);
 		}
 	};
 
@@ -158,8 +169,8 @@ export default function LoginPage() {
 							<Button
 								type="submit"
 								className="h-[42px] w-full bg-blue-600 hover:bg-blue-700"
-								disabled={submit}>
-								{submit ? "Signing in..." : "Sign in"}
+								disabled={form.formState.isSubmitting}>
+								{form.formState.isSubmitting ? "Signing in..." : "Sign in"}
 							</Button>
 							{error && <p className="text-sm text-red-600">{error}</p>}
 						</form>
@@ -180,7 +191,7 @@ export default function LoginPage() {
 					</Button>
 
 					<p className="text-center text-[13px] text-muted-foreground">
-						Don't have an account?
+						Don&apos;t have an account?
 						<Link
 							href="/signup"
 							className="font-medium text-blue-600 hover:underline">
