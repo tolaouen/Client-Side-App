@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 // import {PhoneInput} from "@/components/shared/phone-input";
+import ShapeGrid from "@/components/ShapeGrid";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import {
@@ -23,7 +24,6 @@ import {
 import { useRouter } from "next/navigation";
 
 export default function SignupPage() {
-	const [mounted, setMounted] = React.useState(false);
 	const [submit, setSubmit] = React.useState(false);
 	const [error, setError] = React.useState("");
 	const router = useRouter();
@@ -38,7 +38,8 @@ export default function SignupPage() {
 		setError("");
 
 		try {
-			const response = await fetch("/api/register", {
+			const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+			const response = await fetch(`${apiUrl}/api/v1/auth/register`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -48,49 +49,41 @@ export default function SignupPage() {
 
 			const result = await response.json();
 
-			if (result.success) {
-				router.push("/dashboard");
-			} else {
-				setError(result.message);
+			if (!response.ok) {
+				const errorMsg =
+					result.message ||
+					result.detail ||
+					result.error ||
+					"Registration failed.";
+				setError(errorMsg);
+				return;
 			}
-		} catch {
-			setError("An error occurred. Please try again.");
+
+			router.push("/settings");
+		} catch (err) {
+			const errorMsg =
+				err instanceof Error
+					? err.message
+					: "An error occurred. Please try again.";
+			setError(errorMsg);
 		} finally {
 			setSubmit(false);
 		}
 	};
 
-	React.useEffect(() => {
-		setMounted(true);
-	}, []);
-
-	//  Prevent server render
-	if (!mounted) return null;
-
 	return (
 		<div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background-tertiary p-6 text-white">
 			{/* Background animation */}
 			<div className="pointer-events-none fixed inset-0 overflow-hidden">
-				{[...Array(30)].map((_, i) => {
-					const size = Math.random() * 4 + 2;
-					const left = Math.random() * 100;
-					const duration = Math.random() * 10 + 10;
-					const delay = Math.random() * 10;
-
-					return (
-						<span
-							key={i}
-							className="animate-snow absolute top-0 rounded-full bg-blue-600 dark:bg-white/90"
-							style={{
-								left: `${left}%`,
-								width: `${size}px`,
-								height: `${size}px`,
-								animationDuration: `${duration}s`,
-								animationDelay: `${delay}s`,
-							}}
-						/>
-					);
-				})}
+				<ShapeGrid
+					speed={0.36}
+					squareSize={20}
+					direction="up" // up, down, left, right, diagonal
+					borderColor="#6366F1"
+					hoverFillColor="#10B981"
+					shape="hexagon" // square, hexagon, circle, triangle
+					hoverTrailAmount={0} // number of trailing hovered shapes (0 = no trail)
+				/>
 			</div>
 			<Card className="w-full max-w-[600px] rounded-xl border border-border-tertiary bg-[#1a1818] p-10 shadow-none backdrop-blur-md">
 				<CardHeader className="mb-4 space-y-1 p-0 text-center">
