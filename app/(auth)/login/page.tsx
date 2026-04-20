@@ -3,6 +3,7 @@ import React from "react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import ShapeGrid from "@/components/ShapeGrid";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import {
@@ -23,7 +24,6 @@ import { useRouter } from "next/navigation";
 import { tokenStore } from "@/stores/token";
 
 export default function LoginPage() {
-	const [mounted, setMounted] = React.useState(false);
 	const [error, setError] = React.useState("");
 	const router = useRouter();
 
@@ -56,7 +56,7 @@ export default function LoginPage() {
 				const token = result.access_token || result.token;
 				tokenStore.setAccessToken(token);
 				console.log("[Login] Token stored successfully");
-				router.push("/user");
+				router.push("/settings");
 			} else {
 				const errorMsg =
 					result.message || "Login failed. Please check your credentials.";
@@ -71,37 +71,20 @@ export default function LoginPage() {
 		}
 	};
 
-	React.useEffect(() => {
-		setMounted(true);
-	}, []);
-
-	//  Prevent server render
-	if (!mounted) return null;
 
 	return (
 		<div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background-tertiary p-6 text-white">
 			{/* Background animation */}
 			<div className="pointer-events-none fixed inset-0 overflow-hidden">
-				{[...Array(30)].map((_, i) => {
-					const size = Math.random() * 4 + 2;
-					const left = Math.random() * 100;
-					const duration = Math.random() * 10 + 10;
-					const delay = Math.random() * 10;
-
-					return (
-						<span
-							key={i}
-							className="animate-snow absolute top-0 rounded-full bg-blue-600 dark:bg-white/90"
-							style={{
-								left: `${left}%`,
-								width: `${size}px`,
-								height: `${size}px`,
-								animationDuration: `${duration}s`,
-								animationDelay: `${delay}s`,
-							}}
-						/>
-					);
-				})}
+			<ShapeGrid
+				speed={0.5}
+				squareSize={15}
+				direction="diagonal" // up, down, left, right, diagonal
+				borderColor="#6366F1"
+				hoverFillColor="#10B981"
+				shape="hexagon" // square, hexagon, circle, triangle
+				hoverTrailAmount={0} // number of trailing hovered shapes (0 = no trail)	
+			/>
 			</div>
 			<Card className="w-full max-w-[600px] rounded-xl border border-border-tertiary bg-[#1a1818] p-10 shadow-none backdrop-blur-md">
 				<div className="mb-8 flex justify-center">
