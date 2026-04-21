@@ -5,9 +5,11 @@ import {
 	SidebarMenu,
 	SidebarMenuItem,
 	SidebarMenuButton,
-	SidebarTrigger,
+	SidebarTriggerClose,
+	SidebarFooter,
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Settings, User } from "lucide-react";
+import { LayoutDashboard, Settings, User, LogOut } from "lucide-react";
+import { Avatar, AvatarImage } from "@/components/ui/avatar";
 // import ProfileShare from "@/components/shared/profileShare";
 
 export default function AppSidebar() {
@@ -34,15 +36,18 @@ export default function AppSidebar() {
 	];
 	return (
 		<Sidebar collapsible="icon">
-			<SidebarTrigger className="flex sm:hidden" />
-			<SidebarContent className="my-30 ">
+			<SidebarTriggerClose className="absolute left-70 top-5 flex sm:hidden" />
+			<SidebarContent className="my-30 px-2">
 				<SidebarMenu>
 					{items.map((item) => (
 						<SidebarMenuItem key={item.id}>
 							{/* tooltip shows the label when sidebar is icon-only */}
-							<SidebarMenuButton asChild tooltip={item.title} className="my-1">
+							<SidebarMenuButton
+								asChild
+								tooltip={item.title}
+								className="my-1 hover:bg-blue-600 hover:text-white">
 								<a href={item.href}>
-									<span className="mr-3">{item.icon}</span>
+									<span className="mr-2">{item.icon}</span>
 									<span className="text-md font-semibold">{item.title}</span>
 								</a>
 							</SidebarMenuButton>
@@ -50,6 +55,22 @@ export default function AppSidebar() {
 					))}
 				</SidebarMenu>
 			</SidebarContent>
+			<SidebarFooter>
+				<div className="flex items-center gap-4">
+
+				
+				<span>
+					<Avatar>
+						<AvatarImage
+							src="https://github.com/shadcn.png"
+							alt="@shadcn"
+							className="w-none"
+							title={"shadcn"}
+						/>
+					</Avatar>
+				</span>
+				</div>
+			</SidebarFooter>
 		</Sidebar>
 	);
 }

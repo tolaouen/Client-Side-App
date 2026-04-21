@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "components/modules/website/settings/signout-mode.tsx"  ],
   "exclude": ["node_modules"]
 }

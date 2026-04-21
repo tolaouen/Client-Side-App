@@ -1,16 +1,22 @@
 "use client";
-import TableUserContent from "@/components/modules/user/TableUserContent";
+import TableUserContent from "@/components/modules/website/user/TableUserContent";
 import { Table, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search } from "lucide-react";
-import { useGetUsers } from "@/services/api";
+import { Search, Eye, Edit } from "lucide-react";
+import { useGetUsers } from "@/stores/users/useMutateUser";
+import { LoadingContent } from "@/components/contents/loading/loading_content";
+import ColumnClient from "@/components/modules/website/user/column";
 
 export default function TableClient() {
 	const { data: users, isLoading, isError } = useGetUsers();
 
-	console.log(users);
-	if (isLoading) return <p>Loading...</p>;
+	if (isLoading)
+		return (
+			<div>
+				<LoadingContent />
+			</div>
+		);
 	if (isError) return <p>Failed to load users.</p>;
 	if (!users) return <p>No users found.</p>;
 	return (
@@ -36,7 +42,7 @@ export default function TableClient() {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className="font-bold text-center border-r">
+							<TableHead className="font-bold text-center border-r ">
 								ID
 							</TableHead>
 							<TableHead className="font-bold">Username</TableHead>
@@ -55,6 +61,7 @@ export default function TableClient() {
 							email={user?.email}
 							phone={user?.phone}
 							role={user?.role_id === 1 ? "User" : "Admin"}
+							action={<ColumnClient />}
 						/>
 					))}
 				</Table>

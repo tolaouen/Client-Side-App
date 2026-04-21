@@ -7,6 +7,7 @@ interface Props {
 	email: string;
 	phone: string;
 	role: string;
+	action: React.ReactNode;
 }
 
 export default function TableUserContent({
@@ -15,6 +16,7 @@ export default function TableUserContent({
 	email,
 	phone,
 	role,
+	action,
 }: Props) {
 	return (
 		<TableBody>
@@ -24,7 +26,7 @@ export default function TableUserContent({
 				<TableCell>{email}</TableCell>
 				<TableCell>{phone}</TableCell>
 				<TableCell>{role}</TableCell>
-				<TableCell>{/* Action buttons here */}</TableCell>
+				<TableCell>{action}</TableCell>
 			</TableRow>
 		</TableBody>
 	);
