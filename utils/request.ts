@@ -4,14 +4,14 @@ import { tokenStore } from "@/stores/token";
 const axiosInstance = axios.create();
 
 const baseUrl = (path: string) => {
-	const base = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+	const base = process.env.NEXT_PUBLIC_API_URL;
 	return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 };
 
 // Axios interceptor to add headers to all requests
 axiosInstance.interceptors.request.use((config) => {
 	const accessToken = tokenStore.getAccessToken();
-	const clientId = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+	const clientId = process.env.NEXT_PUBLIC_API_URL;
 
 	config.headers["Content-Type"] = "application/json";
 	config.headers["client-id"] = clientId;

@@ -1,4 +1,4 @@
-// ✅ Correct
+
 import { TableCell, TableBody, TableRow } from "@/components/ui/table";
 
 interface Props {

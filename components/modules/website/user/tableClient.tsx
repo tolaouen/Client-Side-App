@@ -1,15 +1,33 @@
 "use client";
+import * as React from "react";
 import TableUserContent from "@/components/modules/website/user/TableUserContent";
-import { Table, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Search, Eye, Edit } from "lucide-react";
-import { useGetUsers } from "@/stores/users/useMutateUser";
+import {
+	Table,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+	TableBody,
+} from "@/components/ui/table";
+import HeaderUser from "../user/Header";
+import { useGetUserSearch, useGetUsers } from "@/stores/users/server";
 import { LoadingContent } from "@/components/contents/loading/loading_content";
 import ColumnClient from "@/components/modules/website/user/column";
 
 export default function TableClient() {
+	const [keyword, setKeyword] = React.useState("");
+
 	const { data: users, isLoading, isError } = useGetUsers();
+	const {
+		data: searchedUsers,
+		isLoading: isSearchLoading,
+		isError: isSearchError,
+	} = useGetUserSearch(keyword);
+
+	const isSearching = !!keyword?.trim();
+	const displayUsers = isSearching ? (searchedUsers ?? []) : (users ?? []);
+	const isLoadingData = isSearching ? isSearchLoading : isLoading;
+	const isErrorData = isSearching ? isSearchError : isError;
 
 	if (isLoading)
 		return (
@@ -21,26 +39,12 @@ export default function TableClient() {
 	if (!users) return <p>No users found.</p>;
 	return (
 		<main>
-			<div className="flex flex-row justify-between mb-5">
-				<div>
-					<h1>User List</h1>
-				</div>
-				<div className="flex items-center">
-					<Input
-						placeholder="Search........"
-						className="rounded-sm"
-						type="search"
-					/>
-					<Button
-						variant="secondary"
-						className="ml-2 bg-blue-600 text-white rounded-sm">
-						<Search />
-					</Button>
-				</div>
+			<div>
+				<HeaderUser onSearch={setKeyword} />
 			</div>
 			<div className="border rounded-sm">
 				<Table>
-					<TableHeader>
+					<TableHeader className="bg-blue-600">
 						<TableRow>
 							<TableHead className="font-bold text-center border-r ">
 								ID
@@ -53,17 +57,37 @@ export default function TableClient() {
 						</TableRow>
 					</TableHeader>
 
-					{users.map((user) => (
-						<TableUserContent
-							key={user?.id}
-							id={user?.id as any}
-							username={user?.username}
-							email={user?.email}
-							phone={user?.phone}
-							role={user?.role_id === 1 ? "User" : "Admin"}
-							action={<ColumnClient />}
-						/>
-					))}
+					{isLoadingData ? (
+						<TableBody>
+							<TableRow>
+								<TableCell colSpan={6}>Loading...</TableCell>
+							</TableRow>
+						</TableBody>
+					) : isErrorData ? (
+						<TableBody>
+							<TableRow>
+								<TableCell colSpan={6}>User Not Found.</TableCell>
+							</TableRow>
+						</TableBody>
+					) : displayUsers?.length === 0 ? (
+						<TableBody>
+							<TableRow>
+								<TableCell colSpan={6}>No users found</TableCell>
+							</TableRow>
+						</TableBody>
+					) : (
+						displayUsers?.map((user) => (
+							<TableUserContent
+								key={user?.id}
+								id={user?.id as any}
+								username={user?.username}
+								email={user?.email}
+								phone={user?.phone}
+								role={user?.role_id === 1 ? "User" : "Admin"}
+								action={<ColumnClient />}
+							/>
+						))
+					)}
 				</Table>
 			</div>
 		</main>
