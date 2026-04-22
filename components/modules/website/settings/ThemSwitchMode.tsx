@@ -18,17 +18,17 @@ export function ThemeSwitchMode() {
 	return (
 		<div className="flex items-center gap-2">
 			<Label>Themes</Label>
+			{isDark ? (
+				<Moon size={14} className="text-muted-foreground" />
+			) : (
+				<Sun size={14} className="text-muted-foreground" />
+			)}
 			<Switch
 				id="theme_mode"
 				checked={isDark}
 				onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
 				aria-label={isDark ? "Dark Mode" : "Light Mode"}
 			/>
-			{isDark ? (
-				<Moon size={14} className="text-muted-foreground" />
-			) : (
-				<Sun size={14} className="text-muted-foreground" />
-			)}
 		</div>
 	);
 }

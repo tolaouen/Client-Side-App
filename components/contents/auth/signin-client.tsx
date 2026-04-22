@@ -77,11 +77,9 @@ export default function SigninPage() {
 
 				<CardHeader className="mb-8 space-y-1 p-0 text-center">
 					<h1 className="text-[22px] font-medium text-white">
-						Welcome Our Team!
-					</h1>
-					<p className="text-sm text-muted-foreground">
 						Sign in to your account to continue
-					</p>
+					</h1>
+
 				</CardHeader>
 
 				<CardContent className="space-y-5 p-0">
