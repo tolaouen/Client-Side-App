@@ -1,6 +1,8 @@
 "use client";
 import * as React from "react";
 import TableUserContent from "@/components/modules/website/user/TableUserContent";
+import DialogForm from "@/components/shared/reausable/DialogShare";
+import { Button } from "@/components/ui/button";
 import {
 	Table,
 	TableCell,
@@ -13,9 +15,12 @@ import HeaderUser from "../user/Header";
 import { useGetUserSearch, useGetUsers } from "@/stores/users/server";
 import { LoadingContent } from "@/components/contents/loading/loading_content";
 import ColumnClient from "@/components/modules/website/user/column";
+import CreateUserForm from "@/components/modules/website/user/form/CreateUser";
+import ButtonCreate from "./buttonCreate";
 
 export default function TableClient() {
 	const [keyword, setKeyword] = React.useState("");
+	const [open, setOpen] = React.useState(false);
 
 	const { data: users, isLoading, isError } = useGetUsers();
 	const {
@@ -39,8 +44,26 @@ export default function TableClient() {
 	if (!users) return <p>No users found.</p>;
 	return (
 		<main>
-			<div>
-				<HeaderUser onSearch={setKeyword} />
+			<div className="flex justify-between items-center mb-2">
+				<div>
+					User List
+				</div>
+				<div className="flex gap-2">
+					<div>
+					<DialogForm
+						title="Create User Management"
+						width={1000}
+						height={400}
+						open={open}
+						onOpenChange={setOpen}
+						triggers={<ButtonCreate title="Create User" />}
+						content={<CreateUserForm onClose={() => setOpen(false)} />}
+					/>
+				</div>
+				<div>
+					<HeaderUser onSearch={setKeyword} />
+				</div>
+				</div>
 			</div>
 			<div className="border rounded-sm">
 				<Table>

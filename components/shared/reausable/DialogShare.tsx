@@ -1,0 +1,42 @@
+import {
+	Dialog,
+	DialogContent,
+	DialogHeader,
+	DialogTitle,
+} from "@/components/ui/dialog";
+
+interface DialogProps {
+	title: string;
+	width?: number;
+	height?: number;
+	triggers: React.ReactNode;
+	content: React.ReactNode;
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
+}
+
+export default function DialogForm({
+	title,
+	content,
+	triggers,
+	width = 600,
+	height = 400,
+	open,
+	onOpenChange,
+}: DialogProps) {
+	return (
+		<>
+			<div onClick={() => onOpenChange(true)}>{triggers}</div>
+			<Dialog open={open} onOpenChange={onOpenChange}>
+				<DialogContent
+					style={{ width, maxWidth: width, height: "auto", maxHeight: "90vh", overflowY: "auto" }}
+					className="rounded-sm p-5 absolute top-[260px]">
+					<DialogHeader className="mb-5">
+						<DialogTitle className="text-2xl">{title}</DialogTitle>
+					</DialogHeader>
+					{content}
+				</DialogContent>
+			</Dialog>
+		</>
+	);
+}

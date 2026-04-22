@@ -17,22 +17,12 @@ export default function HeaderUser({ onSearch }: Props) {
 	};
 
 	return (
-		<div className="flex flex-row justify-between mb-5">
-			<div>
-				<h1>User List</h1>
-			</div>
-
+		<div>
 			<div className="flex items-center gap-2">
-				<div>
-					<Button className="rounded-sm" variant={"secondary"}>
-						<User /> Create New
-						<CirclePlus />
-					</Button>
-				</div>
 				<div className="flex items-center gap-1">
 					<Input
 						placeholder="Search........"
-						className="rounded-sm"
+						className="rounded-sm h-8"
 						type="search"
 						value={inputId}
 						onChange={(e) => setInputId(e.target.value)}
