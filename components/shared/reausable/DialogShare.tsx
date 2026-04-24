@@ -3,6 +3,7 @@ import {
 	DialogContent,
 	DialogHeader,
 	DialogTitle,
+	DialogTrigger,
 } from "@/components/ui/dialog";
 
 interface DialogProps {
@@ -29,8 +30,14 @@ export default function DialogForm({
 			<div onClick={() => onOpenChange(true)}>{triggers}</div>
 			<Dialog open={open} onOpenChange={onOpenChange}>
 				<DialogContent
-					style={{ width, maxWidth: width, height: "auto", maxHeight: "90vh", overflowY: "auto" }}
-					className="rounded-sm p-5 absolute top-[260px]">
+					style={{
+						width,
+						maxWidth: width,
+						height: "auto",
+						maxHeight: "90vh",
+						overflowY: "auto",
+					}}
+					className="rounded-sm p-6 absolute top-[260px]">
 					<DialogHeader className="mb-5">
 						<DialogTitle className="text-2xl">{title}</DialogTitle>
 					</DialogHeader>

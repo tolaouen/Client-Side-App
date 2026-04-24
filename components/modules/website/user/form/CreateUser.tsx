@@ -255,12 +255,12 @@ export default function CreateUserForm({ onClose }: Props) {
 				<div>
 					<FormField
 						control={form.control}
-						name="avatar"
+						name="profile"
 						render={({ field }) => (
 							<FormItem>
 								<FormLabel>Avatar</FormLabel>
 								<FormControl>
-									<Input {...field} placeholder="Upload Avatar" />
+									<Input {...field} placeholder="Upload Avatar" type="upload"/>
 								</FormControl>
 							</FormItem>
 						)}
