@@ -3,6 +3,7 @@ import * as React from "react";
 import TableUserContent from "@/components/modules/website/user/TableUserContent";
 import DialogForm from "@/components/shared/reausable/DialogShare";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
 	Table,
 	TableCell,
@@ -45,38 +46,40 @@ export default function TableClient() {
 	return (
 		<main>
 			<div className="flex justify-between items-center mb-2">
-				<div>
-					User List
-				</div>
+				<div>User List</div>
 				<div className="flex gap-2">
 					<div>
-					<DialogForm
-						title="Create User Management"
-						width={1000}
-						height={400}
-						open={open}
-						onOpenChange={setOpen}
-						triggers={<ButtonCreate title="Create User" />}
-						content={<CreateUserForm onClose={() => setOpen(false)} />}
-					/>
-				</div>
-				<div>
-					<HeaderUser onSearch={setKeyword} />
-				</div>
+						<DialogForm
+							title="Create User Management"
+							width={1000}
+							height={400}
+							open={open}
+							onOpenChange={setOpen}
+							triggers={<ButtonCreate title="Create" />}
+							content={<CreateUserForm onClose={() => setOpen(false)} />}
+						/>
+					</div>
+					<div>
+						<HeaderUser onSearch={setKeyword} />
+					</div>
 				</div>
 			</div>
-			<div className="border rounded-sm">
-				<Table>
+			<div className="w-full overflow-x-auto rounded-md border">
+				<Table className="border-collapse w-full min-w-[900px]">
 					<TableHeader className="bg-blue-600">
 						<TableRow>
 							<TableHead className="font-bold text-center border-r ">
 								ID
 							</TableHead>
 							<TableHead className="font-bold">Username</TableHead>
+							<TableHead className="font-bold">Full Name</TableHead>
 							<TableHead className="font-bold">Email</TableHead>
 							<TableHead className="font-bold">Phone</TableHead>
 							<TableHead className="font-bold">Role</TableHead>
-							<TableHead className="font-bold">Action</TableHead>
+							<TableHead className="font-bold">Created At</TableHead>
+							<TableHead className="font-bold sticky right-0 z-10">
+								Action
+							</TableHead>
 						</TableRow>
 					</TableHeader>
 
@@ -104,9 +107,21 @@ export default function TableClient() {
 								key={user?.id}
 								id={user?.id as any}
 								username={user?.username}
+								full_name={user?.full_name}
 								email={user?.email}
 								phone={user?.phone}
-								role={user?.role_id === 1 ? "User" : "Admin"}
+								role={
+									user?.role_id === 1 ? (
+										<Badge className="bg-blue-400">User</Badge>
+									) : (
+										<Badge className="bg-yellow-400">Admin</Badge>
+									)
+								}
+								created_at={
+									user?.date_of_birth
+										? new Date(user.date_of_birth).toISOString().split("T")[0]
+										: "—"
+								}
 								action={<ColumnClient />}
 							/>
 						))

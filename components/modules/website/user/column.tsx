@@ -36,7 +36,7 @@ export default function ColumnClient() {
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
-				<Button variant={"destructive"} className="rounded-full">
+				<Button variant={"destructive"} className="rounded-full bg-destructive text-white">
 					<Ellipsis />
 				</Button>
 			</DropdownMenuTrigger>

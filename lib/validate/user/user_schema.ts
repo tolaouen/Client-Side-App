@@ -12,7 +12,7 @@ export const UserSchema = z.object({
     role_id: z.number().min(1, "Role is required"),
     gender: z.string().min(1, "Gender is required"),
     date_of_birth: z.string().min(1, "Date of birth is required"),
-    avatar: z.string(),
+    profile: z.string(),
 })
 
 export const UsersResponseSchema = z.array(UserSchema);
@@ -25,7 +25,7 @@ export const UserDefault: UserType ={
     email: "",
     gender: "",
     date_of_birth: "",
-    avatar: "",
+    profile: "",
     phone: "",
     full_name: "",
     password: "",

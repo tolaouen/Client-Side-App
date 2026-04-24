@@ -9,9 +9,8 @@ export default function ButtonCreate({ title }: buttonProps) {
 	return (
 		<div>
 			<Button className="rounded-sm" variant={"secondary"}>
-				<User />
-				{title}
 				<CirclePlus />
+				{title}
 			</Button>
 		</div>
 	);
