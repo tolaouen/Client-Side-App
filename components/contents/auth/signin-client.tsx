@@ -57,12 +57,12 @@ export default function SigninPage() {
 			{/* Background animation */}
 			<div className="pointer-events-none fixed inset-0 overflow-hidden">
 				<ShapeGrid
-					speed={0.5}
+					speed={0.4}
 					squareSize={20}
-					direction="up" // up, down, left, right, diagonal
+					direction="down" // up, down, left, right, diagonal
 					borderColor="#6366F1"
 					hoverFillColor="#10B981"
-					shape="hexagon" // square, hexagon, circle, triangle
+					shape="circle" // square, hexagon, circle, triangle
 					hoverTrailAmount={0} // number of trailing hovered shapes (0 = no trail)
 				/>
 			</div>

@@ -19,7 +19,8 @@ export type LoginParams = {
 
 export type RegisterParams = {
   username: string;
-  full_name: string;
+  first_name: string;
+  last_name: string;
   email: string;
   phone: string;
   password: string;

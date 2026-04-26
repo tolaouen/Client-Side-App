@@ -2,10 +2,13 @@
 import * as React from "react";
 import { TableCell, TableBody, TableRow } from "@/components/ui/table";
 interface Props {
-	id: string;
+	id: number;
+	user_id: number;
 	username: string;
-	full_name: string;
+	first_name: string;
+	last_name: string;
 	email: string;
+	gender: React.ReactNode;
 	phone: string;
 	created_at: string;
 	role: React.ReactNode;
@@ -14,19 +17,24 @@ interface Props {
 
 export default function TableUserContent({
 	id,
+	user_id,
 	username,
-	full_name,
+	first_name,
+	last_name,
 	email,
+	gender,
 	phone,
 	role,
 	created_at,
 	action,
 }: Props) {
-	const cells = [id, username, full_name, email, phone, role, created_at];
+	const cells = [username, first_name, last_name, email, gender, phone, role, created_at];
 
 	return (
-		<TableBody>
+		<TableBody className="border-b">
 			<TableRow>
+				<TableCell className="text-center border-r">{id}</TableCell>
+				<TableCell className="text-center w-[40px]">{user_id}</TableCell>
 				{cells.map((cell, i) => (
 					<TableCell key={i}>{cell}</TableCell>
 				))}
