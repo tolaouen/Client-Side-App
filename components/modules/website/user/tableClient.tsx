@@ -2,7 +2,6 @@
 import * as React from "react";
 import TableUserContent from "@/components/modules/website/user/TableUserContent";
 import DialogForm from "@/components/shared/reausable/DialogShare";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
 	Table,
@@ -64,20 +63,23 @@ export default function TableClient() {
 					</div>
 				</div>
 			</div>
-			<div className="w-full overflow-x-auto rounded-md border">
-				<Table className="border-collapse w-full min-w-[900px]">
+			<div className="w-full overflow-x-auto rounded-md border h-auto">
+				<Table className="border-collapse min-w-max">
 					<TableHeader className="bg-blue-600">
 						<TableRow>
-							<TableHead className="font-bold text-center border-r ">
+							<TableHead className="font-bold text-center border-r">
 								ID
 							</TableHead>
+							<TableHead className="font-bold">User ID</TableHead>
 							<TableHead className="font-bold">Username</TableHead>
-							<TableHead className="font-bold">Full Name</TableHead>
+							<TableHead className="font-bold">First Name</TableHead>
+							<TableHead className="font-bold">Last Name</TableHead>
 							<TableHead className="font-bold">Email</TableHead>
+							<TableHead className="font-bold">Gender</TableHead>
 							<TableHead className="font-bold">Phone</TableHead>
 							<TableHead className="font-bold">Role</TableHead>
 							<TableHead className="font-bold">Created At</TableHead>
-							<TableHead className="font-bold sticky right-0 z-10">
+							<TableHead className="font-bold sticky right-0 z-10 bg-blue-600">
 								Action
 							</TableHead>
 						</TableRow>
@@ -86,29 +88,38 @@ export default function TableClient() {
 					{isLoadingData ? (
 						<TableBody>
 							<TableRow>
-								<TableCell colSpan={6}>Loading...</TableCell>
+								<TableCell colSpan={10}>Loading...</TableCell>
 							</TableRow>
 						</TableBody>
 					) : isErrorData ? (
 						<TableBody>
 							<TableRow>
-								<TableCell colSpan={6}>User Not Found.</TableCell>
+								<TableCell colSpan={10}>User Not Found.</TableCell>
 							</TableRow>
 						</TableBody>
 					) : displayUsers?.length === 0 ? (
 						<TableBody>
 							<TableRow>
-								<TableCell colSpan={6}>No users found</TableCell>
+								<TableCell colSpan={10}>No users found</TableCell>
 							</TableRow>
 						</TableBody>
 					) : (
-						displayUsers?.map((user) => (
+						displayUsers?.map((user, index) => (
 							<TableUserContent
 								key={user?.id}
-								id={user?.id as any}
+								id={user? index + 1 : 0}
+								user_id={user?.id}
 								username={user?.username}
-								full_name={user?.full_name}
+								first_name={user?.first_name}
+								last_name={user?.last_name}
 								email={user?.email}
+								gender={
+									user?.gender == "m" ? (
+										<Badge className="bg-green-500">Male</Badge>
+									) : (
+										<Badge className="bg-pink-500">Female</Badge>
+									)
+								}
 								phone={user?.phone}
 								role={
 									user?.role_id === 1 ? (

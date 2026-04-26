@@ -7,6 +7,8 @@ import {
 	SidebarMenuButton,
 	SidebarTriggerClose,
 	SidebarFooter,
+	SidebarHeader,
+	SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { LayoutDashboard, Settings, User, LogOut } from "lucide-react";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
@@ -23,7 +25,7 @@ export default function AppSidebar() {
 		},
 		{
 			id: "3",
-			title: "User",
+			title: "Management",
 			href: "/user",
 			icon: <User />,
 		},
@@ -36,7 +38,10 @@ export default function AppSidebar() {
 	];
 	return (
 		<Sidebar collapsible="icon">
-			<SidebarTriggerClose className="absolute left-70 top-5 flex sm:hidden" />
+			<SidebarTriggerClose className="absolute left-70 top-5 flex sm:hidden text-red-500" />
+			<SidebarHeader>
+				<SidebarTrigger />
+			</SidebarHeader>
 			<SidebarContent className="my-30 px-2">
 				<SidebarMenu>
 					{items.map((item) => (
@@ -57,18 +62,16 @@ export default function AppSidebar() {
 			</SidebarContent>
 			<SidebarFooter>
 				<div className="flex items-center gap-4">
-
-				
-				<span>
-					<Avatar>
-						<AvatarImage
-							src="https://github.com/shadcn.png"
-							alt="@shadcn"
-							className="w-none"
-							title={"shadcn"}
-						/>
-					</Avatar>
-				</span>
+					<span>
+						<Avatar>
+							<AvatarImage
+								src="https://github.com/shadcn.png"
+								alt="@shadcn"
+								className="w-none"
+								title={"shadcn"}
+							/>
+						</Avatar>
+					</span>
 				</div>
 			</SidebarFooter>
 		</Sidebar>
