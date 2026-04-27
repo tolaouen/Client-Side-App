@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { get, post, del } from "@/utils/request";
 import { UserType } from "@/lib/validate/user/user_schema";
+import { UserType as CreateUserType } from "@/lib/validate/user/create_user";
 import {
 	user_query_key,
 	current_user_query_key,
@@ -52,8 +53,9 @@ const useMutateUser = () => {
 	const queryClient = useQueryClient();
 
 	const createUser = useMutation({
-		mutationFn: async (newUser: UserType) => {
-			const response = await post<UserType>("/user", newUser);
+		mutationFn: async (newUser: CreateUserType) => {
+			console.log("[CREATE USER] payload:", newUser)
+			const response = await post<CreateUserType>("/user", newUser);
 			return response;
 		},
 		onSuccess: () => {

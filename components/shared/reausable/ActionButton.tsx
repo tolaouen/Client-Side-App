@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
 
 interface Props {
-	cancel: React.ReactNode;
-	title: React.ReactNode;
+	cancel: string;
+	title: string;
 	loading: React.ReactNode;
 	disabled: boolean;
 	onSubmit: () => void;
@@ -10,13 +10,13 @@ interface Props {
 
 function ActionButton({ cancel, title, disabled, onSubmit }: Props) {
 	return (
-		<div className="flex flex-row gap-2">
+		<div className="flex flex-row justify-end gap-2">
 			<Button variant={"default"} className="rounded-sm">
 				{cancel}
 			</Button>
 			<Button
 				variant={"default"}
-				className="bg-blue-600 text-white rounded-sm"
+				className="bg-blue-600 text-white rounded-sm w-[80px]"
 				disabled={disabled}
 				onClick={onSubmit}>
 				{title}
