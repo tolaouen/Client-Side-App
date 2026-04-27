@@ -37,7 +37,7 @@ export default function DialogForm({
 						maxHeight: "90vh",
 						overflowY: "auto",
 					}}
-					className="rounded-sm p-6 absolute top-[260px]">
+					className="rounded-sm p-6 absolute top-[340px] ">
 					<DialogHeader className="mb-5">
 						<DialogTitle className="text-2xl">{title}</DialogTitle>
 					</DialogHeader>
