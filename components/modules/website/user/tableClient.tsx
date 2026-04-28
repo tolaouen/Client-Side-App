@@ -30,7 +30,7 @@ export default function TableClient() {
 	} = useGetUserSearch(keyword);
 
 	const isSearching = !!keyword?.trim();
-	const displayUsers = isSearching ? (searchedUsers ?? []) : (users ?? []);
+	const displayUsers = isSearching ? searchedUsers ?? [] : users ?? [];
 	const isLoadingData = isSearching ? isSearchLoading : isLoading;
 	const isErrorData = isSearching ? isSearchError : isError;
 
@@ -44,100 +44,130 @@ export default function TableClient() {
 	if (!users) return <p>No users found.</p>;
 	return (
 		<main>
-			<div className="flex justify-between items-center mb-2">
-				<div>User List</div>
-				<div className="flex gap-2">
-					<div>
-						<DialogForm
-							title="Create User Management"
-							width={1000}
-							height={400}
-							open={open}
-							onOpenChange={setOpen}
-							triggers={<ButtonCreate title="Create" />}
-							content={<CreateUserForm onClose={() => setOpen(false)} />}
-						/>
-					</div>
-					<div>
-						<HeaderUser onSearch={setKeyword} />
-					</div>
+			<div className="mb-4 flex flex-row justify-between gap-3 sm:flex-row sm:items-center sm:justify-between">
+				<div className="text-lg font-semibold">User List</div>
+
+				<div className="flex flex-row gap-2 sm:flex-row sm:items-center">
+					<DialogForm
+						title="Create User Management"
+						width={1000}
+						height={400}
+						open={open}
+						onOpenChange={setOpen}
+						triggers={<ButtonCreate title="Create" />}
+						content={<CreateUserForm onClose={() => setOpen(false)} />}
+					/>
+
+					<HeaderUser onSearch={setKeyword} />
 				</div>
 			</div>
-			<div className="w-full overflow-x-auto rounded-md border h-auto">
-				<Table className="border-collapse min-w-max">
-					<TableHeader className="bg-blue-600">
-						<TableRow>
-							<TableHead className="font-bold text-center border-r">
-								ID
-							</TableHead>
-							<TableHead className="font-bold">User ID</TableHead>
-							<TableHead className="font-bold">Username</TableHead>
-							<TableHead className="font-bold">First Name</TableHead>
-							<TableHead className="font-bold">Last Name</TableHead>
-							<TableHead className="font-bold">Email</TableHead>
-							<TableHead className="font-bold">Gender</TableHead>
-							<TableHead className="font-bold">Phone</TableHead>
-							<TableHead className="font-bold">Role</TableHead>
-							<TableHead className="font-bold">Created At</TableHead>
-							<TableHead className="font-bold sticky right-0 z-10 bg-blue-600">
-								Action
-							</TableHead>
-						</TableRow>
-					</TableHeader>
+			<div className="w-full min-w-0 rounded-xl border bg-background shadow-sm">
+				<div className="w-full max-w-full overflow-x-auto overflow-y-auto">
+					<Table>
+						<TableHeader className="sticky top-0 z-20 bg-blue-600">
+							<TableRow className="hover:bg-blue-600">
+								<TableHead className="w-[50px] text-center border-r font-semibold text-white">
+									ID
+								</TableHead>
+								<TableHead className="w-[70px] font-semibold text-center text-white">
+									User ID
+								</TableHead>
+								<TableHead className="font-semibold text-white">
+									Username
+								</TableHead>
+								<TableHead className="font-semibold text-white">
+									First Name
+								</TableHead>
+								<TableHead className="font-semibold text-white">
+									Last Name
+								</TableHead>
+								<TableHead className="font-semibold text-white">
+									Email
+								</TableHead>
+								<TableHead className="font-semibold text-white">
+									Gender
+								</TableHead>
+								<TableHead className="font-semibold text-white">
+									Phone
+								</TableHead>
+								<TableHead className="font-semibold text-white">Role</TableHead>
+								<TableHead className="font-semibold text-white">
+									Created At
+								</TableHead>
+								<TableHead className="sticky right-0 z-30 w-[110px] bg-blue-600 text-center font-semibold text-white">
+									Action
+								</TableHead>
+							</TableRow>
+						</TableHeader>
 
-					{isLoadingData ? (
 						<TableBody>
-							<TableRow>
-								<TableCell colSpan={10}>Loading...</TableCell>
-							</TableRow>
+							{isLoadingData ? (
+								<TableRow>
+									<TableCell
+										colSpan={11}
+										className="h-32 text-center text-muted-foreground">
+										Loading users...
+									</TableCell>
+								</TableRow>
+							) : isErrorData ? (
+								<TableRow>
+									<TableCell
+										colSpan={11}
+										className="h-32 text-center text-red-500">
+										User not found.
+									</TableCell>
+								</TableRow>
+							) : displayUsers?.length === 0 ? (
+								<TableRow>
+									<TableCell
+										colSpan={11}
+										className="h-32 text-center text-muted-foreground">
+										No users found.
+									</TableCell>
+								</TableRow>
+							) : (
+								displayUsers?.map((user, index) => (
+									<TableUserContent
+										key={user?.id}
+										id={index + 1}
+										user_id={user?.id}
+										username={user?.username}
+										first_name={user?.first_name}
+										last_name={user?.last_name}
+										email={user?.email}
+										gender={
+											<Badge
+												className={
+													user?.gender === "m" ? "bg-green-500" : "bg-pink-500"
+												}>
+												{user?.gender === "m" ? "Male" : "Female"}
+											</Badge>
+										}
+										phone={user?.phone || "—"}
+										role={
+											<Badge
+												className={
+													user?.role_id === 1
+														? "bg-blue-500"
+														: "bg-yellow-400 text-black"
+												}>
+												{user?.role_id === 1 ? "User" : "Admin"}
+											</Badge>
+										}
+										created_at={
+											user?.date_of_birth
+												? new Date(user.date_of_birth)
+														.toISOString()
+														.split("T")[0]
+												: "—"
+										}
+										action={<ColumnClient />}
+									/>
+								))
+							)}
 						</TableBody>
-					) : isErrorData ? (
-						<TableBody>
-							<TableRow>
-								<TableCell colSpan={10}>User Not Found.</TableCell>
-							</TableRow>
-						</TableBody>
-					) : displayUsers?.length === 0 ? (
-						<TableBody>
-							<TableRow>
-								<TableCell colSpan={10}>No users found</TableCell>
-							</TableRow>
-						</TableBody>
-					) : (
-						displayUsers?.map((user, index) => (
-							<TableUserContent
-								key={user?.id}
-								id={user? index + 1 : 0}
-								user_id={user?.id}
-								username={user?.username}
-								first_name={user?.first_name}
-								last_name={user?.last_name}
-								email={user?.email}
-								gender={
-									user?.gender == "m" ? (
-										<Badge className="bg-green-500">Male</Badge>
-									) : (
-										<Badge className="bg-pink-500">Female</Badge>
-									)
-								}
-								phone={user?.phone}
-								role={
-									user?.role_id === 1 ? (
-										<Badge className="bg-blue-400">User</Badge>
-									) : (
-										<Badge className="bg-yellow-400">Admin</Badge>
-									)
-								}
-								created_at={
-									user?.date_of_birth
-										? new Date(user.date_of_birth).toISOString().split("T")[0]
-										: "—"
-								}
-								action={<ColumnClient />}
-							/>
-						))
-					)}
-				</Table>
+					</Table>
+				</div>
 			</div>
 		</main>
 	);

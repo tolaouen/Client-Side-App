@@ -18,11 +18,11 @@ export default function HeaderUser({ onSearch }: Props) {
 
 	return (
 		<div>
-			<div className="flex items-center gap-2">
-				<div className="flex items-center gap-1">
+			<div className="flex flex-row  items-center gap-2">
+				<div className="flex flex-row items-center gap-1">
 					<Input
 						placeholder="Search........"
-						className="rounded-sm h-8"
+						className="rounded-sm h-8 lg:w-[300px]"
 						type="search"
 						value={inputId}
 						onChange={(e) => setInputId(e.target.value)}
@@ -30,7 +30,7 @@ export default function HeaderUser({ onSearch }: Props) {
 					/>
 					<Button
 						onClick={handleSearch}
-						variant="secondary"
+						variant="default"
 						className="bg-blue-600 text-white rounded-sm">
 						<Search />
 					</Button>
