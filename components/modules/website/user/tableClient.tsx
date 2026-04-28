@@ -11,7 +11,7 @@ import {
 	TableRow,
 	TableBody,
 } from "@/components/ui/table";
-import HeaderUser from "../user/Header";
+import HeaderUser from "./Header";
 import { useGetUserSearch, useGetUsers } from "@/stores/users/server";
 import { LoadingContent } from "@/components/contents/loading/loading_content";
 import ColumnClient from "@/components/modules/website/user/column";
