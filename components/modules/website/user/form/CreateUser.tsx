@@ -42,28 +42,11 @@ import { useForm } from "react-hook-form";
 import { ActionButton } from "@/components/shared/reausable/ActionButton";
 import useMutateUser from "@/stores/users/server";
 import { toast } from "sonner";
+import { formatDate, isValidDate } from "@/components/shared/format/FormatDate";
 
 type Props = {
 	onClose: () => void;
 };
-
-function formatDate(date: Date | undefined) {
-    if (!date) return "";
-    return date.toISOString().split("T")[0]; // 2006-07-08
-}
-
-// For parsing backend datetime string
-function parseDate(dateStr: string | undefined): Date | undefined {
-    if (!dateStr) return undefined;
-    return new Date(dateStr.split("T")[0]); // strips time before parsing
-}
-
-function isValidDate(date: Date | undefined) {
-	if (!date) {
-		return false;
-	}
-	return !isNaN(date.getTime());
-}
 
 // CreateUserForm.tsx
 export default function CreateUserForm({ onClose }: Props) {

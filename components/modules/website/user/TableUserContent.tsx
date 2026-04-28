@@ -1,6 +1,8 @@
 "use client";
+
 import * as React from "react";
-import { TableCell, TableBody, TableRow } from "@/components/ui/table";
+import { TableCell, TableRow } from "@/components/ui/table";
+
 interface Props {
 	id: number;
 	user_id: number;
@@ -28,19 +30,33 @@ export default function TableUserContent({
 	created_at,
 	action,
 }: Props) {
-	const cells = [username, first_name, last_name, email, gender, phone, role, created_at];
-
 	return (
-		<TableBody className="border-b">
-			<TableRow>
-				<TableCell className="text-center border-r">{id}</TableCell>
-				<TableCell className="text-center w-[40px]">{user_id}</TableCell>
-				{cells.map((cell, i) => (
-					<TableCell key={i}>{cell}</TableCell>
-				))}
-				{/* Action cell — no highlight */}
-				<TableCell className="sticky right-0 z-10">{action}</TableCell>
-			</TableRow>
-		</TableBody>
+		<TableRow className="h-14 border-b transition-colors hover:bg-muted/50">
+			<TableCell className="w-[50px] text-center border-r font-medium">
+				{id}
+			</TableCell>
+
+			<TableCell className="w-[50px] text-center">{user_id}</TableCell>
+
+			<TableCell>{username}</TableCell>
+
+			<TableCell>{first_name}</TableCell>
+
+			<TableCell>{last_name}</TableCell>
+
+			<TableCell>{email}</TableCell>
+
+			<TableCell>{gender}</TableCell>
+
+			<TableCell>{phone}</TableCell>
+
+			<TableCell>{role}</TableCell>
+
+			<TableCell>{created_at}</TableCell>
+
+			<TableCell className="sticky right-0 z-10 w-[110px] bg-background text-center">
+				{action}
+			</TableCell>
+		</TableRow>
 	);
 }

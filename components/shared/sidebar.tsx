@@ -6,74 +6,134 @@ import {
 	SidebarMenuItem,
 	SidebarMenuButton,
 	SidebarTriggerClose,
-	SidebarFooter,
 	SidebarHeader,
 	SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Settings, User, LogOut } from "lucide-react";
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
-// import ProfileShare from "@/components/shared/profileShare";
+import {
+	ChevronDown,
+	LayoutDashboard,
+	Settings,
+	User,
+	TrafficCone,
+} from "lucide-react";
+import {
+	Collapsible,
+	CollapsibleTrigger,
+	CollapsibleContent,
+} from "@/components/ui/collapsible";
+import { usePathname } from "next/navigation";
 
 export default function AppSidebar() {
+	const pathname = usePathname();
+
 	const items = [
-		{ id: "1", title: "Profile", href: "#", icon: <User /> },
 		{
-			id: "2",
+			id: 1,
 			title: "Dashboard",
 			href: "#",
 			icon: <LayoutDashboard />,
+			child: [],
 		},
 		{
-			id: "3",
+			id: 2,
 			title: "Management",
-			href: "/user",
-			icon: <User />,
+			href: "#",
+			icon: <TrafficCone />,
+			child: [
+				{
+					id: 1,
+					title: "User",
+					href: "/user",
+					icon: <User />,
+				},
+			],
 		},
 		{
-			id: "4",
+			id: 3,
 			title: "Settings",
 			href: "/settings",
 			icon: <Settings />,
+			child: [],
 		},
 	];
+
 	return (
 		<Sidebar collapsible="icon">
 			<SidebarTriggerClose className="absolute left-70 top-5 flex sm:hidden text-red-500" />
-			<SidebarHeader>
+			<SidebarHeader className="px-2 py-4">
 				<SidebarTrigger />
 			</SidebarHeader>
-			<SidebarContent className="my-30 px-2">
-				<SidebarMenu>
-					{items.map((item) => (
-						<SidebarMenuItem key={item.id}>
-							{/* tooltip shows the label when sidebar is icon-only */}
-							<SidebarMenuButton
-								asChild
-								tooltip={item.title}
-								className="my-1 hover:bg-blue-600 hover:text-white">
-								<a href={item.href}>
-									<span className="mr-2">{item.icon}</span>
-									<span className="text-md font-semibold">{item.title}</span>
-								</a>
-							</SidebarMenuButton>
-						</SidebarMenuItem>
-					))}
+
+			<SidebarContent className="px-2 py-4 my-10">
+				<SidebarMenu className="space-y-1">
+					{items.map((item) => {
+						const hasChild = item.child && item.child.length > 0;
+
+						const isParentActive = item.child?.some(
+							(child) => pathname === child.href,
+						);
+
+						return (
+							<SidebarMenuItem key={item.id}>
+								{hasChild ? (
+									<Collapsible defaultOpen={isParentActive}>
+										<CollapsibleTrigger asChild>
+											<SidebarMenuButton
+												className={`group w-full rounded-md px-3 py-2 flex items-center justify-between ${
+													isParentActive
+														? "bg-blue-600 text-white"
+														: "hover:bg-blue-600 hover:text-white"
+												}`}>
+												<div className="flex items-center gap-2">
+													{item.icon}
+													<span className="text-sm font-medium">
+														{item.title}
+													</span>
+												</div>
+
+												<ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
+											</SidebarMenuButton>
+										</CollapsibleTrigger>
+
+										<CollapsibleContent className="mt-1 space-y-1">
+											{item.child?.map((child) => {
+												const isChildActive = pathname === child.href;
+
+												return (
+													<SidebarMenuButton
+														key={child.id}
+														asChild
+														className="w-full rounded-md py-2 pl-8 pr-3">
+														<a
+															href={child.href}
+															className="flex items-center gap-2">
+															{child.icon}
+															<span className="text-sm">{child.title}</span>
+														</a>
+													</SidebarMenuButton>
+												);
+											})}
+										</CollapsibleContent>
+									</Collapsible>
+								) : (
+									<SidebarMenuButton
+										asChild
+										className={`w-full rounded-md px-3 py-2 ${
+											pathname === item.href
+												? "bg-blue-600 text-white"
+												: "hover:bg-blue-600 hover:text-white"
+										}`}>
+										<a href={item.href} className="flex items-center gap-2">
+											{item.icon}
+											<span className="text-sm font-medium">{item.title}</span>
+										</a>
+									</SidebarMenuButton>
+								)}
+							</SidebarMenuItem>
+						);
+					})}
 				</SidebarMenu>
 			</SidebarContent>
-			<SidebarFooter>
-				<div className="flex items-center gap-4">
-					<span>
-						<Avatar>
-							<AvatarImage
-								src="https://github.com/shadcn.png"
-								alt="@shadcn"
-								className="w-none"
-								title={"shadcn"}
-							/>
-						</Avatar>
-					</span>
-				</div>
-			</SidebarFooter>
 		</Sidebar>
 	);
 }
