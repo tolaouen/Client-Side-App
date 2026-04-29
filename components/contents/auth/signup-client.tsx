@@ -39,7 +39,7 @@ export default function SignupPage() {
 		setError("");
 		try {
 			await authService.create(data);
-			router.push("/settings");
+			router.push("/admin/settings");
 		} catch (err) {
 			setError(
 				err instanceof Error

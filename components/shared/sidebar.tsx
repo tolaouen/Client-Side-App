@@ -30,7 +30,7 @@ export default function AppSidebar() {
 		{
 			id: 1,
 			title: "Dashboard",
-			href: "#",
+			href: "/admin/dashboard",
 			icon: <LayoutDashboard />,
 			child: [],
 		},
@@ -43,7 +43,7 @@ export default function AppSidebar() {
 				{
 					id: 1,
 					title: "User",
-					href: "/user",
+					href: "/admin/user",
 					icon: <User />,
 				},
 			],
@@ -51,7 +51,7 @@ export default function AppSidebar() {
 		{
 			id: 3,
 			title: "Settings",
-			href: "/settings",
+			href: "/admin/settings",
 			icon: <Settings />,
 			child: [],
 		},

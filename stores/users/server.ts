@@ -1,7 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { get, post, del } from "@/utils/request";
+import { useQuery } from "@tanstack/react-query";
+import { get } from "@/utils/api/request";
 import { UserType } from "@/lib/validate/user/user_schema";
-import { UserType as CreateUserType } from "@/lib/validate/user/create_user";
 import {
 	user_query_key,
 	current_user_query_key,
@@ -29,6 +28,19 @@ export const useGetUsers = () => {
 		},
 	});
 };
+
+// GET single user
+export const useGetUserById = (id: number) => {
+	return useQuery({
+		queryKey: [...user_query_key, id],
+		queryFn: async () => {
+			const response = await get<UserType>(`/user/${id}`);
+			return response;
+		},
+		enabled: !!id,
+	});
+};
+
 // Search by Key word
 export const useGetUserSearch = (keyword?: string) => {
 	const cleanKeyword = keyword?.trim();
@@ -39,41 +51,11 @@ export const useGetUserSearch = (keyword?: string) => {
 			get<UserType[]>(`/user/search/`, { query: cleanKeyword }).catch(
 				(error) => {
 					if (error?.response?.status === 404) {
-						return []; 
+						return [];
 					}
-					throw error; 
+					throw error;
 				},
 			),
 		enabled: !!cleanKeyword,
 	});
 };
-
-// MUTATE users (create / update / delete)
-const useMutateUser = () => {
-	const queryClient = useQueryClient();
-
-	const createUser = useMutation({
-		mutationFn: async (newUser: CreateUserType) => {
-			console.log("[CREATE USER] payload:", newUser)
-			const response = await post<CreateUserType>("/user", newUser);
-			return response;
-		},
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: user_query_key });
-		},
-	});
-
-	const deleteUser = useMutation({
-		mutationFn: async (userId: string) => {
-			const response = await del<UserType>(`/user/${userId}`);
-			return response;
-		},
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: user_query_key });
-		},
-	});
-
-	return { createUser, deleteUser };
-};
-
-export default useMutateUser;

@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Edit, Eye, Ellipsis, Trash2 } from "lucide-react";
+import { Ellipsis } from "lucide-react";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -8,45 +8,30 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
-export default function ColumnClient() {
-	const action = [
-		{
-			id: 1,
-			detail: {
-				title: "View",
-				icon: <Eye />,
-			},
-		},
-		{
-			id: 2,
-			detail: {
-				title: "Edit",
-				icon: <Edit />,
-			},
-		},
-		{
-			id: 3,
-			detail: {
-				title: "Delete",
-				className: "text-red-500",
-				icon: <Trash2 className="text-red-500" />,
-			},
-		},
-	];
+interface ActionDropdownProps {
+	actions: {
+		title: string;
+		icon: React.ReactNode;
+		className?: string;
+		onClick?: () => void;
+	}[];
+}
+
+export default function ActionDropdown({ actions }: ActionDropdownProps) {
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
-				<Button variant={"destructive"} className="rounded-full bg-destructive text-white">
+				<Button
+					variant={"destructive"}
+					className="rounded-full bg-destructive text-white">
 					<Ellipsis />
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent>
-				{action.map((item) => (
-					<DropdownMenuItem key={item.id}>
-						<span className="mr-2">{item.detail.icon}</span>
-						<span className={cn(item.detail.className)}>
-							{item.detail.title}
-						</span>
+				{actions.map((item) => (
+					<DropdownMenuItem key={item.title} onClick={item.onClick}>
+						<span className="mr-2">{item.icon}</span>
+						<span className={cn(item.className)}>{item.title}</span>
 					</DropdownMenuItem>
 				))}
 			</DropdownMenuContent>
