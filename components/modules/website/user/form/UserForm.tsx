@@ -34,42 +34,84 @@ import {
 } from "@/components/ui/select";
 
 import {
-	UserType,
 	UserSchema,
 	UserDefault,
+	UpdateUser,
 } from "@/lib/validate/user/create_user";
 import { useForm } from "react-hook-form";
 import { ActionButton } from "@/components/shared/reausable/ActionButton";
-import useMutateUser from "@/stores/users/server";
-import { toast } from "sonner";
-import { formatDate, isValidDate } from "@/components/shared/format/FormatDate";
+import useMutateUser from "@/stores/users/useMutateUser";
+import { formatDate, isValidDate } from "@/utils/format/FormatDate";
 
 type Props = {
 	onClose: () => void;
+	data: any;
 };
 
-// CreateUserForm.tsx
-export default function CreateUserForm({ onClose }: Props) {
+export default function UserForm({ onClose, data }: Props) {
 	const [open, setOpen] = React.useState(false);
 	const [date, setDate] = React.useState<Date | undefined>(
 		new Date("2025-06-01"),
 	);
 	const [month, setMonth] = React.useState<Date | undefined>(date);
 	const [value, setValue] = React.useState(formatDate(date));
-	const form = useForm<UserType>({
+
+	// API Call request
+	const { createUser, updateUser } = useMutateUser();
+	const isEditMode = !!data?.id;
+	const form = useForm({
+		resolver: zodResolver(isEditMode ? UpdateUser : UserSchema),
 		defaultValues: UserDefault,
-		resolver: zodResolver(UserSchema),
+		mode: "onChange",
 	});
 
-	const { createUser } = useMutateUser();
+	React.useEffect(() => {
+		if (isEditMode && data) {
+			form.reset({
+				first_name: data?.first_name,
+				last_name: data?.last_name,
+				username: data?.username,
+				email: data?.email,
+				phone: data?.phone,
+				role_id: data?.role_id,
+				gender: data?.gender,
+				password: data?.password,
+				verify_password: data?.verify_password,
+			});
 
-	const onSubmit = async (data: UserType) => {
-		try {
-			await createUser.mutateAsync(data);
-			toast.success("User created successfully");
-			onClose();
-		} catch (error) {
-			toast.error("Failed to create user");
+			if (data.date_of_birth) {
+				const date = new Date(data.date_of_birth);
+				setValue(formatDate(date));
+				setDate(date);
+				setMonth(date);
+			}
+		}
+	}, [isEditMode, data]);
+
+	const onSubmit = (values: any) => {
+		const payload = {
+			...values,
+			date_of_birth: values.date_of_birth
+				? new Date(values.date_of_birth).toISOString()
+				: undefined,
+		};
+
+		if (!payload.password) {
+			delete payload.password;
+			delete payload.verify_password;
+		}
+
+		if (isEditMode && data?.id) {
+			updateUser.mutate(
+				{ ...payload, id: data.id },
+				{
+					onSuccess: () => onClose(),
+				},
+			);
+		} else {
+			createUser.mutate(payload, {
+				onSuccess: () => onClose(),
+			});
 		}
 	};
 
@@ -296,9 +338,9 @@ export default function CreateUserForm({ onClose }: Props) {
 			<ActionButton
 				title="Save"
 				cancel="Cancel"
-				loading={false}
-				disabled={false}
-				onSubmit={() => onSubmit(form.getValues())}
+				loading={isEditMode ? updateUser.isPending : createUser.isPending}
+				disabled={isEditMode ? updateUser.isPending : createUser.isPending}
+				onSubmit={form.handleSubmit(onSubmit)}
 			/>
 		</Form>
 	);

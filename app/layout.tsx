@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import QueryProvider from "@/providers/query-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
+import RouteGuard from "@/config/RouteGuard";
 
 export const metadata: Metadata = {
 	title: "E System",
@@ -16,8 +17,14 @@ export default function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body className="min-h-full flex flex-col">
-				<ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-					<QueryProvider>{children}</QueryProvider>
+				<ThemeProvider
+					attribute="class"
+					defaultTheme="dark"
+					enableSystem
+					disableTransitionOnChange>
+					<QueryProvider>
+						<RouteGuard>{children}</RouteGuard>
+					</QueryProvider>
 				</ThemeProvider>
 			</body>
 		</html>

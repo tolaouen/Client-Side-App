@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import ShapeGrid from "@/components/ShapeGrid";
 import Link from "next/link";
@@ -23,6 +22,8 @@ import {
 import { useRouter } from "next/navigation";
 import { authService } from "@/services/api-auth";
 import { tokenStore } from "@/stores/token";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { Mail } from "lucide-react";
 
 export default function SigninPage() {
 	const [error, setError] = React.useState("");
@@ -37,14 +38,14 @@ export default function SigninPage() {
 		setError("");
 		try {
 			await authService.login({ email: data.email, password: data.password });
-			router.push("/settings");
+			router.push("/admin/settings");
 		} catch (err) {
 			setError(
 				err instanceof Error ? err.message : "Invalid Email and Password",
 			);
 		}
 	};
-    
+
 	React.useEffect(() => {
 		if (!tokenStore.hasAccessToken() || tokenStore.isTokenExpired()) {
 			tokenStore.clearAccessToken();
@@ -74,12 +75,16 @@ export default function SigninPage() {
 						</svg>
 					</div>
 				</div>
+				<div>
+					<h1 className="text-white font-bold text-center text-2xl">
+						Welcome Back!
+					</h1>
+				</div>
 
 				<CardHeader className="mb-8 space-y-1 p-0 text-center">
-					<h1 className="text-[22px] font-medium text-white">
+					<h1 className="text-[18px] font-medium text-white">
 						Sign in to your account to continue
 					</h1>
-
 				</CardHeader>
 
 				<CardContent className="space-y-5 p-0">
@@ -92,12 +97,18 @@ export default function SigninPage() {
 									<FormItem>
 										<FormLabel className="text-white">Email Address</FormLabel>
 										<FormControl>
-											<Input
-												type="text"
-												placeholder="you@example.com"
-												{...field}
-												className="rounded-sm py-5 text-white"
-											/>
+											<InputGroup>
+												<InputGroupInput
+													id="inline-start-input"
+													type="text"
+													placeholder="you@example.com"
+													{...field}
+													className="rounded-sm py-5 text-white"
+												/>
+												<InputGroupAddon align="inline-start">
+													<Mail className="text-white" />
+												</InputGroupAddon>
+											</InputGroup>
 										</FormControl>
 									</FormItem>
 								)}

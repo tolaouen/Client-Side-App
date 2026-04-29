@@ -1,6 +1,7 @@
 import {
 	Dialog,
 	DialogContent,
+	DialogDescription,
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
@@ -30,6 +31,7 @@ export default function DialogForm({
 			<div onClick={() => onOpenChange(true)}>{triggers}</div>
 			<Dialog open={open} onOpenChange={onOpenChange}>
 				<DialogContent
+					aria-describedby={undefined}
 					style={{
 						width,
 						maxWidth: width,
@@ -40,6 +42,7 @@ export default function DialogForm({
 					className="rounded-sm p-6 absolute top-[340px] ">
 					<DialogHeader className="mb-5">
 						<DialogTitle className="text-2xl">{title}</DialogTitle>
+						<DialogDescription></DialogDescription>
 					</DialogHeader>
 					{content}
 				</DialogContent>

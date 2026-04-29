@@ -111,6 +111,21 @@ export const put = async <O>(
 	}
 };
 
+export const patch = async <O>(
+    urlPath: string,
+    data?: Record<string, unknown>,
+): Promise<O> => {
+    try {
+        console.log(`[API] PATCH ${baseUrl(urlPath)}`);
+        const response = await axiosInstance.patch<O>(baseUrl(urlPath), data);
+        console.log(`[API] Response 200 OK`);
+        return response.data;
+    } catch (error) {
+        console.error(`[API] Error:`, error);
+        return Promise.reject(error);
+    }
+};
+
 export const del = async <O>(
 	urlPath: string,
 	data?: Record<string, unknown>,

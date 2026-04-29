@@ -12,6 +12,7 @@ interface Props {
 	email: string;
 	gender: React.ReactNode;
 	phone: string;
+	date_of_birth: React.ReactNode;
 	created_at: string;
 	role: React.ReactNode;
 	action: React.ReactNode;
@@ -25,6 +26,7 @@ export default function TableUserContent({
 	last_name,
 	email,
 	gender,
+	date_of_birth,
 	phone,
 	role,
 	created_at,
@@ -49,6 +51,7 @@ export default function TableUserContent({
 			<TableCell>{gender}</TableCell>
 
 			<TableCell>{phone}</TableCell>
+			<TableCell>{date_of_birth}</TableCell>
 
 			<TableCell>{role}</TableCell>
 

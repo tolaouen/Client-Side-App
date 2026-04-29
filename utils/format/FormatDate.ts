@@ -12,3 +12,8 @@ export function isValidDate(date: Date | undefined) {
   if (!date) return false;
   return !isNaN(date.getTime());
 }
+// When get formate form backend
+export const formatDateFromServer = (date?: string) => {
+    if (!date) return "—";
+    return date.split("T")[0];
+};

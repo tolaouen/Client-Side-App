@@ -1,34 +1,37 @@
 "use client";
 import * as React from "react";
 import TableUserContent from "@/components/modules/website/user/TableUserContent";
+import TableUserHeader from "@/components/modules/website/user/TableUserHeader";
 import DialogForm from "@/components/shared/reausable/DialogShare";
 import { Badge } from "@/components/ui/badge";
-import {
-	Table,
-	TableCell,
-	TableHead,
-	TableHeader,
-	TableRow,
-	TableBody,
-} from "@/components/ui/table";
+import { Edit, Eye, Trash2 } from "lucide-react";
+import { Table, TableCell, TableRow, TableBody } from "@/components/ui/table";
 import HeaderUser from "./Header";
-import { useGetUserSearch, useGetUsers } from "@/stores/users/server";
+import {
+	useGetUserById,
+	useGetUserSearch,
+	useGetUsers,
+} from "@/stores/users/server";
 import { LoadingContent } from "@/components/contents/loading/loading_content";
-import ColumnClient from "@/components/modules/website/user/column";
-import CreateUserForm from "@/components/modules/website/user/form/CreateUser";
+import ActionDropdown from "@/components/modules/website/user/column";
+import UserForm from "@/components/modules/website/user/form/UserForm";
 import ButtonCreate from "./buttonCreate";
+import { formatDateFromServer } from "@/utils/format/FormatDate";
 
 export default function TableClient() {
 	const [keyword, setKeyword] = React.useState("");
 	const [open, setOpen] = React.useState(false);
+	const [selectedId, setSelectedId] = React.useState<number>(0);
 
 	const { data: users, isLoading, isError } = useGetUsers();
+
+	const { data: user_id } = useGetUserById(selectedId);
+
 	const {
 		data: searchedUsers,
 		isLoading: isSearchLoading,
 		isError: isSearchError,
 	} = useGetUserSearch(keyword);
-
 	const isSearching = !!keyword?.trim();
 	const displayUsers = isSearching ? searchedUsers ?? [] : users ?? [];
 	const isLoadingData = isSearching ? isSearchLoading : isLoading;
@@ -42,12 +45,39 @@ export default function TableClient() {
 		);
 	if (isError) return <p>Failed to load users.</p>;
 	if (!users) return <p>No users found.</p>;
+
+	const actions = (id: number) => [
+		{
+			icon: <Eye />,
+			title: "View",
+			onClick: () => {
+				console.log("View");
+			},
+		},
+		{
+			icon: <Edit />,
+			title: "Edit",
+			onClick: () => {
+				setSelectedId(id);
+				setOpen(true);
+			},
+		},
+		{
+			icon: <Trash2 className="text-red-500" />,
+			title: "Delete",
+			onClick: () => {
+				console.log("Delete");
+			},
+			className: "text-red-500",
+		},
+	];
 	return (
 		<main>
 			<div className="mb-4 flex flex-row justify-between gap-3 sm:flex-row sm:items-center sm:justify-between">
 				<div className="text-lg font-semibold">User List</div>
 
 				<div className="flex flex-row gap-2 sm:flex-row sm:items-center">
+					{/* Create Form */}
 					<DialogForm
 						title="Create User Management"
 						width={1000}
@@ -55,51 +85,39 @@ export default function TableClient() {
 						open={open}
 						onOpenChange={setOpen}
 						triggers={<ButtonCreate title="Create" />}
-						content={<CreateUserForm onClose={() => setOpen(false)} />}
+						content={<UserForm onClose={() => setOpen(false)} data={users} />}
+					/>
+					{/* Update Form */}
+					<DialogForm
+						title="Update User Management"
+						width={1000}
+						height={400}
+						open={open}
+						onOpenChange={setOpen}
+						triggers={<></>}
+						content={<UserForm onClose={() => setOpen(false)} data={user_id} />}
 					/>
 
 					<HeaderUser onSearch={setKeyword} />
 				</div>
 			</div>
 			<div className="w-full min-w-0 rounded-xl border bg-background shadow-sm">
-				<div className="w-full max-w-full overflow-x-auto overflow-y-auto">
-					<Table>
-						<TableHeader className="sticky top-0 z-20 bg-blue-600">
-							<TableRow className="hover:bg-blue-600">
-								<TableHead className="w-[50px] text-center border-r font-semibold text-white">
-									ID
-								</TableHead>
-								<TableHead className="w-[70px] font-semibold text-center text-white">
-									User ID
-								</TableHead>
-								<TableHead className="font-semibold text-white">
-									Username
-								</TableHead>
-								<TableHead className="font-semibold text-white">
-									First Name
-								</TableHead>
-								<TableHead className="font-semibold text-white">
-									Last Name
-								</TableHead>
-								<TableHead className="font-semibold text-white">
-									Email
-								</TableHead>
-								<TableHead className="font-semibold text-white">
-									Gender
-								</TableHead>
-								<TableHead className="font-semibold text-white">
-									Phone
-								</TableHead>
-								<TableHead className="font-semibold text-white">Role</TableHead>
-								<TableHead className="font-semibold text-white">
-									Created At
-								</TableHead>
-								<TableHead className="sticky right-0 z-30 w-[110px] bg-blue-600 text-center font-semibold text-white">
-									Action
-								</TableHead>
-							</TableRow>
-						</TableHeader>
-
+				<div className="h-[600px] overflow-y-auto overflow-x-auto relative">
+					<Table className="min-w-max">
+						<TableUserHeader
+							id="ID"
+							user_id="User ID"
+							username="Username"
+							first_name="First Name"
+							last_name="Last Name"
+							email="Email"
+							gender="Gender"
+							phone="Phone"
+							date_of_birth="Date of Birth"
+							role="Role"
+							created_at="Created At"
+							action="Action"
+						/>
 						<TableBody>
 							{isLoadingData ? (
 								<TableRow>
@@ -138,12 +156,27 @@ export default function TableClient() {
 										gender={
 											<Badge
 												className={
-													user?.gender === "m" ? "bg-green-500" : "bg-pink-500"
+													user?.gender === "m"
+														? "bg-green-500"
+														: user?.gender === "f"
+														? "bg-pink-500"
+														: "bg-foreground text-muted-foreground"
 												}>
-												{user?.gender === "m" ? "Male" : "Female"}
+												{user?.gender === "m"
+													? "Male"
+													: user?.gender === "f"
+													? "Female"
+													: "N/A"}
 											</Badge>
 										}
-										phone={user?.phone || "—"}
+										phone={user?.phone || "N/A"}
+										date_of_birth={
+											user?.date_of_birth ? (
+												new Date(user.date_of_birth).toISOString().split("T")[0]
+											) : (
+												<div className="text-muted-foreground">N/A</div>
+											)
+										}
 										role={
 											<Badge
 												className={
@@ -154,14 +187,8 @@ export default function TableClient() {
 												{user?.role_id === 1 ? "User" : "Admin"}
 											</Badge>
 										}
-										created_at={
-											user?.date_of_birth
-												? new Date(user.date_of_birth)
-														.toISOString()
-														.split("T")[0]
-												: "—"
-										}
-										action={<ColumnClient />}
+										created_at={formatDateFromServer(user?.created_at)}
+										action={<ActionDropdown actions={actions(user.id)} />}
 									/>
 								))
 							)}

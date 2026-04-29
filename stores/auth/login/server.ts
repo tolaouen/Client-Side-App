@@ -1,6 +1,6 @@
 import { LoginRequest, LoginResponse } from "@/types/auth";
 import { tokenStore } from "@/stores/token";
-import { postForm } from "@/utils/request";
+import { postForm } from "@/utils/api/request";
 import { useMutation } from "@tanstack/react-query";
 
 // LOGIN mutation
