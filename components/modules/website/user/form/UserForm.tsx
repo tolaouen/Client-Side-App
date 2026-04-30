@@ -338,6 +338,7 @@ export default function UserForm({ onClose, data }: Props) {
 			<ActionButton
 				title="Save"
 				cancel="Cancel"
+				onCancel={() => onClose()}
 				loading={isEditMode ? updateUser.isPending : createUser.isPending}
 				disabled={isEditMode ? updateUser.isPending : createUser.isPending}
 				onSubmit={form.handleSubmit(onSubmit)}

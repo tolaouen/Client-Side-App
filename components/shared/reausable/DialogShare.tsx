@@ -15,6 +15,7 @@ interface DialogProps {
 	content: React.ReactNode;
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
+	onClose?: () => void;
 }
 
 export default function DialogForm({
@@ -25,6 +26,7 @@ export default function DialogForm({
 	height = 400,
 	open,
 	onOpenChange,
+	onClose,
 }: DialogProps) {
 	return (
 		<>
@@ -32,6 +34,7 @@ export default function DialogForm({
 			<Dialog open={open} onOpenChange={onOpenChange}>
 				<DialogContent
 					aria-describedby={undefined}
+					onInteractOutside={(e) => e.preventDefault()} //  block click outside
 					style={{
 						width,
 						maxWidth: width,
@@ -39,7 +42,7 @@ export default function DialogForm({
 						maxHeight: "90vh",
 						overflowY: "auto",
 					}}
-					className="rounded-sm p-6 absolute top-[340px] ">
+					className="rounded-sm p-6 absolute top-[340px] [&>button]:bg-[#009efa] [&>button]:rounded-full">
 					<DialogHeader className="mb-5">
 						<DialogTitle className="text-2xl">{title}</DialogTitle>
 						<DialogDescription></DialogDescription>

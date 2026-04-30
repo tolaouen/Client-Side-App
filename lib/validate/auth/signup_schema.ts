@@ -6,7 +6,7 @@ export const signupSchema = z
 		first_name: z.string().min(1, "First name is required"),
 		last_name: z.string().min(1, "Last name is required"),
 		email: z.string().email("Please enter a valid email address"),
-		phone: z.string().min(1, "Phone number is required"),
+		// phone: z.string().min(1, "Phone number is required"),
 		password: z.string().min(8, "Password must be at least 8 characters long"),
 		verify_password: z
 			.string()
@@ -56,7 +56,7 @@ export const signupDefault: signUpType = {
 	first_name: "",
 	last_name: "",
 	email: "",
-	phone: "",
+	// phone: "",
 	password: "",
 	verify_password: "",
 };

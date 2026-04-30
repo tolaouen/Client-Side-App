@@ -103,10 +103,10 @@ export default function SigninPage() {
 													type="text"
 													placeholder="you@example.com"
 													{...field}
-													className="rounded-sm py-5 text-white"
+													className="rounded-sm py-5"
 												/>
 												<InputGroupAddon align="inline-start">
-													<Mail className="text-white" />
+													<Mail/>
 												</InputGroupAddon>
 											</InputGroup>
 										</FormControl>
