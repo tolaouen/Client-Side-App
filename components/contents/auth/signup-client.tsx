@@ -23,6 +23,8 @@ import {
 	signUpType,
 } from "@/lib/validate/auth/signup_schema";
 import { useRouter } from "next/navigation";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { Mail } from "lucide-react";
 
 export default function SignupPage() {
 	const [submit, setSubmit] = React.useState(false);
@@ -32,6 +34,7 @@ export default function SignupPage() {
 	const form = useForm<signUpType>({
 		resolver: zodResolver(signupSchema),
 		defaultValues: signupDefault,
+		mode: "onChange",
 	});
 
 	const onSubmit = async (data: signUpType) => {
@@ -133,34 +136,22 @@ export default function SignupPage() {
 									<FormItem>
 										<FormLabel className="text-white">Email Address</FormLabel>
 										<FormControl>
-											<Input
-												type="text"
-												placeholder="you@example.com"
-												{...field}
-												className="rounded-sm py-5 text-white"
-											/>
+											<InputGroup>
+												<InputGroupInput
+													id="inline-start-input"
+													type="text"
+													placeholder="you@example.com"
+													{...field}
+													className="rounded-sm py-5"
+												/>
+												<InputGroupAddon align="inline-start">
+													<Mail />
+												</InputGroupAddon>
+											</InputGroup>
 										</FormControl>
 									</FormItem>
 								)}
 							/>
-							<FormField
-								control={form.control}
-								name="phone"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel className="text-white">Phone Number</FormLabel>
-										<FormControl>
-											<Input
-												type="text"
-												placeholder="Your Phone Number"
-												{...field}
-												className="rounded-sm py-5 text-white"
-											/>
-										</FormControl>
-									</FormItem>
-								)}
-							/>
-
 							<FormField
 								control={form.control}
 								name="password"

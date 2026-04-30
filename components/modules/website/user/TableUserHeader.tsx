@@ -31,7 +31,7 @@ export default function TableUserHeader({
 }: TableProp) {
 	return (
 		<>
-			<TableHeader className="sticky top-0 z-10">
+			<TableHeader className="sticky top-0 z-10 bg-blue-500">
 				<TableRow>
 					<TableHead className="w-[50px] text-center border-r font-semibold">
 						{id}

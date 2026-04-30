@@ -1,3 +1,4 @@
+import { is } from "date-fns/locale";
 import z from "zod";
 
 export const UserSchema = z.object({
@@ -12,6 +13,7 @@ export const UserSchema = z.object({
 	date_of_birth: z.string().min(1, "Date of birth is required"),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
+	is_active: z.boolean().optional(),
 });
 
 export const UpdateUser = UserSchema.extend({
@@ -39,4 +41,5 @@ export const UserDefault: UserType = {
 	role_id: 1,
 	created_at: "",
 	updated_at: "",
+	is_active: false,
 };
