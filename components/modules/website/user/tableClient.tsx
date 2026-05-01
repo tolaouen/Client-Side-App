@@ -20,6 +20,7 @@ import ButtonCreate from "./buttonCreate";
 import { formatDateFromServer } from "@/utils/format/FormatDate";
 import UserViewDetail from "@/components/modules/website/user/form/UserView";
 import { UserRequest } from "@/types/detail/usertype";
+import useMutateUser from "@/stores/users/useMutateUser";
 
 export default function TableClient() {
 	const [keyword, setKeyword] = React.useState("");
@@ -32,6 +33,7 @@ export default function TableClient() {
 	// API Call
 	const { data: users, isLoading, isError } = useGetUsers();
 	const { data: user_id } = useGetUserById(selectedEditId);
+	const { deleteUser } = useMutateUser();
 
 	const {
 		data: searchedUsers,
@@ -73,7 +75,7 @@ export default function TableClient() {
 			icon: <Trash2 className="text-red-500" />,
 			title: "Delete",
 			onClick: () => {
-				console.log("Delete");
+				deleteUser.mutate(id.toString());
 			},
 			className: "text-red-500",
 		},
@@ -189,15 +191,7 @@ export default function TableClient() {
 												</Badge>
 											}
 											phone={user?.phone || "N/A"}
-											date_of_birth={
-												user?.date_of_birth ? (
-													new Date(user.date_of_birth)
-														.toISOString()
-														.split("T")[0]
-												) : (
-													<div className="text-muted-foreground">N/A</div>
-												)
-											}
+											date_of_birth={formatDateFromServer(user?.date_of_birth)}
 											role={
 												<Badge
 													className={

@@ -23,8 +23,13 @@ import {
 	signUpType,
 } from "@/lib/validate/auth/signup_schema";
 import { useRouter } from "next/navigation";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupInput,
+} from "@/components/ui/input-group";
 import { Mail } from "lucide-react";
+import { LoadingButton } from "@/components/contents/loading/loading-button";
 
 export default function SignupPage() {
 	const [submit, setSubmit] = React.useState(false);
@@ -53,7 +58,6 @@ export default function SignupPage() {
 			setSubmit(false);
 		}
 	};
-
 	return (
 		<div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background-tertiary p-6 text-white">
 			{/* Background animation */}
@@ -192,7 +196,7 @@ export default function SignupPage() {
 								type="submit"
 								className="h-[42px] w-full bg-blue-600 hover:bg-blue-700"
 								disabled={submit}>
-								{submit ? "Sign Up..." : "Sign Up"}
+								{submit ? <LoadingButton /> : "Sign Up"}
 							</Button>
 							{error && <p className="text-sm text-red-600">{error}</p>}
 						</form>
