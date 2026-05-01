@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { useGetUserById } from "@/stores/users/server";
 import { UserRequest } from "@/types/detail/usertype";
 import { LoadingContent } from "@/components/contents/loading/loading_content";
+import { formatDateFromServer } from "@/utils/format/FormatDate";
 import {
 	User,
 	Mail,
@@ -70,13 +71,7 @@ export default function UserViewDetail({ data }: viewProps) {
 					/>
 					<TableRow
 						label="Data Of Birth"
-						value={
-							user_id?.date_of_birth ? (
-								new Date(user_id?.date_of_birth).toISOString().split("T")[0]
-							) : (
-								<div className="text-muted-foreground">N/A</div>
-							)
-						}
+						value={formatDateFromServer(user_id?.date_of_birth)}
 						icon={<CalendarPlus className="text-[#0074ff]" />}
 					/>
 					<TableRow
@@ -112,13 +107,7 @@ export default function UserViewDetail({ data }: viewProps) {
 					/>
 					<TableRow
 						label="Created At"
-						value={
-							user_id?.created_at ? (
-								new Date(user_id?.created_at).toISOString().split("T")[0]
-							) : (
-								<div className="text-muted-foreground">N/A</div>
-							)
-						}
+						value={formatDateFromServer(user_id?.created_at)}
 						icon={<CalendarClock className="text-[#0074ff]" />}
 					/>
 					<TableRow

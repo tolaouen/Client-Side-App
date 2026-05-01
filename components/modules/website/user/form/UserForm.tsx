@@ -114,7 +114,6 @@ export default function UserForm({ onClose, data }: Props) {
 			});
 		}
 	};
-
 	return (
 		<Form {...form}>
 			<div className="lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-1 grid-cols-1 grid gap-4">

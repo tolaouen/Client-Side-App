@@ -22,8 +22,13 @@ import {
 import { useRouter } from "next/navigation";
 import { authService } from "@/services/api-auth";
 import { tokenStore } from "@/stores/token";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupInput,
+} from "@/components/ui/input-group";
 import { Mail } from "lucide-react";
+import { LoadingButton } from "@/components/contents/loading/loading-button";
 
 export default function SigninPage() {
 	const [error, setError] = React.useState("");
@@ -106,7 +111,7 @@ export default function SigninPage() {
 													className="rounded-sm py-5"
 												/>
 												<InputGroupAddon align="inline-start">
-													<Mail/>
+													<Mail />
 												</InputGroupAddon>
 											</InputGroup>
 										</FormControl>
@@ -142,7 +147,7 @@ export default function SigninPage() {
 								type="submit"
 								className="h-[42px] w-full bg-blue-600 hover:bg-blue-700"
 								disabled={form.formState.isSubmitting}>
-								{form.formState.isSubmitting ? "Signing in..." : "Sign in"}
+								{form.formState.isSubmitting ? <LoadingButton /> : "Sign in"}
 							</Button>
 							{error && <p className="text-sm text-red-600">{error}</p>}
 						</form>
