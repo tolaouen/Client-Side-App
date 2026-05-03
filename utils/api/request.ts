@@ -5,9 +5,13 @@ const axiosInstance = axios.create();
 
 const baseUrl = (path: string) => {
 	const base = process.env.NEXT_PUBLIC_API_URL;
+
+	if (!base) {
+		throw new Error("NEXT_PUBLIC_API_URL is not defined");
+	}
+
 	return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 };
-
 // Axios interceptor to add headers to all requests
 axiosInstance.interceptors.request.use((config) => {
 	const accessToken = tokenStore.getAccessToken();
@@ -51,7 +55,11 @@ export const get = async <O>(
 		console.log(`[API] Response 200 OK`);
 		return response.data;
 	} catch (error) {
-		console.error(`[API] Error:`, error);
+		if (axios.isAxiosError(error)) {
+			console.error(`[API] Status:`, error.response?.status);
+			console.error(`[API] Message:`, error.response?.data);
+			console.error(`[API] URL:`, error.config?.url);
+		}
 		return Promise.reject(error);
 	}
 };
@@ -112,18 +120,18 @@ export const put = async <O>(
 };
 
 export const patch = async <O>(
-    urlPath: string,
-    data?: Record<string, unknown>,
+	urlPath: string,
+	data?: Record<string, unknown>,
 ): Promise<O> => {
-    try {
-        console.log(`[API] PATCH ${baseUrl(urlPath)}`);
-        const response = await axiosInstance.patch<O>(baseUrl(urlPath), data);
-        console.log(`[API] Response 200 OK`);
-        return response.data;
-    } catch (error) {
-        console.error(`[API] Error:`, error);
-        return Promise.reject(error);
-    }
+	try {
+		console.log(`[API] PATCH ${baseUrl(urlPath)}`);
+		const response = await axiosInstance.patch<O>(baseUrl(urlPath), data);
+		console.log(`[API] Response 200 OK`);
+		return response.data;
+	} catch (error) {
+		console.error(`[API] Error:`, error);
+		return Promise.reject(error);
+	}
 };
 
 export const del = async <O>(
