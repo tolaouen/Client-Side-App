@@ -11,10 +11,12 @@ import {
 } from "@/components/ui/sidebar";
 import {
 	ChevronDown,
-	LayoutDashboard,
 	Settings,
 	User,
 	TrafficCone,
+	LayoutGrid,
+	FolderDot,
+	Gauge,
 } from "lucide-react";
 import {
 	Collapsible,
@@ -22,16 +24,26 @@ import {
 	CollapsibleContent,
 } from "@/components/ui/collapsible";
 import { usePathname } from "next/navigation";
+import { tokenStore } from "@/stores/token";
+import { useGetUserById } from "@/stores/users/server";
 
 export default function AppSidebar() {
 	const pathname = usePathname();
+
+	const token = tokenStore.getAccessToken();
+	const userId = token ? JSON.parse(atob(token.split(".")[1])).sub : null;
+	const { data: currentUser } = useGetUserById(Number(userId));
+
+	// adjust role_id based on your roles table
+	const userRole = currentUser?.role_id === 1 ? "admin" : "user";
 
 	const items = [
 		{
 			id: 1,
 			title: "Dashboard",
 			href: "/admin/dashboard",
-			icon: <LayoutDashboard />,
+			icon: <Gauge />,
+			roles: ["admin", "user"],
 			child: [],
 		},
 		{
@@ -39,23 +51,49 @@ export default function AppSidebar() {
 			title: "Management",
 			href: "#",
 			icon: <TrafficCone />,
+			roles: ["user"],
 			child: [
 				{
 					id: 1,
 					title: "User",
 					href: "/admin/user",
 					icon: <User />,
+					roles: ["user"],
 				},
 			],
 		},
 		{
 			id: 3,
+			title: "App",
+			href: "#",
+			icon: <LayoutGrid />,
+			roles: ["admin", "user"],
+			child: [
+				{
+					id: 1,
+					title: "Tour Admin",
+					href: "/tour-admin/manages",
+					icon: <FolderDot />,
+					roles: ["admin", "user"],
+				},
+			],
+		},
+		{
+			id: 4,
 			title: "Settings",
 			href: "/admin/settings",
 			icon: <Settings />,
+			roles: ["admin", "user"],
 			child: [],
 		},
 	];
+
+	const filteredItems = items
+		.filter((item) => item.roles.includes(userRole))
+		.map((item) => ({
+			...item,
+			child: item.child.filter((child) => child.roles.includes(userRole)),
+		}));
 
 	return (
 		<Sidebar collapsible="icon">
@@ -66,9 +104,8 @@ export default function AppSidebar() {
 
 			<SidebarContent className="px-2 py-4 my-10">
 				<SidebarMenu className="space-y-1">
-					{items.map((item) => {
+					{filteredItems.map((item) => {
 						const hasChild = item.child && item.child.length > 0;
-
 						const isParentActive = item.child?.some(
 							(child) => pathname === child.href,
 						);
@@ -90,29 +127,24 @@ export default function AppSidebar() {
 														{item.title}
 													</span>
 												</div>
-
 												<ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
 											</SidebarMenuButton>
 										</CollapsibleTrigger>
 
 										<CollapsibleContent className="mt-1 space-y-1">
-											{item.child?.map((child) => {
-												const isChildActive = pathname === child.href;
-
-												return (
-													<SidebarMenuButton
-														key={child.id}
-														asChild
-														className="w-full rounded-md py-2 pl-8 pr-3">
-														<a
-															href={child.href}
-															className="flex items-center gap-2">
-															{child.icon}
-															<span className="text-sm">{child.title}</span>
-														</a>
-													</SidebarMenuButton>
-												);
-											})}
+											{item.child?.map((child) => (
+												<SidebarMenuButton
+													key={child.id}
+													asChild
+													className="w-full rounded-md py-2 pl-8 pr-3">
+													<a
+														href={child.href}
+														className="flex items-center gap-2">
+														{child.icon}
+														<span className="text-sm">{child.title}</span>
+													</a>
+												</SidebarMenuButton>
+											))}
 										</CollapsibleContent>
 									</Collapsible>
 								) : (

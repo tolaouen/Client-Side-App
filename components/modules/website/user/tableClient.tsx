@@ -13,7 +13,7 @@ import {
 	useGetUserSearch,
 	useGetUsers,
 } from "@/stores/users/server";
-import { LoadingContent } from "@/components/contents/loading/loading_content";
+import { Loadings } from "@/components/contents/loading/loading-dots";
 import ActionDropdown from "@/components/modules/website/user/column";
 import UserForm from "@/components/modules/website/user/form/UserForm";
 import ButtonCreate from "./buttonCreate";
@@ -29,6 +29,7 @@ export default function TableClient() {
 	const [viewDetail, setViewDetail] = React.useState<UserRequest>();
 	const [openView, setOpenView] = React.useState(false);
 	const [openEdit, setOpenEdit] = React.useState(false);
+	const [_openDelete, setOpenDelete] = React.useState(false);
 
 	// API Call
 	const { data: users, isLoading, isError } = useGetUsers();
@@ -48,7 +49,7 @@ export default function TableClient() {
 	if (isLoading)
 		return (
 			<div>
-				<LoadingContent />
+				<Loadings />
 			</div>
 		);
 	if (isError) return <p>Failed to load users.</p>;
@@ -75,7 +76,8 @@ export default function TableClient() {
 			icon: <Trash2 className="text-red-500" />,
 			title: "Delete",
 			onClick: () => {
-				deleteUser.mutate(id.toString());
+				deleteUser.mutate(id);
+				setOpenDelete(true);
 			},
 			className: "text-red-500",
 		},
@@ -119,6 +121,7 @@ export default function TableClient() {
 							triggers={<></>}
 							content={<UserViewDetail data={viewDetail} />}
 						/>
+
 						<HeaderUser onSearch={setKeyword} />
 					</div>
 				</div>

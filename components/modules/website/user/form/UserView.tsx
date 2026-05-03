@@ -15,12 +15,13 @@ import {
 	CalendarPlus,
 } from "lucide-react";
 import TableRow from "@/components/shared/view/TableRow";
-
+import { ActionButton } from "@/components/shared/reausable/ActionButton";
 type viewProps = {
 	data: UserRequest | undefined;
 };
 export default function UserViewDetail({ data }: viewProps) {
 	const { data: user_id, isLoading } = useGetUserById(data?.id as number);
+
 	if (isLoading) return <LoadingContent />;
 	return (
 		<div className="flex flex-col gap-6">
@@ -64,9 +65,7 @@ export default function UserViewDetail({ data }: viewProps) {
 					/>
 					<TableRow
 						label="Phone Number"
-						value={
-							user_id?.phone || <p className="text-muted-foreground">N/A</p>
-						}
+						value={user_id?.phone}
 						icon={<PhoneCall className="text-[#0074ff]" />}
 					/>
 					<TableRow
