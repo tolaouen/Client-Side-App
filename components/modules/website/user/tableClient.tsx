@@ -126,7 +126,7 @@ export default function TableClient() {
 					</div>
 				</div>
 				<div className="w-full min-w-0 rounded-xl border bg-background shadow-sm">
-					<div className="h-[600px] overflow-y-auto overflow-x-auto relative">
+					<div className="h-auto overflow-y-auto overflow-x-auto relative">
 						<Table className="min-w-max">
 							<TableUserHeader
 								id="ID"

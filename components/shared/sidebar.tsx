@@ -8,6 +8,7 @@ import {
 	SidebarTriggerClose,
 	SidebarHeader,
 	SidebarTrigger,
+	SidebarFooter,
 } from "@/components/ui/sidebar";
 import {
 	ChevronDown,
@@ -17,6 +18,7 @@ import {
 	LayoutGrid,
 	FolderDot,
 	Gauge,
+	Bolt,
 } from "lucide-react";
 import {
 	Collapsible,
@@ -26,6 +28,7 @@ import {
 import { usePathname } from "next/navigation";
 import { tokenStore } from "@/stores/token";
 import { useGetUserById } from "@/stores/users/server";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function AppSidebar() {
 	const pathname = usePathname();
@@ -60,6 +63,13 @@ export default function AppSidebar() {
 					icon: <User />,
 					roles: ["user"],
 				},
+				{
+					id: 2,
+					title: "Roles",
+					href: "/admin/role",
+					icon: <Bolt />,
+					roles: ["user"],
+				},
 			],
 		},
 		{
@@ -71,7 +81,7 @@ export default function AppSidebar() {
 			child: [
 				{
 					id: 1,
-					title: "Tour Admin",
+					title: "Bookings",
 					href: "/tour-admin/manages",
 					icon: <FolderDot />,
 					roles: ["admin", "user"],
@@ -166,6 +176,36 @@ export default function AppSidebar() {
 					})}
 				</SidebarMenu>
 			</SidebarContent>
+			<SidebarFooter className="relative top-[-50px]">
+				<SidebarMenu>
+					<SidebarMenuItem>
+						<Collapsible>
+							<CollapsibleTrigger asChild>
+								<SidebarMenuButton
+									size="lg"
+									className="gap-2 p-2 group-data-[collapsible=icon]:!size-12 group-data-[collapsible=icon]:!p-0 group-data-[collapsible=icon]:justify-start  ">
+									<Avatar className="h-8 w-8 shrink-0 rounded-lg">
+										<AvatarImage
+											src="https://github.com/shadcn.png"
+											alt="@shadcn"
+										/>
+										<AvatarFallback>CN</AvatarFallback>
+									</Avatar>
+
+									<div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
+										<span className="truncate font-medium">
+											{currentUser?.first_name} {currentUser?.last_name}
+										</span>
+										<span className="truncate text-xs text-muted-foreground">
+											{currentUser?.email}
+										</span>
+									</div>
+								</SidebarMenuButton>
+							</CollapsibleTrigger>
+						</Collapsible>
+					</SidebarMenuItem>
+				</SidebarMenu>
+			</SidebarFooter>
 		</Sidebar>
 	);
 }
