@@ -19,6 +19,9 @@ import {
 	FolderDot,
 	Gauge,
 	Bolt,
+	ChevronsUpDown,
+	LogOutIcon,
+	Sun,
 } from "lucide-react";
 import {
 	Collapsible,
@@ -29,6 +32,9 @@ import { usePathname } from "next/navigation";
 import { tokenStore } from "@/stores/token";
 import { useGetUserById } from "@/stores/users/server";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import DropdownClient from "@/components/shared/reausable/DropdownClient";
+import { ThemeSwitchMode } from "@/components/shared/reausable/ThemSwitchMode";
+import { LogoutButton } from "@/components/modules/auth/signout-mode";
 
 export default function AppSidebar() {
 	const pathname = usePathname();
@@ -95,6 +101,20 @@ export default function AppSidebar() {
 			icon: <Settings />,
 			roles: ["admin", "user"],
 			child: [],
+		},
+	];
+
+	const action = [
+		{
+			key: "1",
+			icon: <Sun />,
+			title: <ThemeSwitchMode />,
+		},
+		{
+			key: "2",
+			icon: <LogOutIcon className="text-red-500" />,
+			title: <LogoutButton />,
+			className:"text-red-500"
 		},
 	];
 
@@ -176,7 +196,7 @@ export default function AppSidebar() {
 					})}
 				</SidebarMenu>
 			</SidebarContent>
-			<SidebarFooter className="relative top-[-50px]">
+			<SidebarFooter>
 				<SidebarMenu>
 					<SidebarMenuItem>
 						<Collapsible>
@@ -199,6 +219,13 @@ export default function AppSidebar() {
 										<span className="truncate text-xs text-muted-foreground">
 											{currentUser?.email}
 										</span>
+									</div>
+
+									<div>
+										<DropdownClient
+											actions={action}
+											icon={<ChevronsUpDown />}
+										/>
 									</div>
 								</SidebarMenuButton>
 							</CollapsibleTrigger>

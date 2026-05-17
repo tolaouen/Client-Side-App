@@ -38,11 +38,11 @@ export const signupSchema = z
 
 		if (data.email) {
 			const emailDomain = data.email.split("@")[1];
-			if (emailDomain !== "example.com") {
+			if (emailDomain !== "gmail.com") {
 				ctx.addIssue({
 					code: z.ZodIssueCode.custom,
 					path: ["email"],
-					message: "Email domain must be 'example.com'.",
+					message: "Email domain must be 'gmail.com'.",
 				});
 			}
 		}

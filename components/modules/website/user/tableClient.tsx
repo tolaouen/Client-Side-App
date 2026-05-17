@@ -4,7 +4,7 @@ import TableUserContent from "@/components/modules/website/user/TableUserContent
 import TableUserHeader from "@/components/modules/website/user/TableUserHeader";
 import DialogForm from "@/components/shared/reausable/DialogShare";
 import { Badge } from "@/components/ui/badge";
-import { Edit, Eye, Trash2 } from "lucide-react";
+import { Edit, Eye, Trash2, Ellipsis } from "lucide-react";
 import { Table, TableCell, TableRow, TableBody } from "@/components/ui/table";
 import { Card } from "@/components/ui/card";
 import HeaderUser from "./Header";
@@ -14,7 +14,7 @@ import {
 	useGetUsers,
 } from "@/stores/users/server";
 import { Loadings } from "@/components/contents/loading/loading-dots";
-import ActionDropdown from "@/components/modules/website/user/column";
+import ActionDropdown from "@/components/shared/reausable/ActionDowndown";
 import UserForm from "@/components/modules/website/user/form/UserForm";
 import ButtonCreate from "./buttonCreate";
 import { formatDateFromServer } from "@/utils/format/FormatDate";
@@ -207,7 +207,11 @@ export default function TableClient() {
 											}
 											created_at={formatDateFromServer(user?.created_at)}
 											action={
-												<ActionDropdown actions={actions(user.id, user)} />
+												<ActionDropdown
+													actions={actions(user.id, user)}
+													icon={<Ellipsis />}
+													className="bg-red-500 rounded-full"
+												/>
 											}
 										/>
 									))
