@@ -108,7 +108,7 @@ export default function SignupPage() {
 										<FormControl>
 											<Input
 												type="text"
-												placeholder="Your Full Name"
+												placeholder="Your First Name"
 												{...field}
 												className="rounded-sm py-5 text-white"
 											/>
@@ -125,7 +125,7 @@ export default function SignupPage() {
 										<FormControl>
 											<Input
 												type="text"
-												placeholder="Your Full Name"
+												placeholder="Your Last Name"
 												{...field}
 												className="rounded-sm py-5 text-white"
 											/>
@@ -140,13 +140,13 @@ export default function SignupPage() {
 									<FormItem>
 										<FormLabel className="text-white">Email Address</FormLabel>
 										<FormControl>
-											<InputGroup>
+											<InputGroup className="h-11 rounded-sm">
 												<InputGroupInput
 													id="inline-start-input"
 													type="text"
 													placeholder="you@example.com"
 													{...field}
-													className="rounded-sm py-5"
+													className="text-white"
 												/>
 												<InputGroupAddon align="inline-start">
 													<Mail />
@@ -194,7 +194,7 @@ export default function SignupPage() {
 
 							<Button
 								type="submit"
-								className="h-[42px] w-full bg-blue-600 hover:bg-blue-700"
+								className="h-[42px] w-full bg-blue-600 hover:bg-blue-700 text-white"
 								disabled={submit}>
 								{submit ? <LoadingButton /> : "Sign Up"}
 							</Button>
@@ -209,7 +209,7 @@ export default function SignupPage() {
 					</div>
 
 					<Button
-						className="h-[42px] w-full gap-2 border-border-secondary text-white bg-black/80"
+						className="h-[42px] w-full gap-2 border-border-secondary text-white bg-blue-600"
 						onClick={() => {
 							/* handle Google login */
 						}}>

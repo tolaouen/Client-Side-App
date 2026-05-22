@@ -102,13 +102,13 @@ export default function SigninPage() {
 									<FormItem>
 										<FormLabel className="text-white">Email Address</FormLabel>
 										<FormControl>
-											<InputGroup>
+											<InputGroup className="h-11 rounded-sm">
 												<InputGroupInput
 													id="inline-start-input"
 													type="text"
 													placeholder="you@example.com"
 													{...field}
-													className="rounded-sm py-5"
+													className="text-white"
 												/>
 												<InputGroupAddon align="inline-start">
 													<Mail />
@@ -145,7 +145,7 @@ export default function SigninPage() {
 							</div>
 							<Button
 								type="submit"
-								className="h-[42px] w-full bg-blue-600 hover:bg-blue-700"
+								className="h-[42px] w-full bg-blue-600 hover:bg-blue-700 text-white"
 								disabled={form.formState.isSubmitting}>
 								{form.formState.isSubmitting ? <LoadingButton /> : "Sign in"}
 							</Button>
@@ -160,7 +160,7 @@ export default function SigninPage() {
 					</div>
 
 					<Button
-						className="h-[42px] w-full gap-2 border-border-secondary text-white bg-black/80"
+						className="h-[42px] w-full gap-2 border-border-secondary text-white bg-blue-600"
 						onClick={() => {
 							/* handle Google login */
 						}}>
