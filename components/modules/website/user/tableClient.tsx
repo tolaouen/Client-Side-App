@@ -12,7 +12,7 @@ import {
 	useGetUserById,
 	useGetUserSearch,
 	useGetUsers,
-} from "@/stores/users/server";
+} from "@/stores/Admin_portal/users/server";
 import { Loadings } from "@/components/contents/loading/loading-dots";
 import ActionDropdown from "@/components/shared/reausable/ActionDowndown";
 import UserForm from "@/components/modules/website/user/form/UserForm";
@@ -20,7 +20,7 @@ import ButtonCreate from "./buttonCreate";
 import { formatDateFromServer } from "@/utils/format/FormatDate";
 import UserViewDetail from "@/components/modules/website/user/form/UserView";
 import { UserRequest } from "@/types/detail/usertype";
-import useMutateUser from "@/stores/users/useMutateUser";
+import useMutateUser from "@/stores/Admin_portal/users/useMutateUser";
 
 export default function TableClient() {
 	const [keyword, setKeyword] = React.useState("");

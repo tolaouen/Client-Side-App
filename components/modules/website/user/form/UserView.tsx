@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
-import { useGetUserById } from "@/stores/users/server";
+import { useGetUserById } from "@/stores/Admin_portal/users/server";
 import { UserRequest } from "@/types/detail/usertype";
 import { LoadingContent } from "@/components/contents/loading/loading_content";
 import { formatDateFromServer } from "@/utils/format/FormatDate";

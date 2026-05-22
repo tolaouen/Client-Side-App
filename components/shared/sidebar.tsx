@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/collapsible";
 import { usePathname } from "next/navigation";
 import { tokenStore } from "@/stores/token";
-import { useGetUserById } from "@/stores/users/server";
+import { useGetUserById } from "@/stores/Admin_portal/users/server";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import DropdownClient from "@/components/shared/reausable/DropdownClient";
 import { ThemeSwitchMode } from "@/components/shared/reausable/ThemSwitchMode";
@@ -87,11 +87,12 @@ export default function AppSidebar() {
 			child: [
 				{
 					id: 1,
-					title: "Bookings",
-					href: "/tour-admin/manages",
+					title: "Resort",
+					href: "/booking_admin/resorts",
 					icon: <FolderDot />,
 					roles: ["admin", "user"],
 				},
+				
 			],
 		},
 		{
@@ -114,7 +115,7 @@ export default function AppSidebar() {
 			key: "2",
 			icon: <LogOutIcon className="text-red-500" />,
 			title: <LogoutButton />,
-			className:"text-red-500"
+			className: "text-red-500",
 		},
 	];
 
