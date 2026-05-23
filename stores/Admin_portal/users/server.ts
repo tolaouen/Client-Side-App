@@ -43,19 +43,18 @@ export const useGetUserById = (id: number) => {
 
 // Search by Key word
 export const useGetUserSearch = (keyword?: string) => {
-	const cleanKeyword = keyword?.trim();
+    const cleanKeyword = keyword?.trim();
 
-	return useQuery({
-		queryKey: [...user_search_query_key, cleanKeyword],
-		queryFn: () =>
-			get<UserType[]>(`/user/search/`, { query: cleanKeyword }).catch(
-				(error) => {
-					if (error?.response?.status === 404) {
-						return [];
-					}
-					throw error;
-				},
-			),
-		enabled: !!cleanKeyword,
-	});
+    return useQuery({
+        queryKey: [...user_search_query_key, cleanKeyword],
+        queryFn: () =>
+            get<UserType[]>(`/user/search/?query=${cleanKeyword}`)  // ✅ only in URL
+                .catch((error) => {
+                    if (error?.response?.status === 404) {
+                        return [];
+                    }
+                    throw error;
+                }),
+        enabled: !!cleanKeyword,
+    });
 };

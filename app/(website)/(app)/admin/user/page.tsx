@@ -1,5 +1,5 @@
-import TableClient from "@/components/modules/website/user/tableClient";
+import AdminClient from "@/components/modules/website/admin/user/AdminClient";
 
 export default function page() {
-	return <TableClient />;
+	return <AdminClient />;
 }

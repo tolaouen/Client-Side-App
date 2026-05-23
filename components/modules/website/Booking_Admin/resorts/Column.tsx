@@ -11,7 +11,6 @@ export const RESORT_COLUMN: ColumnDef<ResortProps>[] = [
 		align: "center",
 		sortable: true,
 	},
-
 	{
 		key: "cover_image",
 		label: "Cover",
