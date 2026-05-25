@@ -20,7 +20,7 @@ type viewProps = {
 	data: UserRequest | undefined;
 };
 export default function UserViewDetail({ data }: viewProps) {
-	const { data: user_id, isLoading } = useGetUserById(data?.id as number);
+	const { data: users, isLoading } = useGetUserById(data?.user_id as any);
 
 	if (isLoading) return <LoadingContent />;
 	return (
@@ -35,15 +35,15 @@ export default function UserViewDetail({ data }: viewProps) {
 						</div>
 						<div>
 							<h1 className="text-xl">
-								{user_id?.first_name} {user_id?.last_name}
+								{users?.first_name} {users?.last_name}
 							</h1>
 							<small className="text-blue-400 hover:underline text-lg">
-								&#x40;{user_id?.username}
+								&#x40;{users?.username}
 							</small>
 						</div>
 					</div>
 					<div>
-						{user_id?.is_active === true ? (
+						{users?.is_active === true ? (
 							<Badge className="bg-green-500 text-md">Active</Badge>
 						) : (
 							<Badge className="bg-red-500 text-md">Inactive</Badge>
@@ -54,23 +54,23 @@ export default function UserViewDetail({ data }: viewProps) {
 			<div className="flex flex-row gap-2 items-center">
 				<User size="32" className="text-green-500 border rounded-full p-1" />
 				<h1 className="text-green-400 text-2xl font-bold">Profile Info</h1>
-				<h1 className="text-2xl font-bold"># {user_id?.id}</h1>
+				<h1 className="text-2xl font-bold"># {users?.user_id}</h1>
 			</div>
 			<Card className="rounded-sm border-none px-4 py-6">
 				<div className="lg:grid-cols-3 md:grid-cols-cols-3 sm:grid-cols-2 grid-cols-1 grid gap-10 items-center">
 					<TableRow
 						label="Email"
-						value={user_id?.email}
+						value={users?.email}
 						icon={<Mail className="text-[#0074ff]" />}
 					/>
 					<TableRow
 						label="Phone Number"
-						value={user_id?.phone}
+						value={users?.phone}
 						icon={<PhoneCall className="text-[#0074ff]" />}
 					/>
 					<TableRow
 						label="Data Of Birth"
-						value={formatDateFromServer(user_id?.date_of_birth)}
+						value={formatDateFromServer(users?.date_of_birth)}
 						icon={<CalendarPlus className="text-[#0074ff]" />}
 					/>
 					<TableRow
@@ -78,15 +78,15 @@ export default function UserViewDetail({ data }: viewProps) {
 						value={
 							<Badge
 								className={
-									user_id?.gender === "m"
+									users?.gender === "m"
 										? "bg-green-500 text-md"
-										: user_id?.gender === "f"
+										: users?.gender === "f"
 										? "bg-pink-500 text-md"
 										: "bg-red-400 text-md"
 								}>
-								{user_id?.gender === "m"
+								{users?.gender === "m"
 									? "Male"
-									: user_id?.gender === "f"
+									: users?.gender === "f"
 									? "Female"
 									: "N/A"}
 							</Badge>
@@ -96,7 +96,7 @@ export default function UserViewDetail({ data }: viewProps) {
 					<TableRow
 						label="Role Permission"
 						value={
-							user_id?.role_id === 1 ? (
+							users?.role_id === 1 ? (
 								<Badge className="bg-blue-400 text-md">User</Badge>
 							) : (
 								<Badge className="bg-yellow-400 text-md">Admin</Badge>
@@ -106,14 +106,14 @@ export default function UserViewDetail({ data }: viewProps) {
 					/>
 					<TableRow
 						label="Created At"
-						value={formatDateFromServer(user_id?.created_at)}
+						value={formatDateFromServer(users?.created_at)}
 						icon={<CalendarClock className="text-[#0074ff]" />}
 					/>
 					<TableRow
 						label="Updated At"
 						value={
-							user_id?.updated_at ? (
-								new Date(user_id?.updated_at).toISOString().split("T")[0]
+							users?.updated_at ? (
+								new Date(users?.updated_at).toISOString().split("T")[0]
 							) : (
 								<div className="text-muted-foreground">N/A</div>
 							)

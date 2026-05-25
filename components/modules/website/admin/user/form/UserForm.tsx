@@ -66,27 +66,29 @@ export default function UserForm({ onClose, data }: Props) {
 	});
 
 	React.useEffect(() => {
-		if (isEditMode && data) {
-			form.reset({
-				first_name: data?.first_name,
-				last_name: data?.last_name,
-				username: data?.username,
-				email: data?.email,
-				phone: data?.phone,
-				role_id: data?.role_id,
-				gender: data?.gender,
-				password: data?.password,
-				verify_password: data?.verify_password,
-			});
+		if (!data) return;
+		form.reset({
+			first_name: data?.first_name ?? "",
+			last_name: data?.last_name ?? "",
+			username: data?.username ?? "",
+			email: data?.email ?? "",
+			phone: data?.phone ?? "",
+			role_id: data?.role_id,
+			date_of_birth: data?.date_of_birth
+				? formatDate(new Date(data.date_of_birth))
+				: "",
+			gender: data?.gender,
+			password: "",
+			verify_password: "",
+		});
 
-			if (data.date_of_birth) {
-				const date = new Date(data.date_of_birth);
-				setValue(formatDate(date));
-				setDate(date);
-				setMonth(date);
-			}
+		if (data.date_of_birth) {
+			const date = new Date(data.date_of_birth);
+			setValue(formatDate(date));
+			setDate(date);
+			setMonth(date);
 		}
-	}, [isEditMode, data]);
+	}, [isEditMode, data, form]);
 
 	const onSubmit = (values: any) => {
 		const payload = {
@@ -125,7 +127,11 @@ export default function UserForm({ onClose, data }: Props) {
 							<FormItem>
 								<FormLabel>Username</FormLabel>
 								<FormControl>
-									<Input {...field} placeholder="Input Username" />
+									<Input
+										{...field}
+										placeholder="Input Username"
+										className="rounded-sm py-5 text-2xl"
+									/>
 								</FormControl>
 							</FormItem>
 						)}
@@ -139,7 +145,11 @@ export default function UserForm({ onClose, data }: Props) {
 							<FormItem>
 								<FormLabel>First Name</FormLabel>
 								<FormControl>
-									<Input {...field} placeholder="Input First Name" />
+									<Input
+										{...field}
+										placeholder="Input First Name"
+										className="rounded-sm py-5 text-2xl"
+									/>
 								</FormControl>
 							</FormItem>
 						)}
@@ -153,7 +163,11 @@ export default function UserForm({ onClose, data }: Props) {
 							<FormItem>
 								<FormLabel>Last Name</FormLabel>
 								<FormControl>
-									<Input {...field} placeholder="Input Last Name" />
+									<Input
+										{...field}
+										placeholder="Input Last Name"
+										className="rounded-sm py-5 text-2xl"
+									/>
 								</FormControl>
 							</FormItem>
 						)}
@@ -167,7 +181,11 @@ export default function UserForm({ onClose, data }: Props) {
 							<FormItem>
 								<FormLabel>Phone</FormLabel>
 								<FormControl>
-									<Input {...field} placeholder="Input Phone Number" />
+									<Input
+										{...field}
+										placeholder="Input Phone Number"
+										className="rounded-sm py-5 text-2xl"
+									/>
 								</FormControl>
 							</FormItem>
 						)}
@@ -181,7 +199,11 @@ export default function UserForm({ onClose, data }: Props) {
 							<FormItem>
 								<FormLabel>Email</FormLabel>
 								<FormControl>
-									<Input {...field} placeholder="Input Email" />
+									<Input
+										{...field}
+										placeholder="Input Email"
+										className="rounded-sm py-5 text-2xl"
+									/>
 								</FormControl>
 							</FormItem>
 						)}
@@ -195,7 +217,7 @@ export default function UserForm({ onClose, data }: Props) {
 							<FormItem>
 								<FormLabel>Date of Birth</FormLabel>
 								<FormControl>
-									<InputGroup>
+									<InputGroup className="rounded-sm py-5 text-2xl">
 										<InputGroupInput
 											id="date-required"
 											value={value}
@@ -265,8 +287,13 @@ export default function UserForm({ onClose, data }: Props) {
 								<FormControl>
 									<Select
 										onValueChange={(val) => field.onChange(Number(val))}
-										defaultValue={field.value?.toString()}>
-										<SelectTrigger className="w-full h-10 text-sm font-normal text-muted-foreground">
+										value={
+											field.value !== undefined && field.value !== null
+												? String(field.value)
+												: ""
+										}
+										>
+										<SelectTrigger className="w-full  py-5  text-sm font-normal text-muted-foreground">
 											<SelectValue placeholder="Define Role" />
 										</SelectTrigger>
 										<SelectContent>
@@ -289,13 +316,15 @@ export default function UserForm({ onClose, data }: Props) {
 							<FormItem>
 								<FormLabel>Gender</FormLabel>
 								<FormControl>
-									<Select onValueChange={field.onChange} value={field.value}>
-										<SelectTrigger className="w-full h-10 text-sm font-normal text-muted-foreground">
+									<Select
+										onValueChange={field.onChange}
+										value={field.value ?? ""}>
+										<SelectTrigger className="w-full py-5 text-sm font-normal text-muted-foreground">
 											<SelectValue placeholder="Gender" />
 										</SelectTrigger>
 										<SelectContent>
-											<SelectGroup>
-												<SelectItem value="m">Male</SelectItem>
+											<SelectGroup> 
+												<SelectItem value="m" >Male</SelectItem>
 												<SelectItem value="f">Female</SelectItem>
 											</SelectGroup>
 										</SelectContent>
@@ -313,7 +342,7 @@ export default function UserForm({ onClose, data }: Props) {
 							<FormItem>
 								<FormLabel>Password</FormLabel>
 								<FormControl>
-									<PasswordInput {...field} placeholder="Create Password" />
+									<PasswordInput {...field} placeholder="Create Password" className="rounded-sm py-5 text-2xl"/>
 								</FormControl>
 							</FormItem>
 						)}
@@ -327,7 +356,7 @@ export default function UserForm({ onClose, data }: Props) {
 							<FormItem>
 								<FormLabel>Pe-Password</FormLabel>
 								<FormControl>
-									<PasswordInput {...field} placeholder="Confirm Password" />
+									<PasswordInput {...field} placeholder="Confirm Password" className="rounded-sm py-5 text-2xl"/>
 								</FormControl>
 							</FormItem>
 						)}

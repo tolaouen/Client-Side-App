@@ -1,6 +1,7 @@
 
 export interface UserRequest  {
     id?: number;
+    user_id?: number;
     role_id?: number;
     username?: string;
     email?: string;

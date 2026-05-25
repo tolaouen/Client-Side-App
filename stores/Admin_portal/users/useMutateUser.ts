@@ -21,7 +21,8 @@ const useMutateUser = () => {
 	const updateUser = useMutation({
 		mutationFn: async (newUser: UserType & { id: number }) => {
 			console.log("[UPDATE USER] payload:", newUser);
-			const response = await patch<UserType>(`/user/${newUser.id}`, newUser);
+			const { id, ...body } = newUser;
+			const response = await patch<UserType>(`/user/${id}`, body);
 			return response;
 		},
 		onSuccess: () => {
@@ -37,7 +38,6 @@ const useMutateUser = () => {
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: user_query_key });
 		},
-		
 	});
 
 	return { createUser, deleteUser, updateUser };

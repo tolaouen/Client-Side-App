@@ -9,7 +9,6 @@ const baseUrl = (path: string) => {
 	if (!base) {
 		throw new Error("NEXT_PUBLIC_API_URL is not defined");
 	}
-
 	return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 };
 // Axios interceptor to add headers to all requests

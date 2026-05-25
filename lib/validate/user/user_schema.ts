@@ -3,6 +3,7 @@ import z from "zod";
 
 export const UserSchema = z.object({
 	id: z.number(),
+	user_id: z.number().optional(),
 	username: z.string().min(1, "Username is required"),
 	first_name: z.string().min(1, "First name is required"),
 	last_name: z.string().min(1, "Last name is required"),
@@ -42,4 +43,5 @@ export const UserDefault: UserType = {
 	created_at: "",
 	updated_at: "",
 	is_active: false,
+	user_id: 0,
 };

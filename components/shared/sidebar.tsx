@@ -14,7 +14,6 @@ import {
 	ChevronDown,
 	Settings,
 	User,
-	TrafficCone,
 	LayoutGrid,
 	FolderDot,
 	Gauge,
@@ -22,6 +21,7 @@ import {
 	ChevronsUpDown,
 	LogOutIcon,
 	Sun,
+	Cog,
 } from "lucide-react";
 import {
 	Collapsible,
@@ -57,14 +57,14 @@ export default function AppSidebar() {
 		},
 		{
 			id: 2,
-			title: "Management",
+			title: "Manages",
 			href: "#",
-			icon: <TrafficCone />,
+			icon: <Cog />,
 			roles: ["user"],
 			child: [
 				{
 					id: 1,
-					title: "User",
+					title: "Users",
 					href: "/admin/user",
 					icon: <User />,
 					roles: ["user"],
@@ -80,7 +80,7 @@ export default function AppSidebar() {
 		},
 		{
 			id: 3,
-			title: "App",
+			title: "Application",
 			href: "#",
 			icon: <LayoutGrid />,
 			roles: ["admin", "user"],

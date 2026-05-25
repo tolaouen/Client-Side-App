@@ -18,8 +18,15 @@ export const UserColumn: ColumnDef<UserProps>[] = [
         sortable: true,
     },
     {
-        key: "full_name",
-        label: "FULL NAME",
+        key: "first_name",
+        label: "FIRST NAME",
+        width: "160px",
+        align: "left",
+        sortable: true,
+    },
+    {
+        key: "last_name",
+        label: "LAST NAME",
         width: "160px",
         align: "left",
         sortable: true,

@@ -48,7 +48,7 @@ export const useGetUserSearch = (keyword?: string) => {
     return useQuery({
         queryKey: [...user_search_query_key, cleanKeyword],
         queryFn: () =>
-            get<UserType[]>(`/user/search/?query=${cleanKeyword}`)  // ✅ only in URL
+            get<UserType[]>(`/user/search/?query=${cleanKeyword}`) 
                 .catch((error) => {
                     if (error?.response?.status === 404) {
                         return [];

@@ -17,15 +17,16 @@ import ButtonCreate from "./buttonCreate";
 import { formatDateFromServer } from "@/utils/format/FormatDate";
 import UserViewDetail from "@/components/modules/website/admin/user/form/UserView";
 import { UserRequest } from "@/types/detail/usertype";
-import useMutateUser from "@/stores/Admin_portal/users/useMutateUser";
 import { TableDataClient } from "@/components/shared/table/TableDataClient";
 import { UserColumn } from "@/components/modules/website/admin/user/Columns";
+import UserDelete from "@/components/modules/website/admin/user/form/UserDelete";
 
 export interface UserProps {
 	id: number;
 	user_id: number;
 	username: string;
-	full_name: string;
+	first_name: string;
+	last_name: string;
 	email: string;
 	gender: string;
 	phone: string;
@@ -40,7 +41,8 @@ export default function AdminClient() {
 	const [viewDetail, setViewDetail] = React.useState<UserRequest>();
 	const [openView, setOpenView] = React.useState(false);
 	const [openEdit, setOpenEdit] = React.useState(false);
-	const [_openDelete, setOpenDelete] = React.useState(false);
+	const [openDel, setOpenDel] = React.useState(false);
+	const [selectedDelData, setSelectedDelData] = React.useState<UserRequest>();
 
 	const router = useRouter();
 	const searchParams = useSearchParams();
@@ -58,13 +60,12 @@ export default function AdminClient() {
 	};
 	// Reset function
 	const handleReset = () => {
-		router.replace("?"); 
+		router.replace("?");
 	};
 
 	// API Call
 	const { data: users, isLoading, isError } = useGetUsers();
 	const { data: user_id } = useGetUserById(selectedEditId);
-	const { deleteUser } = useMutateUser();
 	const {
 		data: searchedUsers,
 		isLoading: isSearchLoading,
@@ -84,14 +85,14 @@ export default function AdminClient() {
 			label: "View",
 			onClick: (row: UserProps) => {
 				setViewDetail(row as any);
-				setOpenView(true); // ← separate state
+				setOpenView(true);
 			},
 		},
 		{
 			icon: <Edit className="h-4 w-4" />,
 			label: "Edit",
 			onClick: (row: UserProps) => {
-				setSelectedEditId(row.id);
+				setSelectedEditId(row.user_id);
 				setOpenEdit(true);
 			},
 		},
@@ -99,7 +100,12 @@ export default function AdminClient() {
 			icon: <Trash2 className="h-4 w-4" />,
 			label: "Delete",
 			onClick: (row: UserProps) => {
-				deleteUser.mutate(row.id);
+				// find the original backend user object by backend id
+				const backendUser = displayUsers.find(
+					(u: any) => (u as any).id === row.user_id,
+				);
+				setSelectedDelData((backendUser as any) ?? (row as any));
+				setOpenDel(true);
 			},
 			variant: "destructive" as const,
 		},
@@ -109,9 +115,10 @@ export default function AdminClient() {
 			id: index + 1,
 			user_id: (item as any).id ?? 0,
 			username: item.username ?? "N/A",
-			full_name: `${item.first_name ?? ""} ${item.last_name ?? ""}`.trim(),
+			first_name: item.first_name,
+			last_name: item.last_name,
 			email: item.email ?? "N/A",
-			gender: item.gender ? "Male" : "Female",
+			gender: item.gender === "m" ? "Male" : "Female",
 			phone: item.phone ?? "N/A",
 			date_of_birth: formatDateFromServer(item.date_of_birth),
 			role: item.role_id === 1 ? "User" : "Admin",
@@ -142,7 +149,6 @@ export default function AdminClient() {
 							height={400}
 							open={openEdit}
 							onOpenChange={setOpenEdit}
-							triggers={<></>}
 							content={
 								<UserForm onClose={() => setOpenEdit(false)} data={user_id} />
 							}
@@ -154,8 +160,21 @@ export default function AdminClient() {
 							height={400}
 							open={openView}
 							onOpenChange={setOpenView}
-							triggers={<></>}
 							content={<UserViewDetail data={viewDetail} />}
+						/>
+						{/* Delete */}
+						<DialogForm
+							title="Delete User Profile"
+							width={800}
+							height={400}
+							open={openDel}
+							onOpenChange={setOpenDel}
+							content={
+								<UserDelete
+									onClose={() => setOpenDel(false)}
+									data={selectedDelData}
+								/>
+							}
 						/>
 
 						<HeaderUser onSearch={handleSearch} onReset={handleReset} />
@@ -167,7 +186,13 @@ export default function AdminClient() {
 							data={USER_DATA}
 							columns={UserColumn}
 							displayLimit={20}
-							searchFields={["full_name", "email", "id", "user_id"]}
+							searchFields={[
+								"first_name",
+								"last_name",
+								"email",
+								"id",
+								"user_id",
+							]}
 							actions={actions}
 						/>
 					</div>

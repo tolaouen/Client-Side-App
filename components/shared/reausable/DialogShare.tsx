@@ -11,7 +11,7 @@ interface DialogProps {
 	title: string;
 	width?: number;
 	height?: number;
-	triggers: React.ReactNode;
+	triggers?: React.ReactNode;
 	content: React.ReactNode;
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
