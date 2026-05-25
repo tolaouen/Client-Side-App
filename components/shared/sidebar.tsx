@@ -80,7 +80,7 @@ export default function AppSidebar() {
 		},
 		{
 			id: 3,
-			title: "Application",
+			title: "Applications",
 			href: "#",
 			icon: <LayoutGrid />,
 			roles: ["admin", "user"],

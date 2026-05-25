@@ -54,7 +54,7 @@ export default function UserViewDetail({ data }: viewProps) {
 			<div className="flex flex-row gap-2 items-center">
 				<User size="32" className="text-green-500 border rounded-full p-1" />
 				<h1 className="text-green-400 text-2xl font-bold">Profile Info</h1>
-				<h1 className="text-2xl font-bold"># {users?.user_id}</h1>
+				<h1 className="text-2xl font-bold"># {users?.id}</h1>
 			</div>
 			<Card className="rounded-sm border-none px-4 py-6">
 				<div className="lg:grid-cols-3 md:grid-cols-cols-3 sm:grid-cols-2 grid-cols-1 grid gap-10 items-center">

@@ -13,21 +13,21 @@ export const UserColumn: ColumnDef<UserProps>[] = [
     {
         key: "username",
         label: "USERNAME",
-        width: "160px",
+        width: "140px",
         align: "left",
         sortable: true,
     },
     {
         key: "first_name",
         label: "FIRST NAME",
-        width: "160px",
+        width: "120px",
         align: "left",
         sortable: true,
     },
     {
         key: "last_name",
         label: "LAST NAME",
-        width: "160px",
+        width: "120px",
         align: "left",
         sortable: true,
     },
@@ -41,7 +41,7 @@ export const UserColumn: ColumnDef<UserProps>[] = [
     {
         key: "gender",
         label: "GENDER",
-        width: "160px",
+        width: "60px",
         type: "badge",
         badgeVariants:{Male: "default", Female: "default"},
         badgeClasses: {
@@ -53,7 +53,7 @@ export const UserColumn: ColumnDef<UserProps>[] = [
     {
         key: "phone",
         label: "phone",
-        width: "160px",
+        width: "120px",
         align: "center",
         sortable: true,
     },
@@ -72,7 +72,7 @@ export const UserColumn: ColumnDef<UserProps>[] = [
         key: "created_at",
         label: "CREATE AT",
         width: "160px",
-        align: "center",
+        align: "left",
         sortable: true,
     }
 

@@ -126,78 +126,70 @@ export default function AdminClient() {
 		})) ?? [];
 
 	return (
-		<Card className="rounded-sm px-5">
-			<main>
-				<div className="mb-4 flex flex-row justify-between gap-3 sm:flex-row sm:items-center sm:justify-between">
-					<div className="text-lg font-semibold">User List</div>
+		<main>
+			<div className="mb-4 flex flex-row justify-between gap-3 sm:flex-row sm:items-center sm:justify-between">
+				<div className="text-lg font-semibold">User List</div>
 
-					<div className="flex flex-row gap-2 sm:flex-row sm:items-center">
-						{/* Create Form */}
-						<DialogForm
-							title="Create User Management"
-							width={1000}
-							height={400}
-							open={open}
-							onOpenChange={setOpen}
-							triggers={<ButtonCreate title="Create" />}
-							content={<UserForm onClose={() => setOpen(false)} data={users} />}
-						/>
-						{/* Update Form */}
-						<DialogForm
-							title="Update User Management"
-							width={1000}
-							height={400}
-							open={openEdit}
-							onOpenChange={setOpenEdit}
-							content={
-								<UserForm onClose={() => setOpenEdit(false)} data={user_id} />
-							}
-						/>
-						{/* View Detail */}
-						<DialogForm
-							title="View User Profile"
-							width={1200}
-							height={400}
-							open={openView}
-							onOpenChange={setOpenView}
-							content={<UserViewDetail data={viewDetail} />}
-						/>
-						{/* Delete */}
-						<DialogForm
-							title="Delete User Profile"
-							width={800}
-							height={400}
-							open={openDel}
-							onOpenChange={setOpenDel}
-							content={
-								<UserDelete
-									onClose={() => setOpenDel(false)}
-									data={selectedDelData}
-								/>
-							}
-						/>
+				<div className="flex flex-row gap-2 sm:flex-row sm:items-center">
+					{/* Create Form */}
+					<DialogForm
+						title="Create User Management"
+						width={1000}
+						height={400}
+						open={open}
+						onOpenChange={setOpen}
+						triggers={<ButtonCreate title="Create" />}
+						content={<UserForm onClose={() => setOpen(false)} data={users} />}
+					/>
+					{/* Update Form */}
+					<DialogForm
+						title="Update User Management"
+						width={1000}
+						height={400}
+						open={openEdit}
+						onOpenChange={setOpenEdit}
+						content={
+							<UserForm onClose={() => setOpenEdit(false)} data={user_id} />
+						}
+					/>
+					{/* View Detail */}
+					<DialogForm
+						title="View User Profile"
+						width={1200}
+						height={400}
+						open={openView}
+						onOpenChange={setOpenView}
+						content={<UserViewDetail data={viewDetail} />}
+					/>
+					{/* Delete */}
+					<DialogForm
+						title="Delete User Profile"
+						width={800}
+						height={400}
+						open={openDel}
+						onOpenChange={setOpenDel}
+						content={
+							<UserDelete
+								onClose={() => setOpenDel(false)}
+								data={selectedDelData}
+							/>
+						}
+					/>
 
-						<HeaderUser onSearch={handleSearch} onReset={handleReset} />
-					</div>
+					<HeaderUser onSearch={handleSearch} onReset={handleReset} />
 				</div>
-				<div className="w-full min-w-0 rounded-xl border bg-background shadow-sm">
-					<div className="h-auto overflow-y-auto overflow-x-auto relative">
-						<TableDataClient<UserProps>
-							data={USER_DATA}
-							columns={UserColumn}
-							displayLimit={20}
-							searchFields={[
-								"first_name",
-								"last_name",
-								"email",
-								"id",
-								"user_id",
-							]}
-							actions={actions}
-						/>
-					</div>
+			</div>
+			<div className="w-full min-w-0 rounded-xl border bg-background shadow-sm">
+				<div className="h-auto overflow-y-auto overflow-x-auto relative">
+					<TableDataClient<UserProps>
+						data={USER_DATA}
+						columns={UserColumn}
+						displayLimit={20}
+						searchFields={["first_name", "last_name", "email", "id", "user_id"]}
+						actions={actions}
+					/>
 				</div>
-			</main>
-		</Card>
+			</div>
+		</main>
 	);
 }
