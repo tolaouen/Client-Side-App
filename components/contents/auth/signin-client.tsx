@@ -43,7 +43,7 @@ export default function SigninPage() {
 		setError("");
 		try {
 			await authService.login({ email: data.email, password: data.password });
-			router.push("/admin/settings");
+			router.push("/dashboard");
 		} catch (err) {
 			setError(
 				err instanceof Error ? err.message : "Invalid Email and Password",
@@ -64,11 +64,11 @@ export default function SigninPage() {
 			<div className="pointer-events-none fixed inset-0 overflow-hidden">
 				<ShapeGrid
 					speed={0.4}
-					squareSize={20}
+					squareSize={30}
 					direction="down" // up, down, left, right, diagonal
 					borderColor="#6366F1"
 					hoverFillColor="#10B981"
-					shape="circle" // square, hexagon, circle, triangle
+					shape="square" // square, hexagon, circle, triangle
 					hoverTrailAmount={0} // number of trailing hovered shapes (0 = no trail)
 				/>
 			</div>

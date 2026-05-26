@@ -1,12 +1,14 @@
 "use client";
-
+import * as React from "react";
 import { getResort } from "@/stores/booking/resorts/server";
 import { Edit, Eye, Trash2 } from "lucide-react";
 import { LoadingContent } from "@/components/contents/loading/loading_content";
-import {
-	TableDataClient,
-} from "@/components/shared/table/TableDataClient";
+import { TableDataClient } from "@/components/shared/table/TableDataClient";
 import { RESORT_COLUMN } from "./Column";
+import ResortForm from "@/components/modules/website/Booking_Admin/resorts/form/ResortForm";
+import DialogForm from "@/components/shared/reausable/DialogShare";
+import { Button } from "@/components/ui/button";
+import ButtonCreate from "../../admin/user/buttonCreate";
 
 export interface ResortProps {
 	id: number;
@@ -41,6 +43,7 @@ export const bytesToImageSrc = (bytes: number[]): string => {
 };
 
 export default function ResortClient() {
+	const [openForm, setOpenForm] = React.useState(false);
 	const { data: resortData, isLoading, isError } = getResort();
 
 	if (isLoading) {
@@ -65,35 +68,48 @@ export default function ResortClient() {
 			time_close: item.time_close ?? "",
 			cover_image: Array.isArray(item.cover_image)
 				? ""
-				: item.cover_image ?? "",	
+				: item.cover_image ?? "",
 		})) ?? [];
 
 	return (
 		<div>
-			<TableDataClient<ResortProps>
-				data={RESORT_DATA}
-				columns={RESORT_COLUMN}
-				displayLimit={20}
-				searchFields={["name", "phone", "parking", "wifi_status"]}
-				actions={[
-					{
-						label: "View",
-						icon: <Eye className="h-4 w-4" />,
-						onClick: () => {},
-					},
-					{
-						label: "Edit",
-						icon: <Edit className="h-4 w-4" />,
-						onClick: () => {},
-					},
-					{
-						label: "Delete",
-						icon: <Trash2 className="h-4 w-4" />,
-						onClick: () => {},
-						variant: "destructive",
-					},
-				]}
-			/>
+			<div>
+				<DialogForm
+					title="Create Resort"
+					width={1200}
+					height={400}
+					open={openForm}
+					triggers={<ButtonCreate title="Create Resort Management" />}
+					onOpenChange={setOpenForm}
+					content={<ResortForm data={null} />}
+				/>
+			</div>
+			<div>
+				<TableDataClient<ResortProps>
+					data={RESORT_DATA}
+					columns={RESORT_COLUMN}
+					displayLimit={20}
+					searchFields={["name", "phone", "parking", "wifi_status"]}
+					actions={[
+						{
+							label: "View",
+							icon: <Eye className="h-4 w-4" />,
+							onClick: () => {},
+						},
+						{
+							label: "Edit",
+							icon: <Edit className="h-4 w-4" />,
+							onClick: () => {},
+						},
+						{
+							label: "Delete",
+							icon: <Trash2 className="h-4 w-4" />,
+							onClick: () => {},
+							variant: "destructive",
+						},
+					]}
+				/>
+			</div>
 		</div>
 	);
 }

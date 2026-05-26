@@ -4,7 +4,6 @@ import * as React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import DialogForm from "@/components/shared/reausable/DialogShare";
 import { Edit, Eye, Trash2 } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import HeaderUser from "./Header";
 import {
 	useGetUserById,

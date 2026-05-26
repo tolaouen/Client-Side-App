@@ -293,7 +293,7 @@ export default function UserForm({ onClose, data }: Props) {
 												: ""
 										}
 										>
-										<SelectTrigger className="w-full  py-5  text-sm font-normal text-muted-foreground">
+										<SelectTrigger className="w-full py-5 text-sm font-normal text-muted-foreground">
 											<SelectValue placeholder="Define Role" />
 										</SelectTrigger>
 										<SelectContent>
