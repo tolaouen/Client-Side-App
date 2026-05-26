@@ -50,7 +50,7 @@ export default function AppSidebar() {
 		{
 			id: 1,
 			title: "Dashboard",
-			href: "/admin/dashboard",
+			href: "/dashboard",
 			icon: <Gauge />,
 			roles: ["admin", "user"],
 			child: [],
