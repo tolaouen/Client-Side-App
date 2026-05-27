@@ -16,7 +16,12 @@ axiosInstance.interceptors.request.use((config) => {
 	const accessToken = tokenStore.getAccessToken();
 	const clientId = process.env.NEXT_PUBLIC_API_URL;
 
-	config.headers["Content-Type"] = "application/json";
+	// Let axios set multipart boundary; postForm sets urlencoded explicitly
+	if (!(config.data instanceof FormData)) {
+		config.headers["Content-Type"] ??= "application/json";
+	} else {
+		delete config.headers["Content-Type"];
+	}
 	config.headers["client-id"] = clientId;
 
 	// Add Authorization header if token exists
@@ -70,6 +75,32 @@ export const post = async <O>(
 	try {
 		console.log(`[API] POST ${baseUrl(urlPath)}`);
 		const response = await axiosInstance.post<O>(baseUrl(urlPath), data);
+		console.log(`[API] Response 201/200 OK`);
+		return response.data;
+	} catch (error) {
+		console.error(`[API] Error:`, error);
+		return Promise.reject(error);
+	}
+};
+
+export const postMultipart = async <O>(
+	urlPath: string,
+	data?: Record<string, string | number | boolean | File | Blob | null | undefined>,
+): Promise<O> => {
+	try {
+		console.log(`[API] POST MULTIPART ${baseUrl(urlPath)}`);
+		const formData = new FormData();
+		if (data) {
+			Object.entries(data).forEach(([key, value]) => {
+				if (value === undefined || value === null || value === "") return;
+				if (value instanceof File || value instanceof Blob) {
+					formData.append(key, value);
+				} else {
+					formData.append(key, String(value));
+				}
+			});
+		}
+		const response = await axiosInstance.post<O>(baseUrl(urlPath), formData);
 		console.log(`[API] Response 201/200 OK`);
 		return response.data;
 	} catch (error) {

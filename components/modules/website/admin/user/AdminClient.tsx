@@ -12,7 +12,7 @@ import {
 } from "@/stores/Admin_portal/users/server";
 import { Loadings } from "@/components/contents/loading/loading-dots";
 import UserForm from "@/components/modules/website/admin/user/form/UserForm";
-import ButtonCreate from "./buttonCreate";
+import ButtonCreate from "../../../../shared/button/buttonCreate";
 import { formatDateFromServer } from "@/utils/format/FormatDate";
 import UserViewDetail from "@/components/modules/website/admin/user/form/UserView";
 import { UserRequest } from "@/types/detail/usertype";

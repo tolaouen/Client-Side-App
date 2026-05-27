@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { CirclePlus, User } from "lucide-react";
+import { Plus } from "lucide-react";
 
 interface buttonProps {
 	title: string;
@@ -8,8 +8,8 @@ interface buttonProps {
 export default function ButtonCreate({ title }: buttonProps) {
 	return (
 		<div>
-			<Button className="rounded-sm" variant={"secondary"}>
-				<CirclePlus />
+			<Button className="rounded-sm py-4" variant={"secondary"}>
+				<Plus />
 				{title}
 			</Button>
 		</div>
