@@ -6,20 +6,21 @@ interface Props {
 	loading: React.ReactNode;
 	disabled: boolean;
 	onSubmit: () => void;
-	onCancel?: () => void; 
+	onCancel?: () => void;
 }
 
 function ActionButton({ cancel, title, disabled, onSubmit, onCancel }: Props) {
 	return (
 		<div className="flex flex-row justify-end gap-2">
 			<Button
+				type="button"
 				variant={"default"}
 				className="rounded-sm w-[80px]"
-				onClick={onCancel}  
-			>
+				onClick={onCancel}>
 				{cancel}
 			</Button>
 			<Button
+				type="submit"
 				variant={"default"}
 				className="bg-blue-600 text-white rounded-sm w-[100px]"
 				disabled={disabled}

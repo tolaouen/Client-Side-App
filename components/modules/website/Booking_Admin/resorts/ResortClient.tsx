@@ -7,8 +7,8 @@ import { TableDataClient } from "@/components/shared/table/TableDataClient";
 import { RESORT_COLUMN } from "./Column";
 import ResortForm from "@/components/modules/website/Booking_Admin/resorts/form/ResortForm";
 import DialogForm from "@/components/shared/reausable/DialogShare";
-import { Button } from "@/components/ui/button";
-import ButtonCreate from "../../admin/user/buttonCreate";
+import ButtonCreate from "../../../../shared/button/buttonCreate";
+import { Input } from "@/components/ui/input";
 
 export interface ResortProps {
 	id: number;
@@ -44,6 +44,7 @@ export const bytesToImageSrc = (bytes: number[]): string => {
 
 export default function ResortClient() {
 	const [openForm, setOpenForm] = React.useState(false);
+	const [updateResort, setUpdateResort] = React.useState(false);
 	const { data: resortData, isLoading, isError } = getResort();
 
 	if (isLoading) {
@@ -73,16 +74,44 @@ export default function ResortClient() {
 
 	return (
 		<div>
-			<div>
-				<DialogForm
-					title="Create Resort"
-					width={1200}
-					height={400}
-					open={openForm}
-					triggers={<ButtonCreate title="Create Resort Management" />}
-					onOpenChange={setOpenForm}
-					content={<ResortForm data={null} />}
-				/>
+			<div className="flex flex-row items-center justify-between mb-4">
+				<div>
+					<Input
+						type="text"
+						placeholder="search Resort "
+						className="rounded-sm w-[400px] py-4"
+					/>
+				</div>
+				<div>
+					<DialogForm
+						title="Create Resort"
+						width={1200}
+						height={400}
+						open={openForm}
+						triggers={<ButtonCreate title="Create Resort Management" />}
+						onOpenChange={setOpenForm}
+						content={
+							<ResortForm
+								onClose={() => setOpenForm(false)}
+								data={resortData}
+							/>
+						}
+					/>
+					{/* Update Form */}
+					<DialogForm
+						title="Update Resort"
+						width={1200}
+						height={400}
+						open={updateResort}
+						onOpenChange={setUpdateResort}
+						content={
+							<ResortForm
+								onClose={() => setUpdateResort(false)}
+								data={resortData}
+							/>
+						}
+					/>
+				</div>
 			</div>
 			<div>
 				<TableDataClient<ResortProps>
@@ -99,7 +128,9 @@ export default function ResortClient() {
 						{
 							label: "Edit",
 							icon: <Edit className="h-4 w-4" />,
-							onClick: () => {},
+							onClick: () => {
+								setUpdateResort(true);
+							},
 						},
 						{
 							label: "Delete",
