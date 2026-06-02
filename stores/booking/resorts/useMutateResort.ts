@@ -8,18 +8,15 @@ const useMutateResort = () => {
 
 	const CreateResort = useMutation({
 		mutationFn: async (newResort: ResortType) => {
-			const response = await postMultipart<ResortType>("/resort/", {
-				name: newResort.name,
-				phone: newResort.phone,
-				full_price: newResort.full_price,
-				discount: newResort.discount ?? 0,
-				wifi_status: newResort.wifi_status ?? false,
-				parking: newResort.parking ?? false,
-				time_open: newResort.time_open ?? "",
-				time_close: newResort.time_close ?? "",
-				status: newResort.status ?? "Available",
-				location_id: newResort.location_id,
-			});
+			const payload = {
+				...newResort,
+				cover_image: newResort.cover_image?.[0] || null,
+			} as Record<
+				string,
+				string | number | boolean | File | Blob | null | undefined
+			>;
+
+			const response = await postMultipart<ResortType>("/api/v1/resort/", payload);
 			return response;
 		},
 		onSuccess: () => {

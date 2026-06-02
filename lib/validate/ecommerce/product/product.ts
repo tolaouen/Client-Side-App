@@ -1,0 +1,28 @@
+import { z } from "zod";
+
+export const ProductSchema = z.object({
+	id: z.number().optional(),
+	name: z.string().min(1, "Name is required"),
+	price: z.number().min(0, "Price must be a positive number"),
+	image: z
+		.array(
+			z.custom<File>(
+				(val): val is File =>
+					typeof window !== "undefined" && val instanceof File,
+			),
+		)
+		.min(1, "At least one image is required"),
+	category_id: z.number(),
+	stock: z.number(),
+});
+
+export type ProductType = z.infer<typeof ProductSchema>;
+
+export const ProductDefault: ProductType = {
+	id: 0,
+	name: "",
+	price: 0,
+	image: [],
+	category_id: 0,
+	stock: 0,
+};

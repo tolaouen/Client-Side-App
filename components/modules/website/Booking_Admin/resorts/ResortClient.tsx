@@ -25,23 +25,6 @@ export interface ResortProps {
 	cover_image: string;
 }
 
-export const bytesToImageSrc = (bytes: number[]): string => {
-	const uint8 = new Uint8Array(bytes);
-	const binary = uint8.reduce(
-		(acc, byte) => acc + String.fromCharCode(byte),
-		"",
-	);
-	const base64 = btoa(binary);
-
-	// Detect image type from magic bytes
-	let mimeType = "image/jpeg"; // default
-	if (uint8[0] === 0x89 && uint8[1] === 0x50) mimeType = "image/png";
-	else if (uint8[0] === 0x47 && uint8[1] === 0x49) mimeType = "image/gif";
-	else if (uint8[0] === 0x52 && uint8[1] === 0x49) mimeType = "image/webp";
-
-	return `data:${mimeType};base64,${base64}`;
-};
-
 export default function ResortClient() {
 	const [openForm, setOpenForm] = React.useState(false);
 	const [updateResort, setUpdateResort] = React.useState(false);
@@ -49,6 +32,12 @@ export default function ResortClient() {
 
 	if (isLoading) {
 		return <LoadingContent />;
+	}
+	if (!resortData) {
+		return <div>No resorts data found.</div>;
+	}
+	if (isError) {
+		return <div>Error loading resorts.</div>;
 	}
 
 	// ==================================

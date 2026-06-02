@@ -216,7 +216,6 @@ export default function ResortForm({ data, onClose }: ResortProp) {
 							name="cover_image"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Cover Image</FormLabel>
 									<FormControl>
 										<FileUpload
 											accept="image/*"

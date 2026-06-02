@@ -10,7 +10,7 @@ export const getResort = () => {
 	return useQuery({
 		queryKey: resort_query_key,
 		queryFn: async () => {
-			const response = await get<ResortType[]>("/resort/");
+			const response = await get<ResortType[]>("/api/v1/resort/");
 			return response;
 		},
 	});

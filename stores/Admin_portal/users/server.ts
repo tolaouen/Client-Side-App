@@ -12,7 +12,7 @@ export const useGetCurrentUser = () => {
 	return useQuery({
 		queryKey: current_user_query_key,
 		queryFn: async () => {
-			const response = await get<UserType>("/auth/user");
+			const response = await get<UserType>("/api/v1/auth/user");
 			return response;
 		},
 	});
@@ -23,7 +23,7 @@ export const useGetUsers = () => {
 	return useQuery({
 		queryKey: user_query_key,
 		queryFn: async () => {
-			const response = await get<UserType[]>("/user");
+			const response = await get<UserType[]>("/api/v1/user");
 			return response;
 		},
 	});
@@ -34,7 +34,7 @@ export const useGetUserById = (id: number) => {
 	return useQuery({
 		queryKey: [...user_query_key, id],
 		queryFn: async () => {
-			const response = await get<UserType>(`/user/${id}`);
+			const response = await get<UserType>(`/api/v1/user/${id}`);
 			return response;
 		},
 		enabled: !!id,
@@ -48,7 +48,7 @@ export const useGetUserSearch = (keyword?: string) => {
     return useQuery({
         queryKey: [...user_search_query_key, cleanKeyword],
         queryFn: () =>
-            get<UserType[]>(`/user/search/?query=${cleanKeyword}`) 
+            get<UserType[]>(`/api/v1/user/search/?query=${cleanKeyword}`) 
                 .catch((error) => {
                     if (error?.response?.status === 404) {
                         return [];
