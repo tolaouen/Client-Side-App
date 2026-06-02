@@ -64,7 +64,7 @@ export default function UploadShare({
           {files.map((file, index) => (
             <div
               key={index}
-              className="flex items-center justify-between border rounded-xl px-4 py-3"
+              className="flex items-center justify-between rounded-xl px-4"
             >
               <div>
                 <p className="text-sm font-medium">

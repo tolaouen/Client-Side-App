@@ -74,8 +74,7 @@ export default function ResortClient() {
 				<div>
 					<DialogForm
 						title="Create Resort"
-						width={1200}
-						height={400}
+						size="2xl"
 						open={openForm}
 						triggers={<ButtonCreate title="Create Resort Management" />}
 						onOpenChange={setOpenForm}
@@ -89,8 +88,7 @@ export default function ResortClient() {
 					{/* Update Form */}
 					<DialogForm
 						title="Update Resort"
-						width={1200}
-						height={400}
+						size="2xl"
 						open={updateResort}
 						onOpenChange={setUpdateResort}
 						content={

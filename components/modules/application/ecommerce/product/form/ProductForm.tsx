@@ -19,7 +19,7 @@ import { Card } from "@/components/ui/card";
 import { FormSelect } from "@/components/shared/form/FormSelect";
 import useMutateProduct from "@/stores/ecommerce/product/useMutateProduct";
 import FileUpload from "@/components/shared/FileUpload";
-
+import UploadShare from "@/components/shared/UploadShare";
 
 type ProductProp = {
 	onClose: () => void;
@@ -79,26 +79,25 @@ export default function ProductForm({ data, onClose }: ProductProp) {
 									},
 								]}
 							/>
-                            <FormInput
+							<FormInput
 								type="number"
 								control={form.control}
 								name="stock"
 								label="Stock"
 								placeholder="Input Product Stock"
 							/>
+						</div>
+						<div>
 							<FormField
 								control={form.control}
 								name="image"
 								render={({ field }) => (
 									<FormItem>
 										<FormControl>
-											<FileUpload
-												label="Product Images"
+											<UploadShare
 												accept="image/*"
 												multiple
-												value={field.value ?? []}
 												onChange={field.onChange}
-												onBlur={field.onBlur}
 											/>
 										</FormControl>
 										<FormMessage />

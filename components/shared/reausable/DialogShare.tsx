@@ -4,13 +4,11 @@ import {
 	DialogDescription,
 	DialogHeader,
 	DialogTitle,
-	DialogTrigger,
 } from "@/components/ui/dialog";
 
 interface DialogProps {
 	title: string;
-	width?: number;
-	height?: number;
+	size?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full";
 	triggers?: React.ReactNode;
 	content: React.ReactNode;
 	open: boolean;
@@ -18,34 +16,45 @@ interface DialogProps {
 	onClose?: () => void;
 }
 
+const sizeClasses = {
+  sm:   "w-full sm:max-w-sm",
+  md:   "w-full sm:max-w-lg",
+  lg:   "w-full sm:max-w-2xl",
+  xl:   "w-full sm:max-w-4xl",
+  "2xl": "w-full sm:max-w-5xl",
+  "3xl": "w-full sm:max-w-6xl",
+  full: "w-full sm:max-w-[95vw]",
+};
+
 export default function DialogForm({
 	title,
 	content,
 	triggers,
-	width = 600,
-	height = 400,
+	size = "md",
 	open,
 	onOpenChange,
-	onClose,
 }: DialogProps) {
 	return (
 		<>
-			<div onClick={() => onOpenChange(true)}>{triggers}</div>
+			{triggers && (
+				<div onClick={() => onOpenChange(true)}>{triggers}</div>
+			)}
 			<Dialog open={open} onOpenChange={onOpenChange}>
 				<DialogContent
 					aria-describedby={undefined}
-					onInteractOutside={(e) => e.preventDefault()} //  block click outside
-					style={{
-						width,
-						maxWidth: width,
-						height: "auto",
-						maxHeight: "90vh",
-						overflowY: "auto",
-					}}
-					className="rounded-sm p-6 absolute [&>button]:bg-red-600 [&>button]:rounded-sm">
+					onInteractOutside={(e) => e.preventDefault()}
+					className={`
+						${sizeClasses[size]}
+						rounded-sm p-4 sm:p-6
+						max-h-[90vh] overflow-y-auto
+						[&>button]:bg-red-600 [&>button]:rounded-sm
+					`}
+				>
 					<DialogHeader className="mb-5">
-						<DialogTitle className="text-2xl">{title}</DialogTitle>
-						<DialogDescription></DialogDescription>
+						<DialogTitle className="text-xl sm:text-2xl">
+							{title}
+						</DialogTitle>
+						<DialogDescription />
 					</DialogHeader>
 					{content}
 				</DialogContent>

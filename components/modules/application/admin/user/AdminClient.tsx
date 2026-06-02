@@ -133,8 +133,7 @@ export default function AdminClient() {
 					{/* Create Form */}
 					<DialogForm
 						title="Create User Management"
-						width={1000}
-						height={400}
+						size="2xl"
 						open={open}
 						onOpenChange={setOpen}
 						triggers={<ButtonCreate title="Create" />}
@@ -143,8 +142,7 @@ export default function AdminClient() {
 					{/* Update Form */}
 					<DialogForm
 						title="Update User Management"
-						width={1000}
-						height={400}
+						size="2xl"
 						open={openEdit}
 						onOpenChange={setOpenEdit}
 						content={
@@ -154,8 +152,7 @@ export default function AdminClient() {
 					{/* View Detail */}
 					<DialogForm
 						title="View User Profile"
-						width={1200}
-						height={400}
+						size="2xl"
 						open={openView}
 						onOpenChange={setOpenView}
 						content={<UserViewDetail data={viewDetail} />}
@@ -163,8 +160,7 @@ export default function AdminClient() {
 					{/* Delete */}
 					<DialogForm
 						title="Delete User Profile"
-						width={800}
-						height={400}
+						size= "lg"
 						open={openDel}
 						onOpenChange={setOpenDel}
 						content={

@@ -98,8 +98,7 @@ export default function ProductClient() {
 			{/* Dialog form */}
 			<DialogForm
 				title="Create Product"
-				width={1200}
-				height={400}
+				size="2xl"
 				open={openForm}
 				onOpenChange={setOpenForm}
 				content={
@@ -109,8 +108,7 @@ export default function ProductClient() {
             {/* View form */}
 			<DialogForm
 				title="View User Profile"
-				width={1200}
-				height={400}
+				size="2xl"
 				open={openView}
 				onOpenChange={setOpenView}
 				content={<ProductViewDetail data={productDetail} />}
