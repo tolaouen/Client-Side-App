@@ -22,6 +22,8 @@ import {
 	LogOutIcon,
 	Sun,
 	Cog,
+	Target,
+	ShoppingBag,
 } from "lucide-react";
 import {
 	Collapsible,
@@ -97,6 +99,23 @@ export default function AppSidebar() {
 		},
 		{
 			id: 4,
+			title: "E-commerce",
+			href: "#",
+			icon: <ShoppingBag />,
+			roles: ["admin", "user"],
+			child: [
+				{
+					id: 1,
+					title: "Products",
+					href: "/ecommerce/product",
+					icon: <Target />,
+					roles: ["admin", "user"],
+				},
+				
+			],
+		},
+		{
+			id: 5,
 			title: "Settings",
 			href: "/admin/settings",
 			icon: <Settings />,
@@ -210,7 +229,7 @@ export default function AppSidebar() {
 											src="https://github.com/shadcn.png"
 											alt="@shadcn"
 										/>
-										<AvatarFallback>CN</AvatarFallback>
+										<AvatarFallback>OT</AvatarFallback>
 									</Avatar>
 
 									<div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
