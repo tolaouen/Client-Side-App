@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { RequestProductData } from "@/types/detail/producttype";
 import { getProductById } from "@/stores/ecommerce/product/server";
-import TableRow from "@/components/shared/view/TableRow";
 import { LoadingContent } from "@/components/contents/loading/loading_content";
-import { Layers2, Hash, CircleDollarSign, ShoppingCart } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { CalendarIcon } from "lucide-react";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { formatDateFromServer } from "@/utils/format/FormatDate";
 
 interface productViewDetailProps {
 	data: RequestProductData | undefined;
@@ -15,45 +15,79 @@ interface productViewDetailProps {
 export default function ProductViewDetail({ data }: productViewDetailProps) {
 	const { data: productByIdData, isLoading } = getProductById(data?.id as any);
 
-	if (isLoading) {
-		return <LoadingContent />;
-	}
+	if (isLoading) return <LoadingContent />;
+
 	return (
-		<Card className="rounded-sm p-6">
-			<div className="lg:flex-row md:flex-row sm:flex-col flex gap-10 items-center justify-between">
-				<div>
-					<Image
-						src={
-							Array.isArray(productByIdData?.image)
-								? typeof productByIdData.image[0] === "string"
-									? productByIdData.image[0]
-									: URL.createObjectURL(productByIdData.image[0] as File)
-								: productByIdData?.image ?? "/placeholder.png"
-						}
-						alt={productByIdData?.name ?? "Product image"}
-						width={200}
-						height={200}
-						className="object-cover rounded-2xl mb-4"
-					/>
+		<Card className="rounded-lg p-6">
+			<div className="flex flex-wrap gap-6 items-start">
+				{/* Image */}
+				<div className="flex-shrink-0 flex flex-col items-center gap-2">
+					<div className="w-40 h-40 rounded-xl border border-border overflow-hidden bg-muted flex items-center justify-center">
+						<Image
+							src={
+								Array.isArray(productByIdData?.image)
+									? typeof productByIdData.image[0] === "string"
+										? productByIdData.image[0]
+										: URL.createObjectURL(productByIdData.image[0] as File)
+									: productByIdData?.image ?? "/placeholder.png"
+							}
+							alt={productByIdData?.name ?? "Product image"}
+							width={160}
+							height={160}
+							className="object-cover w-full h-full"
+						/>
+					</div>
+					<span className="text-xs bg-blue-50 text-blue-600 px-3 py-1 rounded-md">
+						In Stock
+					</span>
 				</div>
 
-				<div className="lg:grid-cols-2 md:grid-cols2 sm:grid-cols1 grid-cols-1 grid lg:gap-15 md:gap-10 sm:gap-8 gap-4 w-full">
-					<TableRow icon={<Hash />} label="ID" value={productByIdData?.id} />
-					<TableRow
-						icon={<Layers2 />}
-						label="Name"
-						value={productByIdData?.name}
-					/>
-					<TableRow
-						icon={<CircleDollarSign />}
-						label="Price"
-						value={productByIdData?.price}
-					/>
-					<TableRow
-						icon={<ShoppingCart />}
-						label="Stock"
-						value={productByIdData?.stock}
-					/>
+				{/* Details */}
+				<div className="flex-1 min-w-[220px]">
+					<p className="text-xs text-muted-foreground mb-1">
+						{productByIdData?.category?.name}
+					</p>
+					<h2 className="text-2xl font-medium mb-1">{productByIdData?.name}</h2>
+					<p className="text-xl font-medium mb-5">
+						${productByIdData?.price?.toLocaleString()}
+					</p>
+
+					{/* Metric cards */}
+					<div className="grid grid-cols-3 gap-2 mb-5">
+						<div>
+							<Card className="rounded-md border-none bg-muted p-none">
+								<CardHeader className="text-xl">#ID</CardHeader>
+								<CardContent className="text-xl">
+									{productByIdData?.id}
+								</CardContent>
+							</Card>
+						</div>
+						<div>
+							<Card className="rounded-md border-none bg-muted p-none">
+								<CardHeader className="text-xl">Stock</CardHeader>
+								<CardContent className="text-xl">
+									{productByIdData?.stock}
+								</CardContent>
+							</Card>
+						</div>
+						<div>
+							<Card className="rounded-md border-none bg-muted p-none">
+								<CardHeader className="text-xl">Category</CardHeader>
+								<CardContent className="text-xl">
+									{productByIdData?.category?.name}
+								</CardContent>
+							</Card>
+						</div>
+					</div>
+
+					{/* Footer */}
+					<div className="border-t border-border pt-4">
+						<p className="text-sm text-muted-foreground flex items-center gap-2">
+							<CalendarIcon className="w-4 h-4" />
+							<span>Added</span>
+							{formatDateFromServer(productByIdData?.category?.created_at)}
+						</p>
+					</div>
 				</div>
 			</div>
 		</Card>

@@ -6,7 +6,6 @@ import { TableDataClient } from "@/components/shared/table/TableDataClient";
 import DialogForm from "@/components/shared/reausable/DialogShare";
 import ButtonCreate from "../../../../shared/button/buttonCreate";
 import ProductForm from "./form/ProductForm";
-import SearcchShare from "@/components/shared/form/SearchShare";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import {
@@ -23,7 +22,7 @@ import SearchShare from "@/components/shared/form/SearchShare";
 
 export interface ProductProps {
 	id: number;
-	category_id: number;
+	category_id?: number;
 	image: string;
 	name: string;
 	price: number;
@@ -32,6 +31,7 @@ export interface ProductProps {
 		id: number;
 		name: string;
 		description: string;
+		created_at: string;
 	};
 }
 
@@ -96,6 +96,7 @@ export default function ProductClient() {
 		displayProduct?.map((item) => ({
 			id: (item as any).id ?? 0,
 			category_id: (item as any).category_id ?? 0,
+			category: (item as any).category?.name ?? "",
 			image: (item as any).image ?? "",
 			name: (item as any).name ?? "",
 			price: (item as any).price ?? 0,
@@ -170,7 +171,7 @@ export default function ProductClient() {
 			/>
 			{/* View form */}
 			<DialogForm
-				title="View User Profile"
+				title="View Product"
 				size="2xl"
 				open={openView}
 				onOpenChange={setOpenView}

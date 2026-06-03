@@ -14,6 +14,14 @@ export const ProductSchema = z.object({
 		.min(1, "At least one image is required"),
 	category_id: z.number(),
 	stock: z.number(),
+	category: z
+		.object({
+			id: z.number(),
+			name: z.string(),
+			description: z.string(),
+			created_at: z.string(),
+		})
+		.optional(),
 });
 
 const ProductImageInput = z.union([
@@ -43,4 +51,5 @@ export const ProductDefault: ProductType = {
 	image: [],
 	category_id: 0,
 	stock: 0,
+	category: undefined,
 };
