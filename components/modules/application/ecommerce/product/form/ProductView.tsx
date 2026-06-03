@@ -15,7 +15,6 @@ interface productViewDetailProps {
 export default function ProductViewDetail({ data }: productViewDetailProps) {
 	const { data: productByIdData, isLoading } = getProductById(data?.id as any);
 
-	console.log("Product: ", productByIdData);
 	if (isLoading) {
 		return <LoadingContent />;
 	}
