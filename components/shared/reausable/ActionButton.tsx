@@ -1,28 +1,35 @@
 import { Button } from "@/components/ui/button";
+import { LoadingButton } from "@/components/contents/loading/loading-button";
 
 interface Props {
 	cancel: string;
 	title: string;
-	loading: React.ReactNode;
+	loading?: React.ReactNode;
 	disabled: boolean;
 	onSubmit: () => void;
 	onCancel?: () => void;
 }
 
-function ActionButton({ cancel, title, disabled, onSubmit, onCancel }: Props) {
+function ActionButton({
+	cancel,
+	title,
+	disabled,
+	onSubmit,
+	onCancel,
+}: Props) {
 	return (
 		<div className="flex flex-row justify-end gap-2">
 			<Button
 				type="button"
 				variant={"default"}
-				className="rounded-sm w-[80px]"
+				className="rounded-sm"
 				onClick={onCancel}>
 				{cancel}
 			</Button>
 			<Button
 				type="submit"
 				variant={"default"}
-				className="bg-blue-600 text-white rounded-sm w-[100px]"
+				className="bg-blue-600 text-white rounded-sm"
 				disabled={disabled}
 				onClick={onSubmit}>
 				{title}

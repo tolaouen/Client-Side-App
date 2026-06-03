@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import DialogForm from "@/components/shared/reausable/DialogShare";
 import { Edit, Eye, Trash2 } from "lucide-react";
-import HeaderUser from "./Header";
+import SearchShare from "../../../../shared/form/SearchShare";
 import {
 	useGetUserById,
 	useGetUserSearch,
@@ -171,7 +171,7 @@ export default function AdminClient() {
 						}
 					/>
 
-					<HeaderUser onSearch={handleSearch} onReset={handleReset} />
+					<SearchShare onSearch={handleSearch} onReset={handleReset} />
 				</div>
 			</div>
 			<div className="w-full min-w-0 rounded-xl border bg-background shadow-sm">
