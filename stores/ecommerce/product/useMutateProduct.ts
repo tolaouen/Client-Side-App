@@ -11,7 +11,7 @@ const useMutateProduct = () => {
 			const payload = {
 				...newProduct,
 				image: newProduct.image?.[0] || null,
-			} as Record<
+			}as unknown as Record<
 				string,
 				string | number | boolean | File | Blob | null | undefined
 			>;
@@ -40,7 +40,7 @@ const useMutateProduct = () => {
 			const payload = {
 				...rest,
 				image: updatedProduct.image?.[0] || null,
-			} as Record<
+			}as unknown as Record<
 				string,
 				string | number | boolean | File | Blob | null | undefined
 			>;

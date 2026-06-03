@@ -12,5 +12,10 @@ export interface RequestProductData {
     category_id: number,
     stock: number,
     image: Text,
-    category?: Category,
+    category?: {
+      id: number,
+      name: string,
+      description: string,
+      created_at: string,
+    },
 }
