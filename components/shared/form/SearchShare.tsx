@@ -10,7 +10,7 @@ type Props = {
 	onReset: () => void;
 };
 
-export default function HeaderUser({ onSearch, onReset }: Props) {
+export default function SearchShare({ onSearch, onReset }: Props) {
 	const searchParams = useSearchParams();
 	const keyword = searchParams.get("query") ?? "";
 

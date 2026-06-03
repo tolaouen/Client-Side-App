@@ -16,6 +16,24 @@ export const ProductSchema = z.object({
 	stock: z.number(),
 });
 
+const ProductImageInput = z.union([
+	z.array(
+		z.custom<File>(
+			(val): val is File =>
+				typeof window !== "undefined" && val instanceof File,
+		),
+	),
+	z.array(z.string()),
+]);
+
+export const ProductUpdate = ProductSchema.extend({
+	name: z.string().optional(),
+	price: z.number().optional(),
+	category_id: z.number().optional(),
+	stock: z.number().optional(),
+	image: ProductImageInput.optional(),
+});
+
 export type ProductType = z.infer<typeof ProductSchema>;
 
 export const ProductDefault: ProductType = {

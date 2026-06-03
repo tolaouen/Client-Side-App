@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { postMultipart, put } from "@/utils/api/request";
+import { postMultipart, patchMultipart, del } from "@/utils/api/request";
 import { product_query_key } from "@/constants/query-key";
 import { ProductType } from "@/lib/validate/ecommerce/product/product";
 
@@ -13,10 +13,13 @@ const useMutateProduct = () => {
 				image: newProduct.image?.[0] || null,
 			} as Record<
 				string,
-				string | number | boolean | File | Blob | null | undefined 
+				string | number | boolean | File | Blob | null | undefined
 			>;
 
-			const response = await postMultipart<ProductType>("/api/v1/product/", payload);
+			const response = await postMultipart<ProductType>(
+				"/api/v1/product/",
+				payload,
+			);
 			return response;
 		},
 		onSuccess: () => {
@@ -33,16 +36,17 @@ const useMutateProduct = () => {
 
 	const updateProduct = useMutation({
 		mutationFn: async (updatedProduct: ProductType & { id: number }) => {
+			const { id, ...rest } = updatedProduct;
 			const payload = {
-				...updatedProduct,
+				...rest,
 				image: updatedProduct.image?.[0] || null,
 			} as Record<
 				string,
 				string | number | boolean | File | Blob | null | undefined
 			>;
 
-			const response = await put<ProductType>(
-				`/api/v1/product/${updatedProduct.id}/`,
+			const response = await patchMultipart<ProductType>(
+				`/api/v1/product/${id}/`,
 				payload,
 			);
 			return response;
@@ -59,7 +63,18 @@ const useMutateProduct = () => {
 		},
 	});
 
-	return { CreateProduct, updateProduct };
+	const deleteProduct = useMutation({
+		mutationFn: async (id: number) => {
+			return await del(`/api/v1/product/${id}/`);
+		},
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: product_query_key,
+			});
+		},
+	});
+
+	return { CreateProduct, updateProduct, deleteProduct };
 };
 
 export default useMutateProduct;

@@ -1,16 +1,19 @@
+"use client";
+
+import React from "react";
 import {
 	Form,
 	FormControl,
 	FormField,
 	FormItem,
-	FormLabel,
 	FormMessage,
 } from "@/components/ui/form";
 import { FormInput } from "@/components/shared/form/FormInput";
+import { LoadingButton } from "@/components/contents/loading/loading-button";
 import {
 	ProductSchema,
-	ProductType,
 	ProductDefault,
+	ProductUpdate,
 } from "@/lib/validate/ecommerce/product/product";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -18,30 +21,58 @@ import { ActionButton } from "@/components/shared/reausable/ActionButton";
 import { Card } from "@/components/ui/card";
 import { FormSelect } from "@/components/shared/form/FormSelect";
 import useMutateProduct from "@/stores/ecommerce/product/useMutateProduct";
-import FileUpload from "@/components/shared/FileUpload";
 import UploadShare from "@/components/shared/UploadShare";
 
 type ProductProp = {
 	onClose: () => void;
-	data: any;
+	data?: any;
+	isOpen?: boolean;
 };
-export default function ProductForm({ data, onClose }: ProductProp) {
-	const { CreateProduct } = useMutateProduct();
+export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
+	const { CreateProduct, updateProduct } = useMutateProduct();
 
-	const form = useForm<ProductType>({
-		resolver: zodResolver(ProductSchema),
+	const isEditMode = !!data?.id;
+	const form = useForm({
+		resolver: zodResolver(isEditMode ? ProductUpdate : ProductSchema),
 		mode: "onChange",
-		defaultValues: ProductDefault as ProductType,
+		defaultValues: ProductDefault,
 	});
+	React.useEffect(() => {
+		if (!isOpen) return;
 
-	const handleCreate = form.handleSubmit((values) => {
-		CreateProduct.mutate(values, {
-			onSuccess: () => {
-				form.reset();
-				onClose();
-			},
-		});
-	});
+		if (isEditMode && data?.id) {
+			form.reset({
+				name: data.name ?? "",
+				price: data.price ?? 0,
+				stock: data.stock ?? 0,
+				category_id: data.category_id ?? 0,
+			});
+		} 
+	}, [isOpen, isEditMode, data, form]);
+
+	const onSubmit = (values: any) => {
+		const payload = {
+			...values,
+			image: Array.isArray(values.image)
+				? values.image
+				: values.image
+				? [values.image]
+				: [],
+		};
+
+		if (isEditMode && data?.id) {
+			updateProduct.mutate(
+				{ ...payload, id: data.id },
+				{
+					onSuccess: () => onClose(),
+				},
+			);
+		} else {
+			CreateProduct.mutate(payload, {
+				onSuccess: () => onClose(),
+			});
+		}
+	};
 	return (
 		<div>
 			<Card className="rounded-sm p-6">
@@ -97,7 +128,8 @@ export default function ProductForm({ data, onClose }: ProductProp) {
 											<UploadShare
 												accept="image/*"
 												multiple
-												onChange={field.onChange}
+												value={field.value}
+                                                onChange={field.onChange}
 											/>
 										</FormControl>
 										<FormMessage />
@@ -109,9 +141,11 @@ export default function ProductForm({ data, onClose }: ProductProp) {
 							title="Save"
 							cancel="Cancel"
 							onCancel={() => onClose()}
-							loading={CreateProduct.status === "pending" ? "Saving..." : null}
-							disabled={CreateProduct.isPending}
-							onSubmit={handleCreate}
+							loading={<LoadingButton/>}
+							disabled={
+								isEditMode ? updateProduct.isPending : CreateProduct.isPending
+							}
+							onSubmit={form.handleSubmit(onSubmit)}
 						/>
 					</div>
 				</Form>
