@@ -17,7 +17,7 @@ export default function RouteGuard({ children }: { children: React.ReactNode }) 
         if (isPublic) {
             // Already logged in → redirect away from login/signup
             if (tokenStore.hasAccessToken() && !tokenStore.isTokenExpired()) {
-                router.replace("/admin/settings");
+                router.replace("/admin/dashboard");
             } else {
                 setAuthorized(true);
             }

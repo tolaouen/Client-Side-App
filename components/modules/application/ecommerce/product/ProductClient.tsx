@@ -89,7 +89,6 @@ export default function ProductClient() {
 	if (isErrorData) {
 		return <div>Error loading products.</div>;
 	}
-	console.log("data", displayProduct);
 	// ==================================
 	// Mapping data from server display
 	// ==================================
