@@ -13,6 +13,7 @@ type FormInputProps<T extends FieldValues> = {
 	control: Control<T>;
 	name: Path<T>;
 	label: string;
+	require?: string;
 	placeholder?: string;
 	type?: "text" | "number" | "email" | "password";
 };
@@ -23,6 +24,7 @@ export function FormInput<T extends FieldValues>({
 	label,
 	placeholder,
 	type,
+	require,
 }: FormInputProps<T>) {
 	return (
 		<FormField
@@ -30,7 +32,7 @@ export function FormInput<T extends FieldValues>({
 			name={name}
 			render={({ field }) => (
 				<FormItem>
-					<FormLabel className="text-lg">{label}</FormLabel>
+					<FormLabel className="text-lg">{label}<span className="text-red-500">{require}</span></FormLabel>
 
 					<FormControl>
 						<Input
