@@ -50,13 +50,14 @@ export default function DialogForm({
 						[&>button]:bg-red-600 [&>button]:rounded-sm
 					`}
 				>
-					<DialogHeader className="mb-5">
+					<DialogHeader className="mb-5 fixed px-6 pt-2">
 						<DialogTitle className="text-xl sm:text-2xl">
 							{title}
 						</DialogTitle>
 						<DialogDescription />
 					</DialogHeader>
-					{content}
+					<div className="mt-10">{content}</div>
+					
 				</DialogContent>
 			</Dialog>
 		</>

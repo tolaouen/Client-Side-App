@@ -46,8 +46,10 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 				price: data.price ?? 0,
 				stock: data.stock ?? 0,
 				category_id: data.category_id ?? 0,
+				code: data.code ?? "",
+				description: data.description ?? "",
 			});
-		} 
+		}
 	}, [isOpen, isEditMode, data, form]);
 
 	const onSubmit = (values: any) => {
@@ -59,7 +61,7 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 				? [values.image]
 				: [],
 		};
-
+		// Edit mode and  call payload data
 		if (isEditMode && data?.id) {
 			updateProduct.mutate(
 				{ ...payload, id: data.id },
@@ -87,6 +89,13 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 								placeholder="Input Product Name"
 							/>
 							<FormInput
+								type="text"
+								control={form.control}
+								name="code"
+								label="Product Code"
+								placeholder="Input Code"
+							/>
+							<FormInput
 								type="number"
 								control={form.control}
 								name="price"
@@ -94,6 +103,13 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 								placeholder="Input Product Price"
 							/>
 
+							<FormInput
+								type="number"
+								control={form.control}
+								name="stock"
+								label="Stock"
+								placeholder="Input Product Stock"
+							/>
 							<FormSelect
 								control={form.control}
 								name="category_id"
@@ -111,11 +127,11 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 								]}
 							/>
 							<FormInput
-								type="number"
+								type="text"
 								control={form.control}
-								name="stock"
-								label="Stock"
-								placeholder="Input Product Stock"
+								name="description"
+								label="description"
+								placeholder="Input Description"
 							/>
 						</div>
 						<div>
@@ -129,7 +145,7 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 												accept="image/*"
 												multiple
 												value={field.value}
-                                                onChange={field.onChange}
+												onChange={field.onChange}
 											/>
 										</FormControl>
 										<FormMessage />
@@ -138,10 +154,10 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 							/>
 						</div>
 						<ActionButton
-							title="Save"
+							title="Save Product"
 							cancel="Cancel"
 							onCancel={() => onClose()}
-							loading={<LoadingButton/>}
+							loading={<LoadingButton />}
 							disabled={
 								isEditMode ? updateProduct.isPending : CreateProduct.isPending
 							}

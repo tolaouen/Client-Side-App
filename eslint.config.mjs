@@ -14,13 +14,7 @@ const eslintConfig = defineConfig([
   {
    rules: {
       "@typescript-eslint/no-explicit-any": "off",
-      "@typescript-eslint/no-unused-vars": ["warn", {
-        vars: "all",              // catch all unused variables
-        args: "after-used",       // catch unused function arguments
-        ignoreRestSiblings: false,
-        varsIgnorePattern: "^_",  // ignore vars prefixed with _
-        argsIgnorePattern: "^_",  // ignore args prefixed with _
-      }],
+      "@typescript-eslint/no-unused-vars": "off",
       "no-unused-vars": "off",                        // disable base rule (TS rule handles it)
       "@next/next/no-img-element": "off",
       "react-hooks/exhaustive-deps": "warn",

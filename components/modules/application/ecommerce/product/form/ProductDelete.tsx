@@ -3,9 +3,10 @@
 import useMutateProduct from "@/stores/ecommerce/product/useMutateProduct";
 import { Card } from "@/components/ui/card";
 import { ActionButton } from "@/components/shared/reausable/ActionButton";
+import { RequestProductData } from "@/types/detail/producttype";
 
 type DelProps = {
-	data: { id: number; name: string; stock: number } | undefined;
+	data: RequestProductData;
 	onClose: () => void;
 };
 
@@ -28,10 +29,10 @@ export default function ProductDelete({ data, onClose }: DelProps) {
 				<div className="flex flex-col items-center">
 					<h1 className="text-4xl text-red-600">Confirm deletion</h1>
 					<p className="text-lg">
-						Are you sure you want to delete the product
+						Are you sure you want to delete the product?
 						<strong className="mx-1 text-blue-600">{data?.name}</strong>
-						{data?.stock}?
 					</p>
+					<strong className="mx-1 text-red-600">{data?.code}</strong>
 				</div>
 			</Card>
 			<ActionButton

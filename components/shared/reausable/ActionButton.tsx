@@ -22,7 +22,7 @@ function ActionButton({
 			<Button
 				type="button"
 				variant={"default"}
-				className="rounded-sm"
+				className="rounded-sm bg-red-500 text-white"
 				onClick={onCancel}>
 				{cancel}
 			</Button>

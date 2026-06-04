@@ -5,11 +5,10 @@ import { ProductProps } from "./ProductClient";
 export const PRODUCT_COLUMN: ColumnDef<ProductProps>[] = [
 	{ key: "id", label: "#ID", width: "50px", align: "center", sortable: true },
 	{
-		key: "category_id",
-		label: "Cate ID",
+		key: "code",
+		label: "Code",
 		width: "50px",
 		align: "center",
-		type: "number",
 		sortable: true,
 	},
 	{
