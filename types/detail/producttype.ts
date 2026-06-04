@@ -18,4 +18,6 @@ export interface RequestProductData {
       description: string,
       created_at: string,
     },
+    code: string,
+    description: string,
 }

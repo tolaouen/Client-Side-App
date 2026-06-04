@@ -33,6 +33,8 @@ export interface ProductProps {
 		description: string;
 		created_at: string;
 	};
+	code: string,
+	description?: string,
 }
 
 export default function ProductClient() {
@@ -40,11 +42,7 @@ export default function ProductClient() {
 	const [editProduct, setEditProduct] = React.useState(false);
 	const [selectedProduct, setSelectedProduct] = React.useState<number>(0);
 	const [productDelete, setProductDelete] = React.useState(false);
-	const [selectedDelData, setSelectedDelData] = React.useState<{
-		id: number;
-		name: string;
-		stock: number;
-	}>();
+	const [selectedDelData, setSelectedDelData] = React.useState<RequestProductData>();
 	const [productDetail, setProductDetail] =
 		React.useState<RequestProductData>();
 	const [openView, setOpenView] = React.useState(false);
@@ -95,7 +93,7 @@ export default function ProductClient() {
 	const PRODUCT_DATA: ProductProps[] =
 		displayProduct?.map((item) => ({
 			id: (item as any).id ?? 0,
-			category_id: (item as any).category_id ?? 0,
+			code: (item as any).code ?? "",
 			category: (item as any).category?.name ?? "",
 			image: (item as any).image ?? "",
 			name: (item as any).name ?? "",
@@ -135,7 +133,7 @@ export default function ProductClient() {
 						label: "Delete",
 						variant: "destructive",
 						onClick: (row: ProductProps) => {
-							setSelectedDelData(row);
+							setSelectedDelData(row as any);
 							setProductDelete(true);
 						},
 					},
@@ -185,7 +183,7 @@ export default function ProductClient() {
 				onOpenChange={setProductDelete}
 				content={
 					<ProductDelete
-						data={selectedDelData}
+						data={selectedDelData as RequestProductData}
 						onClose={() => setProductDelete(false)}
 					/>
 				}

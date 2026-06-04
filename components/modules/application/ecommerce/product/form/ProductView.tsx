@@ -53,9 +53,9 @@ export default function ProductViewDetail({ data }: productViewDetailProps) {
 					</p>
 
 					{/* Metric cards */}
-					<div className="grid grid-cols-3 gap-2 mb-5">
+					<div className="grid grid-cols-4 gap-2 mb-5">
 						<div>
-							<Card className="rounded-md border-none bg-muted p-none">
+							<Card className="rounded-md border-none p-none bg-[#0090e0]">
 								<CardHeader className="text-xl">#ID</CardHeader>
 								<CardContent className="text-xl">
 									{productByIdData?.id}
@@ -63,7 +63,15 @@ export default function ProductViewDetail({ data }: productViewDetailProps) {
 							</Card>
 						</div>
 						<div>
-							<Card className="rounded-md border-none bg-muted p-none">
+							<Card className="rounded-md border-none bg-[#4ee71b] p-none">
+								<CardHeader className="text-xl">#Code</CardHeader>
+								<CardContent className="text-xl">
+									{productByIdData?.code}
+								</CardContent>
+							</Card>
+						</div>
+						<div>
+							<Card className="rounded-md border-none bg-[#e71ba8] p-none">
 								<CardHeader className="text-xl">Stock</CardHeader>
 								<CardContent className="text-xl">
 									{productByIdData?.stock}
@@ -71,7 +79,7 @@ export default function ProductViewDetail({ data }: productViewDetailProps) {
 							</Card>
 						</div>
 						<div>
-							<Card className="rounded-md border-none bg-muted p-none">
+							<Card className="rounded-md border-none bg-[#9a59e5] p-none">
 								<CardHeader className="text-xl">Category</CardHeader>
 								<CardContent className="text-xl">
 									{productByIdData?.category?.name}
@@ -89,6 +97,9 @@ export default function ProductViewDetail({ data }: productViewDetailProps) {
 						</p>
 					</div>
 				</div>
+			</div>
+			<div className=" my-10 px-4">
+				<p>{productByIdData?.description}</p>
 			</div>
 		</Card>
 	);
