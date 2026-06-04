@@ -22,8 +22,9 @@ import {
 	LogOutIcon,
 	Sun,
 	Cog,
-	Target,
 	ShoppingBag,
+	SquareCheckBig,
+	ShoppingBasket,
 } from "lucide-react";
 import {
 	Collapsible,
@@ -80,23 +81,23 @@ export default function AppSidebar() {
 				},
 			],
 		},
-		{
-			id: 3,
-			title: "Applications",
-			href: "#",
-			icon: <LayoutGrid />,
-			roles: ["admin", "user"],
-			child: [
-				{
-					id: 1,
-					title: "Resort",
-					href: "/booking_admin/resorts",
-					icon: <FolderDot />,
-					roles: ["admin", "user"],
-				},
-				
-			],
-		},
+		// {
+		// 	id: 3,
+		// 	title: "Applications",
+		// 	href: "#",
+		// 	icon: <LayoutGrid />,
+		// 	roles: ["admin", "user"],
+		// 	child: [
+		// 		{
+		// 			id: 1,
+		// 			title: "Resort",
+		// 			href: "/booking_admin/resorts",
+		// 			icon: <FolderDot />,
+		// 			roles: ["admin", "user"],
+		// 		},
+
+		// 	],
+		// },
 		{
 			id: 4,
 			title: "E-commerce",
@@ -108,10 +109,16 @@ export default function AppSidebar() {
 					id: 1,
 					title: "Products",
 					href: "/ecommerce/product",
-					icon: <Target />,
+					icon: <ShoppingBasket />,
 					roles: ["admin", "user"],
 				},
-				
+				{
+					id: 2,
+					title: "Categories",
+					href: "/ecommerce/category",
+					icon: <SquareCheckBig />,
+					roles: ["admin", "user"],
+				},
 			],
 		},
 		{

@@ -37,6 +37,17 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 		mode: "onChange",
 		defaultValues: ProductDefault,
 	});
+	// Select category item
+	const categoryOption = [
+		{
+			label: "Machine",
+			value: 1,
+		},
+		{
+			label: "Motor",
+			value: 2,
+		},
+	];
 	React.useEffect(() => {
 		if (!isOpen) return;
 
@@ -83,6 +94,7 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 						<div className="lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-1 grid-cols-1 grid gap-4">
 							<FormInput
 								type="text"
+								require="*"
 								control={form.control}
 								name="name"
 								label="Product Name"
@@ -90,6 +102,7 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 							/>
 							<FormInput
 								type="text"
+								require="*"
 								control={form.control}
 								name="code"
 								label="Product Code"
@@ -97,6 +110,7 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 							/>
 							<FormInput
 								type="number"
+								require="*"
 								control={form.control}
 								name="price"
 								label="Price"
@@ -105,29 +119,24 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 
 							<FormInput
 								type="number"
+								require="*"
 								control={form.control}
 								name="stock"
 								label="Stock"
 								placeholder="Input Product Stock"
 							/>
+							{/* Select Category */}
 							<FormSelect
 								control={form.control}
 								name="category_id"
+								require="*"
 								label="Category"
 								placeholder="Select Category"
-								options={[
-									{
-										label: "Machine",
-										value: 1,
-									},
-									{
-										label: "Motor",
-										value: 2,
-									},
-								]}
+								options={categoryOption}
 							/>
 							<FormInput
 								type="text"
+								require="*"
 								control={form.control}
 								name="description"
 								label="description"
