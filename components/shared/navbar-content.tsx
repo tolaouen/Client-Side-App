@@ -1,9 +1,38 @@
+"use client";
+
+import Image from "next/image";
+
+import { Separator } from "../ui/separator";
 import { SidebarTrigger } from "../ui/sidebar";
 export default function NavbarContent() {
 	return (
-		<nav className="px-20 w-full bg-blue-400">
-           <p>Hello world</p>
-           <SidebarTrigger/>
-        </nav>
+		<header className="flex justify-between h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height) fixed z-50 bg-[#0485F7] w-full py-4">
+			<div className="flex items-center gap-1 px-4 lg:gap-2 lg:px-6 ">
+				<SidebarTrigger className="-ml-1" />
+				<Separator
+					orientation="vertical"
+					className="mx-2 data-[orientation=vertical]:h-6"
+				/>
+				<h1 className="text-base font-medium">Admin Portal</h1>
+			</div>
+			<div className="px-70">
+				<div className="flex items-center gap-2">
+					<a
+						href="https://github.com/tolaouen"
+						rel="noopener noreferrer"
+						target="_blank"
+						className="dark:text-foreground flex items-center gap-2">
+						<Image
+							src="/profile/github.png"
+							alt="GitHub"
+							width={30}
+							height={30}
+							className="rounded-full"
+						/>
+						GitHub
+					</a>
+				</div>
+			</div>
+		</header>
 	);
 }

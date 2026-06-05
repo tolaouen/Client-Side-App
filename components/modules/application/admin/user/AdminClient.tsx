@@ -179,7 +179,6 @@ export default function AdminClient() {
 					<TableDataClient<UserProps>
 						data={USER_DATA}
 						columns={UserColumn}
-						displayLimit={20}
 						searchFields={["first_name", "last_name", "email", "id", "user_id"]}
 						actions={actions}
 					/>
