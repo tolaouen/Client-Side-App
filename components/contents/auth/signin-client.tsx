@@ -136,6 +136,12 @@ export default function SigninPage() {
 									</FormItem>
 								)}
 							/>
+							{/* Error message */}
+							{error && (
+								<p className="text-sm text-red-600 border rounded-sm p-2 font-xl bg-muted">
+									{error}
+								</p>
+							)}
 							<div className="mt-1 flex justify-end">
 								<Link
 									href="/forgot-password"
@@ -149,7 +155,6 @@ export default function SigninPage() {
 								disabled={form.formState.isSubmitting}>
 								{form.formState.isSubmitting ? <LoadingButton /> : "Sign in"}
 							</Button>
-							{error && <p className="text-sm text-red-600">{error}</p>}
 						</form>
 					</Form>
 
