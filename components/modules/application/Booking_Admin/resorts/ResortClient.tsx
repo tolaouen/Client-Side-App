@@ -104,7 +104,6 @@ export default function ResortClient() {
 				<TableDataClient<ResortProps>
 					data={RESORT_DATA}
 					columns={RESORT_COLUMN}
-					displayLimit={20}
 					searchFields={["name", "phone", "parking", "wifi_status"]}
 					actions={[
 						{

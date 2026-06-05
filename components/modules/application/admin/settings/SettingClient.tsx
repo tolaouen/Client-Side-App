@@ -114,7 +114,6 @@ export default function SettingClient() {
 			<TableDataClient<Space>
 				data={SAMPLE_DATA}
 				columns={SPACE_COLUMNS}
-				displayLimit={20}
 				searchFields={["name", "phone", "parking", "wifi_status"]}
 				actions={[
 					{
