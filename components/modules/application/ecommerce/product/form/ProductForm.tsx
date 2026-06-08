@@ -22,6 +22,7 @@ import { Card } from "@/components/ui/card";
 import { FormSelect } from "@/components/shared/form/FormSelect";
 import useMutateProduct from "@/stores/ecommerce/product/useMutateProduct";
 import UploadShare from "@/components/shared/UploadShare";
+import { getCategory } from "@/stores/ecommerce/category/server";
 
 type ProductProp = {
 	onClose: () => void;
@@ -30,6 +31,7 @@ type ProductProp = {
 };
 export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 	const { CreateProduct, updateProduct } = useMutateProduct();
+	const { data: CategoryData, isError, isLoading } = getCategory();
 
 	const isEditMode = !!data?.id;
 	const form = useForm({
@@ -38,16 +40,11 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 		defaultValues: ProductDefault,
 	});
 	// Select category item
-	const categoryOption = [
-		{
-			label: "Machine",
-			value: 1,
-		},
-		{
-			label: "Motor",
-			value: 2,
-		},
-	];
+	const categoryOption =
+		CategoryData?.map((item) => ({
+			label: item.name,
+			value: item.id, 
+		})) ?? [];
 	React.useEffect(() => {
 		if (!isOpen) return;
 

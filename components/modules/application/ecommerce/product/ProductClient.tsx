@@ -15,7 +15,7 @@ import {
 } from "@/stores/ecommerce/product/server";
 import { PRODUCT_COLUMN } from "./column";
 import { Loadings } from "@/components/contents/loading/loading-dots";
-import { RequestProductData } from "@/types/detail/producttype";
+import { RequestProductData } from "@/types/detail/ecommerce/producttype";
 import ProductViewDetail from "./form/ProductView";
 import ProductDelete from "@/components/modules/application/ecommerce/product/form/ProductDelete";
 import SearchShare from "@/components/shared/form/SearchShare";
@@ -33,8 +33,8 @@ export interface ProductProps {
 		description: string;
 		created_at: string;
 	};
-	code: string,
-	description?: string,
+	code: string;
+	description?: string;
 }
 
 export default function ProductClient() {
@@ -42,7 +42,8 @@ export default function ProductClient() {
 	const [editProduct, setEditProduct] = React.useState(false);
 	const [selectedProduct, setSelectedProduct] = React.useState<number>(0);
 	const [productDelete, setProductDelete] = React.useState(false);
-	const [selectedDelData, setSelectedDelData] = React.useState<RequestProductData>();
+	const [selectedDelData, setSelectedDelData] =
+		React.useState<RequestProductData>();
 	const [productDetail, setProductDetail] =
 		React.useState<RequestProductData>();
 	const [openView, setOpenView] = React.useState(false);

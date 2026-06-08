@@ -5,6 +5,7 @@ const CURRENT_USER_QUERY_KEY = ["/api/v1/auth/user"];
 const RESORT_QUERY_KEY = ["/api/v1/resort"];
 const PRODUCT_QUERY_KEY = ["/api/v1/product"];
 const PRODUCT_QUERY_SEARCH = ["/api/v1/product/search"]
+const CATEGORY_QUERY = ["/api/v1/category"]
 
 // instance variable
 export const user_query_key = USER_QUERY_KEY;
@@ -13,3 +14,4 @@ export const user_search_query_key = USER_SEARCH_QUERY_KEY;
 export const resort_query_key = RESORT_QUERY_KEY;
 export const product_query_key = PRODUCT_QUERY_KEY;
 export const product_query_search = PRODUCT_QUERY_SEARCH;
+export const category_query = CATEGORY_QUERY;
