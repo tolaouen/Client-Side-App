@@ -47,7 +47,7 @@ export default function DialogForm({
 						${sizeClasses[size]}
 						rounded-sm p-4 sm:p-6
 						max-h-[90vh] overflow-y-auto
-						[&>button]:bg-red-600 [&>button]:rounded-sm
+						[&>button]:bg-red-600 [&>button]:rounded-sm [&>button]:hover:bg-red-600
 					`}
 				>
 					<DialogHeader className="mb-5 fixed px-6 pt-2">

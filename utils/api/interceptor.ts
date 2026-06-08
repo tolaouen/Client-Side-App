@@ -11,7 +11,34 @@ const globalHeaders = {
 const axiosInstance: AxiosInstance = axios.create({
 	timeout: 60000,
 	withCredentials: true,
-	transformRequest: [(data) => data],
+	// Provide a safe transformRequest: preserve FormData, allow strings, and
+	// stringify plain objects to JSON. The previous identity transform caused
+	// objects to be sent as "[object Object]".
+	transformRequest: [
+		(data, headers) => {
+			// If it's FormData (multipart), return as-is so browser sets boundary.
+			if (typeof FormData !== "undefined" && data instanceof FormData) {
+				return data;
+			}
+
+			// If it's already a string (JSON string or other), send as-is.
+			if (typeof data === "string") {
+				return data;
+			}
+
+			// Default: stringify plain objects to JSON and ensure content-type.
+			try {
+				if (headers && !headers["Content-Type"] && !headers["content-type"]) {
+					// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+					// @ts-ignore - axios' headers typing is complex in transform
+					headers["Content-Type"] = "application/json";
+				}
+				return data === undefined ? data : JSON.stringify(data);
+			} catch (e) {
+				return data;
+			}
+		},
+	],
 });
 
 axiosInstance.interceptors.request.use(

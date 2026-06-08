@@ -154,7 +154,7 @@ export default function AppSidebar() {
 
 	return (
 		<Sidebar collapsible="icon">
-			<SidebarTriggerClose className="absolute left-85 top-5 flex bg-red-600 hover:bg-red-600" />
+			<SidebarTriggerClose className="absolute left-72 top-5 flex bg-red-600 hover:bg-red-600  sm:hidden" />
 			<SidebarHeader className="px-2 py-4"></SidebarHeader>
 
 			<SidebarContent className="px-2 py-4 my-10">

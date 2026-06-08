@@ -32,7 +32,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-
+import {Card} from "@/components/ui/card";
 import {
 	UserSchema,
 	UserDefault,
@@ -117,8 +117,9 @@ export default function UserForm({ onClose, data }: Props) {
 		}
 	};
 	return (
+		<Card className="p-4 rounded-sm">
 		<Form {...form}>
-			<div className="lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-1 grid-cols-1 grid gap-4">
+			<div className="lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-1 grid-cols-1 grid gap-6">
 				<div>
 					<FormField
 						control={form.control}
@@ -363,6 +364,7 @@ export default function UserForm({ onClose, data }: Props) {
 					/>
 				</div>
 			</div>
+			<div className="mt-4"> 
 			<ActionButton
 				title="Save"
 				cancel="Cancel"
@@ -371,6 +373,8 @@ export default function UserForm({ onClose, data }: Props) {
 				disabled={isEditMode ? updateUser.isPending : createUser.isPending}
 				onSubmit={form.handleSubmit(onSubmit)}
 			/>
+			</div>
 		</Form>
+		</Card>
 	);
 }
