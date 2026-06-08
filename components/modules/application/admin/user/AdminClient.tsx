@@ -133,7 +133,7 @@ export default function AdminClient() {
 					{/* Create Form */}
 					<DialogForm
 						title="Create User Management"
-						size="2xl"
+						size="3xl"
 						open={open}
 						onOpenChange={setOpen}
 						triggers={<ButtonCreate title="Create" />}
@@ -142,7 +142,7 @@ export default function AdminClient() {
 					{/* Update Form */}
 					<DialogForm
 						title="Update User Management"
-						size="2xl"
+						size="3xl"
 						open={openEdit}
 						onOpenChange={setOpenEdit}
 						content={

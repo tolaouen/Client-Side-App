@@ -6,7 +6,7 @@ import { Separator } from "../ui/separator";
 import { SidebarTrigger } from "../ui/sidebar";
 export default function NavbarContent() {
 	return (
-		<header className="flex justify-between h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height) fixed z-50 bg-[#0485F7] w-full py-4">
+		<header className="flex justify-between h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height) bg-[#0485F7] py-4">
 			<div className="flex items-center gap-1 px-4 lg:gap-2 lg:px-6 ">
 				<SidebarTrigger className="-ml-1" />
 				<Separator
@@ -15,7 +15,7 @@ export default function NavbarContent() {
 				/>
 				<h1 className="text-base font-medium">Admin Portal</h1>
 			</div>
-			<div className="px-70">
+			<div className="px-10">
 				<div className="flex items-center gap-2">
 					<a
 						href="https://github.com/tolaouen"

@@ -13,7 +13,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 						<SideBarShare />
 						<SidebarInset>
 							<NavbarContent />
-							<main className="mx-5 my-20">{children}</main>
+							<main className="mx-5 my-6">{children}</main>
 						</SidebarInset>
 					</SidebarProvider>
 				</TooltipProvider>
