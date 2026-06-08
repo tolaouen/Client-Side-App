@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { RequestProductData } from "@/types/detail/producttype";
+import { RequestProductData } from "@/types/detail/ecommerce/producttype";
 import { getProductById } from "@/stores/ecommerce/product/server";
 import { LoadingContent } from "@/components/contents/loading/loading_content";
 import { CalendarIcon } from "lucide-react";
