@@ -37,7 +37,6 @@ import { useGetUserById } from "@/stores/Admin_portal/users/server";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import DropdownClient from "@/components/shared/reausable/DropdownClient";
 import { ThemeSwitchMode } from "@/components/shared/reausable/ThemSwitchMode";
-import { LogoutButton } from "@/components/modules/auth/signout-mode";
 
 export default function AppSidebar() {
 	const pathname = usePathname();
@@ -137,12 +136,7 @@ export default function AppSidebar() {
 			icon: <Sun />,
 			title: <ThemeSwitchMode />,
 		},
-		{
-			key: "2",
-			icon: <LogOutIcon className="text-red-500" />,
-			title: <LogoutButton />,
-			className: "text-red-500",
-		},
+		
 	];
 
 	const filteredItems = items
