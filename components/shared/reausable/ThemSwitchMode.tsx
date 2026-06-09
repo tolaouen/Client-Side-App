@@ -16,13 +16,13 @@ export function ThemeSwitchMode() {
 
 	return (
 		<div className="flex items-center gap-2">
-			{isDark ? <Label>Dark</Label> : <Label>Light</Label>}
 			<Switch
 				id="theme_mode"
 				checked={isDark}
 				onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
 				aria-label={isDark ? "Dark Mode" : "Light Mode"}
 			/>
+			{isDark ? <Label>Dark</Label> : <Label>Light</Label>}
 		</div>
 	);
 }
