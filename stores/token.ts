@@ -12,11 +12,11 @@ const decodeExpiry = (token: string): number | null => {
 };
 
 const decodePayload = (token: string): Record<string, unknown> | null => {
-  try {
-    return JSON.parse(atob(token.split(".")[1]));
-  } catch {
-    return null;
-  }
+	try {
+		return JSON.parse(atob(token.split(".")[1]));
+	} catch {
+		return null;
+	}
 };
 
 export const tokenStore = {
@@ -43,11 +43,12 @@ export const tokenStore = {
 	},
 
 	isTokenExpired: (): boolean => {
+		if (typeof window === "undefined") return true;
 		const token = localStorage.getItem(ACCESS_TOKEN_KEY);
 		if (!token) return true;
 		const exp = decodeExpiry(token);
-		if (!exp) return false;
-		return Date.now() / 1000 > exp;
+		if (exp === null) return true;
+		return Date.now() / 1000 >= exp;
 	},
 
 	getTokenExpiry: (): Date | null => {
@@ -58,11 +59,11 @@ export const tokenStore = {
 	},
 	// Role Access
 	getRole: (): string | null => {
-    const token = tokenStore.getAccessToken();
+		const token = tokenStore.getAccessToken();
 		if (!token) return null;
-    
+
 		const payload = decodePayload(token);
-    console.log("payload:", payload); 
+		console.log("payload:", payload);
 		if (payload?.role_id === 2) return "admin";
 		if (payload?.role_id === 1) return "user";
 		return null;

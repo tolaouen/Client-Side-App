@@ -8,8 +8,7 @@ import {
 import { formatDateFromServer } from "@/utils/format/FormatDate";
 import { TableDataClient } from "@/components/shared/table/TableDataClient";
 import { CATEGORY_COLUMN } from "./column";
-import { RequestCategory } from "@/types/detail/ecommerce/categoryType";
-import { Edit, Eye, Trash2 } from "lucide-react";
+import { Edit } from "lucide-react";
 import DialogForm from "@/components/shared/reausable/DialogShare";
 import ButtonCreate from "@/components/shared/button/buttonCreate";
 import CategoryForm from "./form/CategoryForm";

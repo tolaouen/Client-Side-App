@@ -47,7 +47,7 @@ export default function SignupPage() {
 		setError("");
 		try {
 			await authService.create(data);
-			router.push("/admin/dashboard");
+			router.push("/dashboard");
 		} catch (err) {
 			setError(
 				err instanceof Error

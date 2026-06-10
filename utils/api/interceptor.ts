@@ -1,6 +1,5 @@
 "use client";
 
-import { LogoutRedirectTo } from "@/lib/handlers/LogoutHandlers";
 import { tokenStore } from "@/stores/token";
 import axios, { AxiosInstance, AxiosResponse } from "axios";
 
@@ -72,7 +71,10 @@ axiosInstance.interceptors.response.use(
 	(error) => {
 		if (error.response) {
 			if (error.response.status === 401) {
-				LogoutRedirectTo();
+				tokenStore.clearAccessToken();
+				if (typeof window !== "undefined") {
+					window.location.replace("/login");
+				}
 			}
 			return Promise.reject(error.response.data);
 		} else if (error.request) {
