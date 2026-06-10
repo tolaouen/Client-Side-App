@@ -207,16 +207,8 @@ export default function SignupPage() {
 						<span className="text-xs text-muted-foreground">or</span>
 						<div className="h-px flex-1 bg-border-tertiary" />
 					</div>
-
-					<Button
-						className="h-[42px] w-full gap-2 border-border-secondary text-white bg-blue-600"
-						onClick={() => {
-							/* handle Google login */
-						}}>
-						Continue with Google
-					</Button>
-
 					<p className="text-center text-[13px] text-muted-foreground">
+						If you have an account?
 						<Link
 							href="/login"
 							className="font-medium text-blue-600 hover:underline">

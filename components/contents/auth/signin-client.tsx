@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import ShapeGrid from "@/components/ShapeGrid";
@@ -74,10 +75,8 @@ export default function SigninPage() {
 			</div>
 			<Card className="w-full max-w-[600px] rounded-xl border border-border-tertiary bg-background-secondary p-10 shadow-none backdrop-blur-md">
 				<div className="mb-8 flex justify-center">
-					<div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-blue-600">
-						<svg className="h-5 w-5 fill-white" viewBox="0 0 24 24">
-							<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-						</svg>
+					<div className="flex  w-20 items-center justify-center rounded-[10px]">
+					<Image src="/main_logo.svg" alt="Image" width={400} height={400}/>
 					</div>
 				</div>
 				<div>
@@ -164,13 +163,13 @@ export default function SigninPage() {
 						<div className="h-px flex-1 bg-border-tertiary" />
 					</div>
 
-					<Button
+					{/* <Button
 						className="h-[42px] w-full gap-2 border-border-secondary text-white bg-blue-600"
 						onClick={() => {
-							/* handle Google login */
+							
 						}}>
 						Continue with Google
-					</Button>
+					</Button> */}
 
 					<p className="text-center text-[13px] text-muted-foreground">
 						Don&apos;t have an account?
