@@ -127,7 +127,9 @@ export default function AdminClient() {
 	return (
 		<main>
 			<div className="mb-4 flex flex-row justify-between gap-3 sm:flex-row sm:items-center sm:justify-between">
-				<div className="text-lg font-semibold">User List</div>
+				<div>
+					<SearchShare onSearch={handleSearch} onReset={handleReset} />
+				</div>
 
 				<div className="flex flex-row gap-2 sm:flex-row sm:items-center">
 					{/* Create Form */}
@@ -136,7 +138,7 @@ export default function AdminClient() {
 						size="3xl"
 						open={open}
 						onOpenChange={setOpen}
-						triggers={<ButtonCreate title="Create" />}
+						triggers={<ButtonCreate/>}
 						content={<UserForm onClose={() => setOpen(false)} data={users} />}
 					/>
 					{/* Update Form */}
@@ -160,7 +162,7 @@ export default function AdminClient() {
 					{/* Delete */}
 					<DialogForm
 						title="Delete User Profile"
-						size= "lg"
+						size="lg"
 						open={openDel}
 						onOpenChange={setOpenDel}
 						content={
@@ -171,7 +173,6 @@ export default function AdminClient() {
 						}
 					/>
 
-					<SearchShare onSearch={handleSearch} onReset={handleReset} />
 				</div>
 			</div>
 			<div className="w-full min-w-0 rounded-xl border bg-background shadow-sm">
