@@ -1,14 +1,8 @@
 "use client";
 
 import * as React from "react";
-import {
-	AudioWaveform,
-	BookOpen,
-	Bot,
-	Command,
-	GalleryVerticalEnd,
-	Gauge,
-} from "lucide-react";
+import Link from "next/link";
+import { BookOpen, Bot, GalleryVerticalEnd, Gauge } from "lucide-react";
 
 import { NavMain } from "@/components/shared/MenuBare/nav-main";
 import { NavUser } from "@/components/shared/MenuBare/nav-user";
@@ -25,53 +19,6 @@ import {
 
 type Role = "admin" | "user" | "Guest";
 
-const data = {
-	teams: [
-		{ name: "Acme Inc", logo: GalleryVerticalEnd, plan: "Enterprise" },
-		{ name: "Acme Corp.", logo: AudioWaveform, plan: "Startup" },
-		{ name: "Evil Corp.", logo: Command, plan: "Free" },
-	],
-	navMain: [
-		{
-			title: "Dashboards",
-			url: "/dashboard",
-			icon: Gauge,
-			isActive: true,
-			roles: ["admin", "user", "Guest"] as Role[],
-			items: [],
-		},
-		{
-			title: "Manages",
-			url: "#",
-			icon: Bot,
-			roles: ["user", "admin", "Guest"] as Role[],
-			items: [
-				{ title: "Users", url: "/admin/user", roles: ["user"] as Role[] },
-				{ title: "Roles", url: "/admin/role", roles: ["user"] as Role[] },
-				{ title: "Settings", url: "#", roles: ["user", "admin", "Guest"] as Role[] },
-			],
-		},
-		{
-			title: "E-Commerce",
-			url: "#",
-			icon: BookOpen,
-			roles: ["admin", "user", "Guest"] as Role[],
-			items: [
-				{
-					title: "Products",
-					url: "/ecommerce/product",
-					roles: ["admin", "user", "Guest"] as Role[],
-				},
-				{
-					title: "Manage Category",
-					url: "/ecommerce/category",
-					roles: ["admin", "user", "Guest"] as Role[],
-				},
-			],
-		},
-	],
-};
-
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 	const token = tokenStore.getAccessToken();
 	const userId = token ? JSON.parse(atob(token.split(".")[1])).sub : null;
@@ -85,6 +32,58 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 		avatar: "https://github.com/shadcn.png",
 	};
 
+	const data = {
+		teams: {
+			name: "Portal Application",
+			logo: "/main_logo.svg",
+			plan: `Manage by ${currentUser?.first_name}`,
+		},
+
+		navMain: [
+			{
+				title: "Dashboards",
+				url: "/dashboard",
+				icon: Gauge,
+				isActive: true,
+				roles: ["admin", "user", "Guest"] as Role[],
+				items: [],
+			},
+			{
+				title: "Manages",
+				url: "#",
+				icon: Bot,
+				roles: ["user", "admin", "Guest"] as Role[],
+				items: [
+					{ title: "Users", url: "/admin/user", roles: ["user"] as Role[] },
+					{ title: "Roles", url: "/admin/role", roles: ["user"] as Role[] },
+					{
+						title: "Settings",
+						url: "#",
+						roles: ["user", "admin", "Guest"] as Role[],
+					},
+				],
+			},
+			{
+				title: "E-Commerce",
+				url: "#",
+				icon: BookOpen,
+				roles: ["admin", "user", "Guest"] as Role[],
+				items: [
+					{
+						title: "Products",
+						url: "/ecommerce/product",
+						roles: ["admin", "user", "Guest"] as Role[],
+					},
+					{
+						title: "Manage Category",
+						url: "/ecommerce/category",
+						roles: ["admin", "user", "Guest"] as Role[],
+					},
+				],
+			},
+		],
+	};
+
 	const userRole: Role = currentUser?.role_id === 1 ? "admin" : "user";
 
 	const filteredNav = data.navMain
@@ -95,9 +94,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 		}));
 
 	return (
-		<Sidebar collapsible="icon" {...props}>
+		<Sidebar collapsible="icon" {...props} className="[&>*]:bg-gradient-to-b [&>*]:from-[#1dd6d085] [&>*]:to-[#00ff0087]">
 			<SidebarHeader>
-				<TeamSwitcher teams={data.teams} />
+				<Link href="/dashboard">
+					<TeamSwitcher teams={data.teams} />
+				</Link>
 			</SidebarHeader>
 			<SidebarContent>
 				<NavMain items={filteredNav} />

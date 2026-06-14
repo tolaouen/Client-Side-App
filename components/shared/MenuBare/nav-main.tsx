@@ -39,7 +39,7 @@ export function NavMain({
 	const { data: currentUser } = useGetUserById(Number(userId));
 
 	return (
-		<SidebarGroup>
+		<SidebarGroup >
 			<SidebarGroupLabel>
 				{currentUser?.role_id === 1 ? "Portal Platform" : "Admin Platform"}
 			</SidebarGroupLabel>
