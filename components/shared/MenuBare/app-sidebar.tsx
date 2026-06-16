@@ -58,7 +58,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 					{ title: "Roles", url: "/admin/role", roles: ["user"] as Role[] },
 					{
 						title: "Settings",
-						url: "#",
+						url: "/admin/settings",
 						roles: ["user", "admin", "Guest"] as Role[],
 					},
 				],
@@ -94,7 +94,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 		}));
 
 	return (
-		<Sidebar collapsible="icon" {...props} className="[&>*]:bg-gradient-to-b [&>*]:from-[#1dd6d085] [&>*]:to-[#00ff0087]">
+		<Sidebar collapsible="icon" {...props}>
 			<SidebarHeader>
 				<Link href="/dashboard">
 					<TeamSwitcher teams={data.teams} />
