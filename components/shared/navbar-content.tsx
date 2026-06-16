@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "../ui/separator";
 import { SidebarTrigger } from "../ui/sidebar";
 export default function NavbarContent() {
@@ -22,13 +22,14 @@ export default function NavbarContent() {
 						rel="noopener noreferrer"
 						target="_blank"
 						className="dark:text-foreground flex items-center gap-2">
-						<Image
-							src="/profile/github.png"
-							alt="GitHub"
-							width={30}
-							height={30}
-							className="rounded-full"
-						/>
+						<Avatar>
+							<AvatarImage
+								src="/profile/github.png"
+								alt="@shadcn"
+								className="grayscale"
+							/>
+							<AvatarFallback>CN</AvatarFallback>
+						</Avatar>
 						GitHub
 					</a>
 				</div>

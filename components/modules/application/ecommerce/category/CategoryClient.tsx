@@ -72,7 +72,7 @@ export default function CategoryClient() {
 					]}
 				/>
 				<DialogForm
-					title="Create Product"
+					title="Create Category"
 					size="2xl"
 					open={openForm}
 					onOpenChange={setOpenForm}
