@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { postMultipart } from "@/utils/api/request";
 import { resort_query_key } from "@/constants/query-key";
-import { ResortType } from "@/lib/validate/resorts/resort_validate";
+import { ResortType } from "@/lib/validate/booking/resort_validate";
 
 const useMutateResort = () => {
 	const queryClient = useQueryClient();
@@ -16,7 +16,10 @@ const useMutateResort = () => {
 				string | number | boolean | File | Blob | null | undefined
 			>;
 
-			const response = await postMultipart<ResortType>("/api/v1/resort/", payload);
+			const response = await postMultipart<ResortType>(
+				"/api/v1/resort/",
+				payload,
+			);
 			return response;
 		},
 		onSuccess: () => {

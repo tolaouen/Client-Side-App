@@ -37,7 +37,7 @@ import {
 	UserSchema,
 	UserDefault,
 	UpdateUser,
-} from "@/lib/validate/user/create_user";
+} from "@/lib/validate/admin/create_user";
 import { useForm } from "react-hook-form";
 import { ActionButton } from "@/components/shared/reausable/ActionButton";
 import useMutateUser from "@/stores/Admin_portal/users/useMutateUser";

@@ -8,7 +8,6 @@ export const PRODUCT_COLUMN: ColumnDef<ProductProps>[] = [
 		key: "code",
 		label: "Code",
 		width: "50px",
-		align: "center",
 		sortable: true,
 	},
 	{

@@ -19,6 +19,7 @@ import { RequestProductData } from "@/types/detail/ecommerce/producttype";
 import ProductViewDetail from "./form/ProductView";
 import ProductDelete from "@/components/modules/application/ecommerce/product/form/ProductDelete";
 import SearchShare from "@/components/shared/form/SearchShare";
+import { Card } from "@/components/ui/card";
 
 export interface ProductProps {
 	id: number;
@@ -103,92 +104,94 @@ export default function ProductClient() {
 		})) ?? [];
 
 	return (
-		<div>
-			<div className="flex items-center justify-between mb-4">
-				<SearchShare onSearch={handleSearch} onReset={handleReset} />
-				<ButtonCreate onClick={() => setOpenForm(true)} />
-			</div>
-			{/* Main table data */}
-			<TableDataClient
-				columns={PRODUCT_COLUMN}
-				data={PRODUCT_DATA}
-				actions={[
-					{
-						icon: <Eye />,
-						label: "View",
-						onClick: (row: ProductProps) => {
-							setProductDetail(row as any);
-							setOpenView(true);
+		<Card className="rounded-sm p-4">
+			<div>
+				<div className="flex items-center justify-between mb-4">
+					<SearchShare onSearch={handleSearch} onReset={handleReset} />
+					<ButtonCreate onClick={() => setOpenForm(true)} />
+				</div>
+				{/* Main table data */}
+				<TableDataClient
+					columns={PRODUCT_COLUMN}
+					data={PRODUCT_DATA}
+					actions={[
+						{
+							icon: <Eye />,
+							label: "View",
+							onClick: (row: ProductProps) => {
+								setProductDetail(row as any);
+								setOpenView(true);
+							},
 						},
-					},
-					{
-						icon: <Edit />,
-						label: "Edit",
-						onClick: (row: ProductProps) => {
-							setSelectedProduct(row.id);
-							setEditProduct(true);
+						{
+							icon: <Edit />,
+							label: "Edit",
+							onClick: (row: ProductProps) => {
+								setSelectedProduct(row.id);
+								setEditProduct(true);
+							},
 						},
-					},
-					{
-						icon: <Trash2 className="h-4 w-4" />,
-						label: "Delete",
-						variant: "destructive",
-						onClick: (row: ProductProps) => {
-							setSelectedDelData(row as any);
-							setProductDelete(true);
+						{
+							icon: <Trash2 className="h-4 w-4" />,
+							label: "Delete",
+							variant: "destructive",
+							onClick: (row: ProductProps) => {
+								setSelectedDelData(row as any);
+								setProductDelete(true);
+							},
 						},
-					},
-				]}
-			/>
+					]}
+				/>
 
-			{/* Dialog form */}
-			<DialogForm
-				title="Create Product"
-				size="2xl"
-				open={openForm}
-				onOpenChange={setOpenForm}
-				content={
-					<ProductForm
-						onClose={() => setOpenForm(false)}
-						data={undefined}
-						isOpen={openForm}
-					/>
-				}
-			/>
-			<DialogForm
-				title="Update Product"
-				size="2xl"
-				open={editProduct}
-				onOpenChange={setEditProduct}
-				content={
-					<ProductForm
-						onClose={() => setEditProduct(false)}
-						data={productByIdData}
-						isOpen={editProduct}
-					/>
-				}
-			/>
-			{/* View form */}
-			<DialogForm
-				title="View Product"
-				size="2xl"
-				open={openView}
-				onOpenChange={setOpenView}
-				content={<ProductViewDetail data={productDetail} />}
-			/>
-			{/* Delete Form */}
-			<DialogForm
-				title="Delete Product"
-				size="2xl"
-				open={productDelete}
-				onOpenChange={setProductDelete}
-				content={
-					<ProductDelete
-						data={selectedDelData as RequestProductData}
-						onClose={() => setProductDelete(false)}
-					/>
-				}
-			/>
-		</div>
+				{/* Dialog form */}
+				<DialogForm
+					title="Create Product"
+					size="2xl"
+					open={openForm}
+					onOpenChange={setOpenForm}
+					content={
+						<ProductForm
+							onClose={() => setOpenForm(false)}
+							data={undefined}
+							isOpen={openForm}
+						/>
+					}
+				/>
+				<DialogForm
+					title="Update Product"
+					size="2xl"
+					open={editProduct}
+					onOpenChange={setEditProduct}
+					content={
+						<ProductForm
+							onClose={() => setEditProduct(false)}
+							data={productByIdData}
+							isOpen={editProduct}
+						/>
+					}
+				/>
+				{/* View form */}
+				<DialogForm
+					title="View Product"
+					size="2xl"
+					open={openView}
+					onOpenChange={setOpenView}
+					content={<ProductViewDetail data={productDetail} />}
+				/>
+				{/* Delete Form */}
+				<DialogForm
+					title="Delete Product"
+					size="2xl"
+					open={productDelete}
+					onOpenChange={setProductDelete}
+					content={
+						<ProductDelete
+							data={selectedDelData as RequestProductData}
+							onClose={() => setProductDelete(false)}
+						/>
+					}
+				/>
+			</div>
+		</Card>
 	);
 }

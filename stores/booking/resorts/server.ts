@@ -3,7 +3,7 @@
 import { get } from "@/utils/api/request";
 import { useQuery } from "@tanstack/react-query";
 import { resort_query_key } from "@/constants/query-key";
-import { ResortType } from "@/lib/validate/resorts/resort_validate";
+import { ResortType } from "@/lib/validate/booking/resort_validate";
 
 // Get all resorts
 export const getResort = () => {

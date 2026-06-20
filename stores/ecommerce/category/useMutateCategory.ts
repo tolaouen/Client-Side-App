@@ -3,7 +3,7 @@ import { post, patch, del } from "@/utils/api/request";
 import {
 	CategoryType,
 	CategoryCreateType,
-} from "@/lib/validate/ecommerce/category/category";
+} from "@/lib/validate/ecommerce/category";
 import { category_query } from "@/constants/query-key";
 
 const useMutateCategory = () => {
@@ -16,10 +16,7 @@ const useMutateCategory = () => {
 				description: newCategory.description,
 			};
 
-			const response = await post<CategoryType>(
-				"/api/v1/category/",
-				payload,
-			);
+			const response = await post<CategoryType>("/api/v1/category/", payload);
 			return response;
 		},
 		onSuccess: () => {

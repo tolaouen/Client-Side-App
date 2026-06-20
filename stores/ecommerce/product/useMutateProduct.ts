@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { postMultipart, patchMultipart, del } from "@/utils/api/request";
 import { product_query_key } from "@/constants/query-key";
-import { ProductType } from "@/lib/validate/ecommerce/product/product";
+import { ProductType } from "@/lib/validate/ecommerce/product";
 
 const useMutateProduct = () => {
 	const queryClient = useQueryClient();
@@ -11,7 +11,7 @@ const useMutateProduct = () => {
 			const payload = {
 				...newProduct,
 				image: newProduct.image?.[0] || null,
-			}as unknown as Record<
+			} as unknown as Record<
 				string,
 				string | number | boolean | File | Blob | null | undefined
 			>;
@@ -40,7 +40,7 @@ const useMutateProduct = () => {
 			const payload = {
 				...rest,
 				image: updatedProduct.image?.[0] || null,
-			}as unknown as Record<
+			} as unknown as Record<
 				string,
 				string | number | boolean | File | Blob | null | undefined
 			>;

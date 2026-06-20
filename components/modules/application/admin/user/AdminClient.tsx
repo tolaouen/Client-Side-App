@@ -15,10 +15,11 @@ import UserForm from "@/components/modules/application/admin/user/form/UserForm"
 import ButtonCreate from "../../../../shared/button/buttonCreate";
 import { formatDateFromServer } from "@/utils/format/FormatDate";
 import UserViewDetail from "@/components/modules/application/admin/user/form/UserView";
-import { UserRequest } from "@/types/detail/usertype";
+import { UserRequest } from "@/types/detail/admin/usertype";
 import { TableDataClient } from "@/components/shared/table/TableDataClient";
 import { UserColumn } from "@/components/modules/application/admin/user/Columns";
 import UserDelete from "@/components/modules/application/admin/user/form/UserDelete";
+import { Card } from "@/components/ui/card";
 
 export interface UserProps {
 	id: number;
@@ -125,66 +126,73 @@ export default function AdminClient() {
 		})) ?? [];
 
 	return (
-		<main>
-			<div className="mb-4 flex flex-row justify-between gap-3 sm:flex-row sm:items-center sm:justify-between">
-				<div>
-					<SearchShare onSearch={handleSearch} onReset={handleReset} />
-				</div>
+		<Card className="rounded-sm p-4">
+			<main>
+				<div className="mb-4 flex flex-row justify-between gap-3 sm:flex-row sm:items-center sm:justify-between">
+					<div>
+						<SearchShare onSearch={handleSearch} onReset={handleReset} />
+					</div>
 
-				<div className="flex flex-row gap-2 sm:flex-row sm:items-center">
-					{/* Create Form */}
-					<DialogForm
-						title="Create User Management"
-						size="3xl"
-						open={open}
-						onOpenChange={setOpen}
-						triggers={<ButtonCreate/>}
-						content={<UserForm onClose={() => setOpen(false)} data={users} />}
-					/>
-					{/* Update Form */}
-					<DialogForm
-						title="Update User Management"
-						size="3xl"
-						open={openEdit}
-						onOpenChange={setOpenEdit}
-						content={
-							<UserForm onClose={() => setOpenEdit(false)} data={user_id} />
-						}
-					/>
-					{/* View Detail */}
-					<DialogForm
-						title="View User Profile"
-						size="2xl"
-						open={openView}
-						onOpenChange={setOpenView}
-						content={<UserViewDetail data={viewDetail} />}
-					/>
-					{/* Delete */}
-					<DialogForm
-						title="Delete User Profile"
-						size="lg"
-						open={openDel}
-						onOpenChange={setOpenDel}
-						content={
-							<UserDelete
-								onClose={() => setOpenDel(false)}
-								data={selectedDelData}
-							/>
-						}
-					/>
-
+					<div className="flex flex-row gap-2 sm:flex-row sm:items-center">
+						{/* Create Form */}
+						<DialogForm
+							title="Create User Management"
+							size="3xl"
+							open={open}
+							onOpenChange={setOpen}
+							triggers={<ButtonCreate />}
+							content={<UserForm onClose={() => setOpen(false)} data={users} />}
+						/>
+						{/* Update Form */}
+						<DialogForm
+							title="Update User Management"
+							size="3xl"
+							open={openEdit}
+							onOpenChange={setOpenEdit}
+							content={
+								<UserForm onClose={() => setOpenEdit(false)} data={user_id} />
+							}
+						/>
+						{/* View Detail */}
+						<DialogForm
+							title="View User Profile"
+							size="2xl"
+							open={openView}
+							onOpenChange={setOpenView}
+							content={<UserViewDetail data={viewDetail} />}
+						/>
+						{/* Delete */}
+						<DialogForm
+							title="Delete User Profile"
+							size="lg"
+							open={openDel}
+							onOpenChange={setOpenDel}
+							content={
+								<UserDelete
+									onClose={() => setOpenDel(false)}
+									data={selectedDelData}
+								/>
+							}
+						/>
+					</div>
 				</div>
-			</div>
-			<div className="w-full min-w-0 rounded-xl border bg-background shadow-sm">
-				<div className="h-auto overflow-y-auto overflow-x-auto relative">
-					<TableDataClient<UserProps>
-						data={USER_DATA}
-						columns={UserColumn}
-						searchFields={["first_name", "last_name", "email", "id", "user_id"]}
-						actions={actions}
-					/>
+				<div className="w-full min-w-0 rounded-xl border bg-background shadow-sm">
+					<div className="h-auto overflow-y-auto overflow-x-auto relative">
+						<TableDataClient<UserProps>
+							data={USER_DATA}
+							columns={UserColumn}
+							searchFields={[
+								"first_name",
+								"last_name",
+								"email",
+								"id",
+								"user_id",
+							]}
+							actions={actions}
+						/>
+					</div>
 				</div>
-			</div>
-		</main>
+			</main>
+		</Card>
 	);
 }

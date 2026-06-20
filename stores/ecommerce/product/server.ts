@@ -3,7 +3,7 @@
 import { get } from "@/utils/api/request";
 import { useQuery } from "@tanstack/react-query";
 import { product_query_key, product_query_search } from "@/constants/query-key";
-import { ProductType } from "@/lib/validate/ecommerce/product/product";
+import { ProductType } from "@/lib/validate/ecommerce/product";
 
 // Get all resorts
 export const getProduct = () => {
@@ -27,7 +27,6 @@ export const getProductById = (id: number) => {
 	});
 };
 
-
 export const getProductByCategory = (categoryId: number) => {
 	return useQuery({
 		queryKey: [...product_query_key, "category", categoryId],
@@ -46,13 +45,14 @@ export const productSearchService = (keyword?: string) => {
 	return useQuery({
 		queryKey: [...product_query_search, cleanKeyword],
 		queryFn: () =>
-			get<ProductType[]>(`/api/v1/product/search/?query=${cleanKeyword}`) 
-				.catch((error) => {
+			get<ProductType[]>(`/api/v1/product/search/?query=${cleanKeyword}`).catch(
+				(error) => {
 					if (error?.response?.status === 404) {
 						return [];
 					}
 					throw error;
-				}),
+				},
+			),
 		enabled: !!cleanKeyword,
 	});
 };

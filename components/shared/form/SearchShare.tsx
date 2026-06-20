@@ -33,7 +33,7 @@ export default function SearchShare({ onSearch, onReset }: Props) {
 	return (
 		<div className="flex flex-row items-center gap-1">
 			<Input
-				placeholder="Search..."
+				placeholder="Pres enter key to search"
 				className="rounded-sm h-8 lg:w-[300px]"
 				type="text"
 				value={inputId}

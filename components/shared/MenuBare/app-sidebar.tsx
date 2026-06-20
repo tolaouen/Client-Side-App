@@ -79,6 +79,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 						url: "/ecommerce/category",
 						roles: ["admin", "user", "Guest"] as Role[],
 					},
+					{
+						title: "Banner",
+						url: "/ecommerce/banner",
+						roles: ["admin", "user", "Guest"] as Role[],
+					},
 				],
 			},
 		],
