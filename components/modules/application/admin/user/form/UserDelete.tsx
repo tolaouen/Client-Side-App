@@ -2,7 +2,7 @@
 
 import React from "react";
 import useMutateUser from "@/stores/Admin_portal/users/useMutateUser";
-import { UserRequest } from "@/types/detail/usertype";
+import { UserRequest } from "@/types/detail/admin/usertype";
 import { Card } from "@/components/ui/card";
 import { ActionButton } from "@/components/shared/reausable/ActionButton";
 

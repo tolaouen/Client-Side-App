@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { get } from "@/utils/api/request";
-import { RoleType } from "@/lib/validate/roles/RoleValidation";
+import { RoleType } from "@/lib/validate/admin/RoleValidation";
 import { role_query } from "@/constants/query-key";
 
 // GET all roles

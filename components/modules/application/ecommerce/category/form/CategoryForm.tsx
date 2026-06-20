@@ -8,7 +8,7 @@ import {
 	CategoryCreate,
 	CategoryDefault,
 	CategoryUpdate,
-} from "@/lib/validate/ecommerce/category/category";
+} from "@/lib/validate/ecommerce/category";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ActionButton } from "@/components/shared/reausable/ActionButton";

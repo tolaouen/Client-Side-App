@@ -13,6 +13,7 @@ import DialogForm from "@/components/shared/reausable/DialogShare";
 import ButtonCreate from "@/components/shared/button/buttonCreate";
 import CategoryForm from "./form/CategoryForm";
 import { Loadings } from "@/components/contents/loading/loading-dots";
+import { Card } from "@/components/ui/card";
 
 export interface CategoryProps {
 	id: number;
@@ -52,53 +53,55 @@ export default function CategoryClient() {
 		})) ?? [];
 
 	return (
-		<div>
-			<div className="flex justify-end my-4">
-				<ButtonCreate onClick={() => setOpenForm(true)} />
-			</div>
+		<Card className="p-4 rounded-sm">
 			<div>
-				<TableDataClient
-					columns={CATEGORY_COLUMN}
-					data={CATEGORY_DATA}
-					actions={[
-						{
-							icon: <Edit />,
-							label: "Edit",
-							onClick: (row: CategoryProps) => {
-								setSelectedCategory(row.id);
-								setEditCategory(true);
+				<div className="flex justify-end my-4">
+					<ButtonCreate onClick={() => setOpenForm(true)} />
+				</div>
+				<div>
+					<TableDataClient
+						columns={CATEGORY_COLUMN}
+						data={CATEGORY_DATA}
+						actions={[
+							{
+								icon: <Edit />,
+								label: "Edit",
+								onClick: (row: CategoryProps) => {
+									setSelectedCategory(row.id);
+									setEditCategory(true);
+								},
 							},
-						},
-					]}
-				/>
+						]}
+					/>
+					<DialogForm
+						title="Create Category"
+						size="2xl"
+						open={openForm}
+						onOpenChange={setOpenForm}
+						content={
+							<CategoryForm
+								onClose={() => setOpenForm(false)}
+								data={undefined}
+								isOpen={openForm}
+							/>
+						}
+					/>
+				</div>
+				{/* Dialog popup form */}
 				<DialogForm
-					title="Create Category"
+					title="Update Category"
 					size="2xl"
-					open={openForm}
-					onOpenChange={setOpenForm}
+					open={editCategory}
+					onOpenChange={setEditCategory}
 					content={
 						<CategoryForm
-							onClose={() => setOpenForm(false)}
-							data={undefined}
-							isOpen={openForm}
+							onClose={() => setEditCategory(false)}
+							data={CategoryId}
+							isOpen={editCategory}
 						/>
 					}
 				/>
 			</div>
-			{/* Dialog popup form */}
-			<DialogForm
-				title="Update Category"
-				size="2xl"
-				open={editCategory}
-				onOpenChange={setEditCategory}
-				content={
-					<CategoryForm
-						onClose={() => setEditCategory(false)}
-						data={CategoryId}
-						isOpen={editCategory}
-					/>
-				}
-			/>
-		</div>
+		</Card>
 	);
 }

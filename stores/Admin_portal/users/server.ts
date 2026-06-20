@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { get } from "@/utils/api/request";
-import { UserType } from "@/lib/validate/user/user_schema";
+import { UserType } from "@/lib/validate/admin/user_schema";
 import {
 	user_query_key,
 	current_user_query_key,

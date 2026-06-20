@@ -14,7 +14,7 @@ import {
 	ProductSchema,
 	ProductDefault,
 	ProductUpdate,
-} from "@/lib/validate/ecommerce/product/product";
+} from "@/lib/validate/ecommerce/product";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ActionButton } from "@/components/shared/reausable/ActionButton";
@@ -43,7 +43,7 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 	const categoryOption =
 		CategoryData?.map((item) => ({
 			label: item.name,
-			value: item.id, 
+			value: item.id,
 		})) ?? [];
 	React.useEffect(() => {
 		if (!isOpen) return;

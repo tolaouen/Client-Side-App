@@ -11,7 +11,7 @@ import {
 	ResortSchema,
 	ResortType,
 	ResortDefault,
-} from "@/lib/validate/resorts/resort_validate";
+} from "@/lib/validate/booking/resort_validate";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ActionButton } from "@/components/shared/reausable/ActionButton";

@@ -256,8 +256,8 @@ export function TableDataClient<T extends { id: number | string }>({
 	return (
 		<div className={cn("space-y-3", className)}>
 			{/* ── Table ── */}
-			<div className="rounded-lg border overflow-x-auto">
-				<Table>
+			<div className="rounded-lg border overflow-x-auto max-w-full max-h-170">
+				<Table className="w-full">
 					{caption && (
 						<caption className="text-xs text-muted-foreground pb-3">
 							{caption}

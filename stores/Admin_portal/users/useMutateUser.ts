@@ -1,4 +1,4 @@
-import { UserType } from "@/lib/validate/user/create_user";
+import { UserType } from "@/lib/validate/admin/create_user";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { post, del, patch } from "@/utils/api/request";
 import { user_query_key } from "@/constants/query-key";
