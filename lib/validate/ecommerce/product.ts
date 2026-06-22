@@ -4,6 +4,8 @@ export const ProductSchema = z.object({
 	id: z.number().optional(),
 	name: z.string().min(1, "Name is required"),
 	price: z.number().min(0, "Price must be a positive number"),
+	is_popular: z.boolean().optional(),
+	is_rating: z.coerce.number().min(0, "Rating is required"),
 	image: z
 		.array(
 			z.custom<File>(
@@ -45,6 +47,8 @@ export const ProductUpdate = ProductSchema.extend({
 	image: ProductImageInput.optional(),
 	code: z.string().optional(),
 	description: z.string().optional(),
+	is_popular: z.boolean().optional(),
+	is_rating: z.coerce.number().min(0).optional(),
 });
 
 export type ProductType = z.infer<typeof ProductSchema>;
@@ -59,4 +63,6 @@ export const ProductDefault: ProductType = {
 	code: "",
 	description: "",
 	category: undefined,
+	is_popular: false,
+	is_rating: 0,
 };
