@@ -56,6 +56,8 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 				category_id: data.category_id ?? 0,
 				code: data.code ?? "",
 				description: data.description ?? "",
+				is_popular: data.is_popular === 1 || data.is_popular === true,
+				is_rating: data.is_rating ?? 0,
 			});
 		}
 	}, [isOpen, isEditMode, data, form]);
@@ -63,6 +65,8 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 	const onSubmit = (values: any) => {
 		const payload = {
 			...values,
+			is_popular: values.is_popular ? 1 : 0,
+			is_rating: Number(values.is_rating),
 			image: Array.isArray(values.image)
 				? values.image
 				: values.image
@@ -122,6 +126,21 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 								label="Stock"
 								placeholder="Input Product Stock"
 							/>
+							<FormSelect
+								control={form.control}
+								name="is_popular"
+								require="*"
+								label="Popular "
+								placeholder="Select Popular"
+								options={[{
+									label: "Yes",
+									value: true,
+								},
+								{
+									label: "No",
+									value: false,
+								}]}
+							/>
 							{/* Select Category */}
 							<FormSelect
 								control={form.control}
@@ -130,6 +149,14 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 								label="Category"
 								placeholder="Select Category"
 								options={categoryOption}
+							/>
+							<FormInput
+								type="number"
+								require="*"
+								control={form.control}
+								name="is_rating"
+								label="Rating Point"
+								placeholder="Input Rating"
 							/>
 							<FormInput
 								type="text"

@@ -79,7 +79,6 @@ export default function ProductClient() {
 	const displayProduct = isSearching ? search ?? [] : productData ?? [];
 	const isLoadingData = isSearching ? Loading : isLoading;
 	const isErrorData = isSearching ? error : isError;
-
 	if (isLoadingData) {
 		return <Loadings />;
 	}

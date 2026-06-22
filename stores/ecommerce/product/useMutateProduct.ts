@@ -8,9 +8,17 @@ const useMutateProduct = () => {
 
 	const CreateProduct = useMutation({
 		mutationFn: async (newProduct: ProductType) => {
+			const { category, ...rest } = newProduct;
 			const payload = {
-				...newProduct,
+				...rest,
 				image: newProduct.image?.[0] || null,
+				is_popular:
+					typeof newProduct.is_popular === "boolean"
+						? newProduct.is_popular
+							? 1
+							: 0
+						: Number(newProduct.is_popular ?? 0),
+				is_rating: Number(newProduct.is_rating ?? 0),
 			} as unknown as Record<
 				string,
 				string | number | boolean | File | Blob | null | undefined
@@ -29,17 +37,24 @@ const useMutateProduct = () => {
 		onError: (error: any) => {
 			console.error(
 				"[CREATE PRODUCT] Error:",
-				error.response?.data || error.message,
+				error?.detail ?? error?.response?.data ?? error?.message ?? error,
 			);
 		},
 	});
 
 	const updateProduct = useMutation({
 		mutationFn: async (updatedProduct: ProductType & { id: number }) => {
-			const { id, ...rest } = updatedProduct;
+			const { id, category, ...rest } = updatedProduct;
 			const payload = {
 				...rest,
 				image: updatedProduct.image?.[0] || null,
+				is_popular:
+					typeof updatedProduct.is_popular === "boolean"
+						? updatedProduct.is_popular
+							? 1
+							: 0
+						: Number(updatedProduct.is_popular ?? 0),
+				is_rating: Number(updatedProduct.is_rating ?? 0),
 			} as unknown as Record<
 				string,
 				string | number | boolean | File | Blob | null | undefined
@@ -58,7 +73,7 @@ const useMutateProduct = () => {
 		onError: (error: any) => {
 			console.error(
 				"[UPDATE PRODUCT] Error:",
-				error.response?.data || error.message,
+				error?.detail ?? error?.response?.data ?? error?.message ?? error,
 			);
 		},
 	});

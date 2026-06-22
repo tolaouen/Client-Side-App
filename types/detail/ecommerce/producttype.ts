@@ -12,6 +12,8 @@ export interface RequestProductData {
     category_id: number,
     stock: number,
     image: Text,
+    is_popular?: boolean,
+    is_rating?: number,
     category?: {
       id: number,
       name: string,
