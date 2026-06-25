@@ -53,7 +53,7 @@ export default function ProductViewDetail({ data }: productViewDetailProps) {
 					</p>
 
 					{/* Metric cards */}
-					<div className="grid grid-cols-4 gap-2 mb-5">
+					<div className="grid grid-cols-5 gap-2 mb-5">
 						<div>
 							<Card className="rounded-md border-none p-none bg-[#0090e0]">
 								<CardHeader className="text-xl">#ID</CardHeader>
@@ -83,6 +83,14 @@ export default function ProductViewDetail({ data }: productViewDetailProps) {
 								<CardHeader className="text-xl">Category</CardHeader>
 								<CardContent className="text-xl">
 									{productByIdData?.category?.name}
+								</CardContent>
+							</Card>
+						</div>
+						<div>
+							<Card className="rounded-md border-none bg-[#e5a959] p-none">
+								<CardHeader className="text-xl">Size</CardHeader>
+								<CardContent className="text-xl">
+									{productByIdData?.size ?? "—"}
 								</CardContent>
 							</Card>
 						</div>

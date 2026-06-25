@@ -8,6 +8,7 @@ const PRODUCT_QUERY_SEARCH = ["/api/v1/product/search"]
 const CATEGORY_QUERY = ["/api/v1/category"]
 const ROLE_QUERY = ["/api/v1/role"]
 const BANNER_QUERY = ["/api/v1/banner"]
+const IMAGE_QUERY = ["/api/v1/product-image/"]
 
 // instance variable
 export const user_query_key = USER_QUERY_KEY;
@@ -19,3 +20,4 @@ export const product_query_search = PRODUCT_QUERY_SEARCH;
 export const category_query = CATEGORY_QUERY;
 export const role_query = ROLE_QUERY;
 export const banner_query = BANNER_QUERY;
+export const image_query = IMAGE_QUERY;

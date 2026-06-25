@@ -1,6 +1,6 @@
 "use client";
 
-import useMutateProduct from "@/stores/ecommerce/product/useMutateProduct";
+import MutateService from "@/stores/ecommerce/product/useMutateProduct";
 import { Card } from "@/components/ui/card";
 import { ActionButton } from "@/components/shared/reausable/ActionButton";
 import { RequestProductData } from "@/types/detail/ecommerce/producttype";
@@ -11,7 +11,7 @@ type DelProps = {
 };
 
 export default function ProductDelete({ data, onClose }: DelProps) {
-	const { deleteProduct } = useMutateProduct();
+	const { deleteProduct } = MutateService.useMutateProduct();
 
 	const handleConfirm = async () => {
 		if (!data?.id) return;
