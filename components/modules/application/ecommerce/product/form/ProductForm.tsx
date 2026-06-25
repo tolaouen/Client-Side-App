@@ -20,7 +20,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ActionButton } from "@/components/shared/reausable/ActionButton";
 import { Card } from "@/components/ui/card";
 import { FormSelect } from "@/components/shared/form/FormSelect";
-import useMutateProduct from "@/stores/ecommerce/product/useMutateProduct";
+import MutateService from "@/stores/ecommerce/product/useMutateProduct";
 import UploadShare from "@/components/shared/UploadShare";
 import { getCategory } from "@/stores/ecommerce/category/server";
 
@@ -30,7 +30,7 @@ type ProductProp = {
 	isOpen?: boolean;
 };
 export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
-	const { CreateProduct, updateProduct } = useMutateProduct();
+	const { CreateProduct, updateProduct } = MutateService.useMutateProduct();
 	const { data: CategoryData, isError, isLoading } = getCategory();
 
 	const isEditMode = !!data?.id;
@@ -55,6 +55,7 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 				stock: data.stock ?? 0,
 				category_id: data.category_id ?? 0,
 				code: data.code ?? "",
+				size: data.size ?? "",
 				description: data.description ?? "",
 				is_popular: data.is_popular === 1 || data.is_popular === true,
 				is_rating: data.is_rating ?? 0,
@@ -157,6 +158,14 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 								name="is_rating"
 								label="Rating Point"
 								placeholder="Input Rating"
+							/>
+							<FormInput
+								type="text"
+								require="*"
+								control={form.control}
+								name="size"
+								label="Size"
+								placeholder="Input Size"
 							/>
 							<FormInput
 								type="text"

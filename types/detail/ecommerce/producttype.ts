@@ -21,5 +21,17 @@ export interface RequestProductData {
       created_at: string,
     },
     code: string,
+    size: string,
     description: string,
+}
+
+export interface ImageFile {
+  file: File;
+  preview?: string;
+}
+
+export interface RequestProductImage {
+  id: number;
+  product_id: number;
+  sub_image: ImageFile[];
 }

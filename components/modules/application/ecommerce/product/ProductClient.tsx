@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Edit, Eye, Trash2 } from "lucide-react";
+import { Edit, Eye, Trash2, Upload } from "lucide-react";
 import { TableDataClient } from "@/components/shared/table/TableDataClient";
 import DialogForm from "@/components/shared/reausable/DialogShare";
 import ButtonCreate from "../../../../shared/button/buttonCreate";
@@ -18,6 +18,7 @@ import { Loadings } from "@/components/contents/loading/loading-dots";
 import { RequestProductData } from "@/types/detail/ecommerce/producttype";
 import ProductViewDetail from "./form/ProductView";
 import ProductDelete from "@/components/modules/application/ecommerce/product/form/ProductDelete";
+import ProductImage from "./form/ProductImage";
 import SearchShare from "@/components/shared/form/SearchShare";
 import { Card } from "@/components/ui/card";
 
@@ -40,6 +41,9 @@ export interface ProductProps {
 
 export default function ProductClient() {
 	const [openForm, setOpenForm] = React.useState(false);
+	const [openSubImage, setOpenSubImage] = React.useState(false);
+	const [selectedSubImageProductId, setSelectedSubImageProductId] =
+		React.useState<number>(0);
 	const [editProduct, setEditProduct] = React.useState(false);
 	const [selectedProduct, setSelectedProduct] = React.useState<number>(0);
 	const [productDelete, setProductDelete] = React.useState(false);
@@ -123,6 +127,14 @@ export default function ProductClient() {
 							},
 						},
 						{
+							icon: <Upload />,
+							label: "Sub Image",
+							onClick: (row: ProductProps) => {
+								setSelectedSubImageProductId(row.id);
+								setOpenSubImage(true);
+							},
+						},
+						{
 							icon: <Edit />,
 							label: "Edit",
 							onClick: (row: ProductProps) => {
@@ -187,6 +199,20 @@ export default function ProductClient() {
 						<ProductDelete
 							data={selectedDelData as RequestProductData}
 							onClose={() => setProductDelete(false)}
+						/>
+					}
+				/>
+				{/* Sub Image Form */}
+				<DialogForm
+					title="Upload Sub Image"
+					size="2xl"
+					open={openSubImage}
+					onOpenChange={setOpenSubImage}
+					content={
+						<ProductImage
+							productId={selectedSubImageProductId}
+							onClose={() => setOpenSubImage(false)}
+							isOpen={openSubImage}
 						/>
 					}
 				/>
