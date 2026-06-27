@@ -23,6 +23,7 @@ import { FormSelect } from "@/components/shared/form/FormSelect";
 import MutateService from "@/stores/ecommerce/product/useMutateProduct";
 import UploadShare from "@/components/shared/UploadShare";
 import { getCategory } from "@/stores/ecommerce/category/server";
+import { FormArrayInput } from "@/components/shared/form/FormArrayInput";
 
 type ProductProp = {
 	onClose: () => void;
@@ -55,7 +56,7 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 				stock: data.stock ?? 0,
 				category_id: data.category_id ?? 0,
 				code: data.code ?? "",
-				size: data.size ?? "",
+				size: data.size ?? [],
 				description: data.description ?? "",
 				is_popular: data.is_popular === 1 || data.is_popular === true,
 				is_rating: data.is_rating ?? 0,
@@ -133,14 +134,16 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 								require="*"
 								label="Popular "
 								placeholder="Select Popular"
-								options={[{
-									label: "Yes",
-									value: true,
-								},
-								{
-									label: "No",
-									value: false,
-								}]}
+								options={[
+									{
+										label: "Yes",
+										value: true,
+									},
+									{
+										label: "No",
+										value: false,
+									},
+								]}
 							/>
 							{/* Select Category */}
 							<FormSelect
@@ -163,17 +166,16 @@ export default function ProductForm({ data, onClose, isOpen }: ProductProp) {
 								type="text"
 								require="*"
 								control={form.control}
-								name="size"
-								label="Size"
-								placeholder="Input Size"
-							/>
-							<FormInput
-								type="text"
-								require="*"
-								control={form.control}
 								name="description"
 								label="description"
 								placeholder="Input Description"
+							/>
+							<FormArrayInput
+								control={form.control}
+								name="size"
+								label="Size"
+								placeholder="e.g., 41, 42, 43"
+								require="*"
 							/>
 						</div>
 						<div>
