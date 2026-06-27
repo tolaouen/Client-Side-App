@@ -21,7 +21,7 @@ export interface RequestProductData {
       created_at: string,
     },
     code: string,
-    size: string,
+    size: string[],
     description: string,
 }
 

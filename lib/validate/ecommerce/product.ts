@@ -26,7 +26,7 @@ export const ProductSchema = z.object({
 		.optional(),
 
 	code: z.string().min(1, "Code is required."),
-	size: z.string().min(1, "Size is required."),
+	size: z.array(z.string().min(1, "Size is required.")),
 	description: z.string().min(1, "Description is required."),
 });
 
@@ -47,7 +47,7 @@ export const ProductUpdate = ProductSchema.extend({
 	stock: z.number().optional(),
 	image: ProductImageInput.optional(),
 	code: z.string().optional(),
-	size: z.string().optional(),
+	size: z.array(z.string().optional()),
 	description: z.string().optional(),
 	is_popular: z.boolean().optional(),
 	is_rating: z.coerce.number().min(0).optional(),
@@ -63,7 +63,7 @@ export const ProductDefault: ProductType = {
 	category_id: 0,
 	stock: 0,
 	code: "",
-	size: "",
+	size: [],
 	description: "",
 	category: undefined,
 	is_popular: false,
