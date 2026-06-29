@@ -3,7 +3,8 @@ import { ProductProps } from "./ProductClient";
 
 // Column config — edit freely
 export const PRODUCT_COLUMN: ColumnDef<ProductProps>[] = [
-	{ key: "id", label: "#ID", width: "50px", align: "center", sortable: true },
+	{ key: "no", label: "#No", width: "50px", align: "center", sortable: true },
+	{ key: "id", label: "ID", width: "50px", align: "center", sortable: true },
 	{
 		key: "code",
 		label: "Code",

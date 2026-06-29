@@ -23,6 +23,7 @@ import SearchShare from "@/components/shared/form/SearchShare";
 import { Card } from "@/components/ui/card";
 
 export interface ProductProps {
+	no: number;
 	id: number;
 	category_id?: number;
 	image: string;
@@ -96,7 +97,8 @@ export default function ProductClient() {
 	// Mapping data from server display
 	// ==================================
 	const PRODUCT_DATA: ProductProps[] =
-		displayProduct?.map((item) => ({
+		displayProduct?.map((item, index) => ({
+			no: index + 1,
 			id: (item as any).id ?? 0,
 			code: (item as any).code ?? "",
 			category: (item as any).category?.name ?? "",
