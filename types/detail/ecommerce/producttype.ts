@@ -23,6 +23,12 @@ export interface RequestProductData {
     code: string,
     size: string[],
     description: string,
+    product_image?: {
+      id: number,
+      product_id: number,
+      sub_image: string[],
+    },
+  
 }
 
 export interface ImageFile {

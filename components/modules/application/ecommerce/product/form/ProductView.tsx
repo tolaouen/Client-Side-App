@@ -15,6 +15,8 @@ interface productViewDetailProps {
 export default function ProductViewDetail({ data }: productViewDetailProps) {
 	const { data: productByIdData, isLoading } = getProductById(data?.id as any);
 
+	console.log("data", productByIdData);
+
 	if (isLoading) return <LoadingContent />;
 
 	return (
@@ -40,6 +42,9 @@ export default function ProductViewDetail({ data }: productViewDetailProps) {
 					<span className="text-xs bg-blue-50 text-blue-600 px-3 py-1 rounded-md">
 						In Stock
 					</span>
+					<div>
+							
+					</div>
 				</div>
 
 				{/* Details */}

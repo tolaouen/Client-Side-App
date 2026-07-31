@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: my-nextjs-app:latest
+    container_name: Esystem-Dev
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      # Add any other runtime env vars your app needs, e.g.:
+      # - NEXT_PUBLIC_API_URL=https://localhost:3000
+    env_file:
+      - .env.example
